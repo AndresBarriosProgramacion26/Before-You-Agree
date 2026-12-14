@@ -11,7 +11,21 @@
 
 [Install](#install-a-development-build) · [Try the demo](docs/TESTING.md) · [Permissions](docs/ARCHITECTURE.md#permissions) · [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Roadmap](docs/ROADMAP.md) · [Contribute](CONTRIBUTING.md)
 
-A desktop Firefox and Chrome extension for privacy policies, cookie notices and terms of service. **0.1.0 is an unsigned developer preview.** There’s no account, tracking, remote AI or browser store release.
+A desktop Firefox and Chrome extension for privacy policies, cookie notices and terms of service. **0.2.0 is an unsigned developer preview.** There’s no account, tracking, remote AI or browser store release.
+
+## First install
+
+A short welcome opens once on installation. **Skip setup** lets you go straight to Policy Memory without saving preferences or requesting website access. Existing users can reopen the guide from **Settings → Revisit setup**.
+
+- All 15 topics are checked on each review. Stars move matching topics to the top. No topics are starred initially.
+- **Star 4 suggested topics** adds AI training, data sharing, retention and deletion, and subscription renewal and cancellation. You can change or clear these priorities at any time.
+- **Finish without hints** keeps reviews on demand. Automatic reminders require explicit permission to read HTTP and HTTPS pages. You can disable them in Settings.
+
+The interface follows your system appearance and bundles IBM Plex Sans locally. Dates use your browser locale. The interface is in English.
+
+![The welcome guide with the three ways to review an agreement](docs/welcome.png)
+
+[Cookie popup](docs/popup.png) · [Settings in light mode](docs/settings.png) · [Settings in dark mode](docs/settings-dark.png)
 
 ## The email says “We’ve updated our policy.” What changed?
 
@@ -35,7 +49,7 @@ This is a fictional example you can [try locally](docs/TESTING.md). The extensio
 
 1. **At signup**, click the toolbar icon. Check the destination of linked policies and look for a warning if a marketing box is selected. Open a policy and click the icon again.
 2. **At a cookie banner**, review the visible accept, decline and settings wording. Missing explanations are flagged. The extension never clicks a choice or verifies whether tracking stopped.
-3. **In a policy**, expand a topic for the source passage. Select **Review & compare** for the full extracted text. Watch topics in Settings to bring them to the top. If detection fails, use **Paste text**.
+3. **In a policy**, expand a topic for the source passage. Select **Review & compare** for the full extracted text. Star topics in Settings to bring them to the top. If detection fails, use **Paste text**.
 4. **Before leaving**, inspect **Source text**, then **Save copy**. A save records the wording you reviewed. It does not record a legal acceptance.
 5. **When terms change**, review the new policy. Policy Memory suggests a previous copy matching the site and document type. Choose another copy if needed. Open **Check an update email** and paste the relevant announcement. The extension has no inbox access.
 
@@ -58,6 +72,8 @@ Use `python3` if that is your Python command. The script writes both unpacked fo
 
 Pin the icon for quick access. Use a test profile and fictional documents while evaluating the preview. Store backups separately if needed. Export files are plain JSON and importing them is not yet supported.
 
+**Upgrading from 0.1.0?** Rebuild in the same folder and use Reload on the existing extension in your browser’s extensions page. Keep the existing installation to preserve local copies. Open Settings and choose **Revisit setup** to try the new guide.
+
 ## What you can verify
 
 - **Local analysis.** Inspect the [matching rules](extension/engine.js), [page scanner](extension/scan.js), [storage code](extension/reader.js) and [manifest](extension/manifest.json). The browser grants temporary access when you invoke the extension. Optional automatic hints require broader website access.
@@ -74,4 +90,4 @@ Automatic policy monitoring, inbox integrations, semantic questions and answers,
 
 [Report a detection problem](https://github.com/rolfe099-sketch/Before-You-Agree/issues/new/choose) using a fictional example, [contribute a rule](CONTRIBUTING.md) or [buy the maintainer a coffee](https://buymeacoffee.com/endoftheend). Donations are optional and unlock no features.
 
-Licensed under the [Mozilla Public License 2.0](LICENSE).
+Extension code is licensed under the [Mozilla Public License 2.0](LICENSE). [IBM Plex Sans](https://www.ibm.com/plex/) is included under its own [SIL Open Font License 1.1](extension/fonts/OFL.txt).

@@ -35,12 +35,13 @@ def prepare(tmp, target, url):
     shutil.copytree(ROOT / 'build' / target, source)
     manifest = json.loads((source / 'manifest.json').read_text())
     manifest['host_permissions'] = ['http://127.0.0.1/*']
-    manifest['background'] = (dict(scripts=['boot.js']) if target == 'firefox'
-                              else dict(service_worker='boot.js'))
     (source / 'manifest.json').write_text(json.dumps(manifest))
+    # The production install listener has to open welcome.html for the test to start.
+    with (source / 'welcome.html').open('a', encoding='utf8') as page:
+        page.write('<script src="boot.js"></script>')
+    query = '?screenshots' if target == 'chrome' else ''
     (source / 'boot.js').write_text(
-        'chrome.runtime.onInstalled.addListener(() => chrome.tabs.create({'
-        'url: chrome.runtime.getURL("check.html") + "#' + url + '"}));')
+        'if (window === window.top) location.replace("check.html' + query + '#' + url + '")')
     (source / 'check.html').write_text('<!doctype html><meta charset="utf-8"><body><script src="check.js"></script>')
     shutil.copy(ROOT / 'tests/browser-check.js', source / 'check.js')
     return source
@@ -56,15 +57,23 @@ def chrome(tmp, source):
         print(browser.browser.version, flush=True)
         browser.on('page', lambda p: p.on('pageerror', lambda e: print(e, flush=True)))
         captured = False
-        for _ in range(160):
+        popup = False
+        for _ in range(230):
             browser.pages[0].wait_for_timeout(200)
             if not results.empty():
                 break
             for page in browser.pages:
+                if not popup and page.url.startswith('chrome-extension:') and page.title() == 'Popup ready':
+                    page.frame_locator('iframe').locator('body.popup').screenshot(path=ROOT / 'build/popup.png')
+                    page.evaluate("document.title = 'Popup captured'")
+                    popup = True
                 if not captured and page.url.startswith('chrome-extension:') and page.title() == 'Comparison ready':
                     page.screenshot(path=ROOT / 'build/compare.png')
+                    page.evaluate("document.title = 'Comparison captured'")
                     captured = True
                     break
+        if results.empty():
+            print('Pages at timeout', [p.url for p in browser.pages])
         browser.close()
 
 
@@ -120,7 +129,7 @@ def firefox(tmp, source):
             command(3, 'Marionette:Quit', {'flags': ['eForceQuit']})
     finally:
         try:
-            proc.wait(timeout=5)
+            proc.wait(timeout=20)
         except subprocess.TimeoutExpired:
             proc.terminate()
             proc.wait(timeout=5)

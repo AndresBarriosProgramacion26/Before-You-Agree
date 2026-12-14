@@ -9,18 +9,18 @@
 <header>
 <div class="wrap"><img src="icons/mark.svg" width="36" alt=""><strong>Before You Agree</strong>
 <nav aria-label="Workspace"><a href="#memory">Policy Memory</a><a href="#paste">Review text</a><a href="#settings">Settings</a></nav>
-<span class="badge">On this device</span></div>
+<span class="local" data-icon="lock">On this device</span></div>
 </header>
 <main class="wrap">
 <div id="status" role="status"></div>
 <section id="memory" hidden>
-<div class="kicker">Your library</div><h1>Policy Memory</h1>
-<p>Keep a copy before you agree. Come back when the wording changes.</p>
+<h1>Policy Memory</h1>
+<p>Save a policy today and compare versions when the wording changes.</p>
 <div class="row"><a class="primary" href="#paste">Review new text</a><button id="export" class="secondary">Export copies</button><button id="clear" class="text">Delete all copies</button></div>
 <div id="library"></div>
 </section>
 <section id="paste" hidden>
-<div class="kicker">Manual review</div><h1>Bring your own text</h1>
+<h1>Review text</h1>
 <p>Paste a policy or selected clauses. Leave out personal details and account information.</p>
 <form id="manual" class="card">
 <div class="pair"><label>Service or website<input id="service" required maxlength="120" placeholder="example.org"></label>
@@ -50,19 +50,34 @@
 </div>
 <div id="full" hidden><div class="card"><p id="hash"></p><div id="raw"></div></div></div>
 </article>
-<aside><div class="card dark" id="context"></div><div class="card"><h3>Check the original</h3><p>Local keyword rules can miss context, exceptions and negations. Review the exact words before deciding.</p><a href="#settings">Choose topics to watch →</a></div></aside>
+<aside><div class="card" id="context"></div><div class="card"><h3>Check the original</h3><p>Local keyword rules can miss context, exceptions and negations. Review the exact words before deciding.</p><a href="#settings">Choose priorities →</a></div></aside>
 </div>
 </section>
 <section id="settings" hidden>
-<div class="kicker">Your preferences</div><h1>What matters to you?</h1>
-<p>Topics you watch appear first. A match is a reason to read, not a risk rating.</p>
-<div class="card" id="watch"></div>
-<div class="card"><h2>Automatic hints</h2><p>Show a brief toolbar reminder on likely signup, policy and cookie pages. Optional access to HTTP and HTTPS sites allows local detection after page load. Hints never save content or click anything.</p>
-<button class="secondary" id="hints">Enable hints</button></div>
-<div class="card"><h2>Local storage</h2><p>Saved text and preferences live in this browser profile without extra encryption. Removing the extension can erase them. Exports are plain JSON. No analytics, account or remote AI.</p></div>
-<div class="row"><a href="LICENSE.txt" target="_blank" rel="noopener">MPL 2.0</a><a href="https://github.com/rolfe099-sketch/Before-You-Agree" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a><a href="https://github.com/rolfe099-sketch/Before-You-Agree/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy notice ↗</a></div>
+<h1>Topic priorities</h1>
+<div id="watch"></div><div id="priority-status" class="sr-only" role="status"></div>
+<h2 class="options-title">Page access &amp; storage</h2>
+<div class="card options">
+  <div class="option" data-icon="bell">
+    <div><h3 id="hint-label">Automatic hints</h3><p id="hint-info">Show a reminder when you visit a signup page, policy or cookie banner.</p></div>
+    <button type="button" id="hints" role="switch" aria-checked="false" aria-labelledby="hint-label" aria-describedby="hint-info" disabled><span id="hint-value">Off</span><span class="track"></span></button>
+  </div>
+  <div id="permission" hidden>
+    <h3>Allow detection across websites?</h3>
+    <p>Hints need access to HTTP and HTTPS pages. Detection runs on this device. Hints never save a policy or choose a cookie setting.</p>
+    <div class="row"><button id="cancel-hints" class="text">Keep off</button><button class="secondary" id="grant-hints">Allow website access</button></div>
+  </div>
+  <div class="option" data-icon="clock">
+    <div><h3>Policy Memory</h3><p>Only policies you choose to save stay in this browser profile.</p></div>
+    <button class="text" id="storage-toggle" aria-controls="storage-info" aria-expanded="false">Storage details</button>
+  </div>
+  <p id="storage-info" hidden>Saved copies and priorities have no extra encryption. Removing the extension can erase them. Exported copies are plain JSON. <a href="#memory">Manage copies</a></p>
+</div>
+<div class="row legal"><a href="welcome.html">Revisit setup</a><a href="fonts/OFL.txt" target="_blank" rel="noopener">IBM Plex Sans license</a><a href="LICENSE.txt" target="_blank" rel="noopener">MPL 2.0</a><a href="https://github.com/rolfe099-sketch/Before-You-Agree" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a><a href="https://github.com/rolfe099-sketch/Before-You-Agree/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy notice ↗</a></div>
 </section>
 </main>
+<script src="icons.js"></script>
+<script src="preferences.js"></script>
 <script src="engine.js"></script>
 <script src="scan.js"></script>
 <script src="shared.js"></script>

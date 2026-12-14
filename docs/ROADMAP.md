@@ -7,8 +7,9 @@ Keep the answer short enough to use at a signup screen. Let people open the exac
 ## Shipped in the developer preview
 
 - Toolbar review of likely signup links, selected marketing checkboxes, cookie banners and policy pages. Optional reminders.
-- Source excerpts and reading prompts for 15 topics. Watched topics appear first. English UI with some Norwegian matching.
+- Source excerpts and reading prompts for 15 topics. Starred topics appear first. English UI with some Norwegian matching.
 - Policy Memory with explicit saves, local history, fingerprints, export and deletion. Compare two texts and check pasted announcement wording.
+- Skippable welcome, grouped priorities, explicit hint controls, light and dark Cards layouts and locally bundled IBM Plex Sans.
 
 ## Next priorities
 

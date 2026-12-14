@@ -24,7 +24,13 @@ async function scan(tabId) {
 function finding(topic, compact = false) {
   const item = el('details', null, 'finding')
   const title = el('summary', topic.name)
-  if (topic.pinned) title.append(el('span', 'Watching', 'badge'))
+  if (topic.pinned) title.append(el('span', '★ Priority', 'badge'))
+  if (compact) {
+    const symbols = {ai:'tracking', retention:'clock', ads:'tracking', metrics:'metrics', sharing:'privacy', security:'privacy', choices:'sliders'}
+    title.prepend(icon(symbols[topic.id] || 'terms'))
+    const sample = topic.quotes.find(s => s.length > 20) || topic.quotes[0]
+    title.append(el('span',sample,'excerpt'))
+  }
   item.append(title, el('p', topic.help))
   for (const quote of topic.quotes.slice(0, compact ? 2 : 20)) item.append(el('blockquote', quote))
   if (topic.quotes.length > (compact ? 2 : 20)) item.append(el('small', 'More matches in the source text.'))

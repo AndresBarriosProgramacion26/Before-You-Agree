@@ -16,7 +16,10 @@ function library() {
   list.replaceChildren()
   $('clear').disabled = $('export').disabled = !snapshots.length
   if (!snapshots.length) {
-    list.append(el('h2', 'No saved versions yet'), el('p', 'Review a policy from the toolbar or paste text, then select Save copy.'))
+    const empty = el('div',null,'card empty')
+    empty.append(icon('clock'), el('h2','No saved versions yet'),
+      el('p','Open a policy, click Before You Agree in your toolbar and choose Review & compare. Check the wording, then choose Save copy.'))
+    list.append(empty)
   }
   for (const doc of snapshots) {
     const row = el('div', null, 'entry')
@@ -108,7 +111,7 @@ function compare() {
   for (const group of result.groups) {
     const card = el('section', null,'card')
     const heading = el('h3',group.name)
-    if (group.pinned) heading.append(el('span','Watching','badge'))
+    if (group.pinned) heading.append(el('span','★ Priority','badge'))
     card.append(heading)
     card.append(el('p', Policy.changeSummary(group), 'change-label'))
     if (email && group.tags.size) {
@@ -192,44 +195,72 @@ $('manual').onsubmit = async e => {
   history.replaceState(null,'','#draft')
 }
 
-const hosts = ['https://*/*','http://*/*']
-const hintID = 'policy-hints'
-async function settings() {
-  $('watch').replaceChildren()
-  for (const topic of Policy.topics) {
-    const row = el('label',null,'tick')
-    const input = el('input')
-    input.type = 'checkbox'
-    input.checked = priorities.includes(topic.id)
-    input.onchange = async () => {
-      priorities = [...$('watch').querySelectorAll('input:checked')].map(i => i.value)
-      await api.storage.local.set({priorities})
-      message('Watch list saved.')
-    }
-    input.value = topic.id
-    row.append(input, topic.name)
-    $('watch').append(row)
-  }
-  const registered = await api.scripting.getRegisteredContentScripts({ids:[hintID]})
-  const enabled = registered.length > 0
-  $('hints').textContent = enabled ? 'Disable hints & remove access' : 'Enable hints'
-  $('hints').onclick = async () => {
-    try {
-      if (enabled) {
-        await api.scripting.unregisterContentScripts({ids:[hintID]})
-        await api.permissions.remove({origins:hosts})
-      } else {
-        if (!await api.permissions.request({origins:hosts})) return message('Access was not granted. Toolbar review still works.')
-        await api.scripting.registerContentScripts([{id:hintID, matches:hosts, js:['scan.js','hints.js']}])
-      }
-      message(enabled ? 'Hints disabled.' : 'Hints enabled for new page loads.')
-    } catch {
-      if (!enabled) await api.permissions.remove({origins:hosts}).catch(() => {})
-      message('Check the extension’s site permissions in your browser.',true)
-    }
-    await settings()
+let hintSettings
+async function refreshHints() {
+  $('hints').disabled = true
+  $('permission').hidden = true
+  try {
+    hintSettings = await hintState()
+    const enabled = hintSettings.access && hintSettings.registered
+    $('hints').setAttribute('aria-checked', String(enabled))
+    $('hint-value').textContent = enabled ? 'On' : 'Off'
+    $('hints').disabled = false
+    $('hint-info').textContent = enabled ?
+      'Reminders are on. Turning them off also removes optional website access.' :
+      'Show a reminder when you visit a signup page, policy or cookie banner.'
+  } catch {
+    message('Could not check website permissions. Toolbar review is still available.',true)
   }
 }
+async function toggleHints(enable) {
+  $('hints').disabled = $('grant-hints').disabled = $('cancel-hints').disabled = true
+  try {
+    if (enable) {
+      const granted = await enableHints(hintSettings)
+      message(granted ? 'Hints enabled for new page loads.' : 'Access was declined. Toolbar review still works.')
+    } else {
+      await disableHints()
+      message('Hints disabled. Reload any open pages to clear existing reminders.')
+    }
+  } catch {
+    message('Check the extension’s website permissions in your browser.',true)
+  } finally {
+    $('grant-hints').disabled = $('cancel-hints').disabled = false
+    await refreshHints()
+    $('hints').focus()
+  }
+}
+$('hints').onclick = () => {
+  if (hintSettings.registered && hintSettings.access) return toggleHints(false)
+  $('permission').hidden = !$('permission').hidden
+  if (!$('permission').hidden) $('cancel-hints').focus()
+}
+$('cancel-hints').onclick = () => {
+  $('permission').hidden = true
+  $('hints').focus()
+}
+$('grant-hints').onclick = () => toggleHints(true)
+$('storage-toggle').onclick = () => {
+  $('storage-info').hidden = !$('storage-info').hidden
+  $('storage-toggle').setAttribute('aria-expanded',String(!$('storage-info').hidden))
+}
+async function settings() {
+  priorityPicker($('watch'), priorities, async selection => {
+    try {
+      await api.storage.local.set({priorities: selection})
+      priorities = selection
+      $('priority-status').textContent = 'Priorities saved.'
+    } catch {
+      message('Could not save priorities. Check browser storage and try again.',true)
+      await settings()
+    }
+  })
+  await refreshHints()
+}
+window.addEventListener('focus', () => {
+  if (!$('settings').hidden && !$('hints').disabled && $('permission').hidden) refreshHints()
+})
+
 async function route() {
   const ticket = ++generation
   const hash = location.hash.slice(1)

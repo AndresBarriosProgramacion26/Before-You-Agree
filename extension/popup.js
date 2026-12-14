@@ -8,14 +8,17 @@ $('paste').onclick = () => openReader('paste')
 
 function showCookies(banner, priorities) {
   const section = el('section')
-  section.append(el('h1', 'Cookie choices'), el('p', 'What this banner says. Your browser activity hasn’t been checked.'))
+  section.append(el('h1', 'Cookie choices'), el('p', 'What the banner says · Tracking not verified'))
   const first = Policy.clauses(banner.text).find(line => line.length > 24 && !banner.buttons.includes(line))
   if (first && !/accept|reject|decline|godta|avvis/i.test(first)) section.append(el('blockquote',first))
-  for (const choice of Policy.cookies(banner.text, banner.buttons)) {
-    const card = el('div', null, 'choice')
-    card.append(el('strong', choice.button || choice.name))
-    card.append(el('p', choice.evidence[0] || (choice.button ?
-      'The effect of this button is unclear from the visible text.' : 'No matching button detected here.')))
+  const choices = Policy.cookies(banner.text, banner.buttons)
+  for (const choice of choices.slice(0,2)) {
+    const card = el('details', null, 'choice')
+    const summary = el('summary')
+    summary.append(icon(choice.name === 'Accept' ? 'metrics' : 'cookie'),el('strong', choice.button || choice.name))
+    summary.append(el('span', choice.evidence[0] || (choice.button ?
+      'The effect of this button is unclear from the visible text.' : 'No matching button detected here.'), 'excerpt'))
+    card.append(summary,el('blockquote', choice.evidence.join('\n') || banner.text || 'No text extracted.'))
     section.append(card)
   }
   if (banner.buttons.some(t => /accept|godta/i.test(t)) &&
@@ -24,8 +27,10 @@ function showCookies(banner, priorities) {
   }
   const details = el('details', null, 'finding')
   details.append(el('summary','Read banner text'), el('blockquote',banner.text || 'No text extracted.'))
-  for (const topic of Policy.find(banner.text, priorities)) section.append(finding(topic,true))
+  const settings = choices[2]
+  if (settings.button) details.append(el('p',settings.button + ' · ' + (settings.evidence[0] || 'Check this control for more choices.')))
   section.append(details)
+  for (const topic of Policy.find(banner.text, priorities)) section.append(finding(topic,true))
   results.append(section)
 }
 async function run() {
@@ -41,9 +46,8 @@ async function run() {
     const topics = Policy.find(page.document.text, priorities)
     section.append(el('h1', page.document.title), el('p',topics.length ?
       'Topics to check in the visible text. Expand for evidence.' : 'No matching topics. Read the text before drawing conclusions.'))
-    section.append(action('Review & compare →', () => openReader('scan=' + tab.id),'primary'))
     for (const topic of topics.slice(0,5)) section.append(finding(topic,true))
-    if (topics.length) section.querySelector('details').open = true
+    section.append(action('Review & compare →', () => openReader('scan=' + tab.id),'secondary'))
     results.append(section)
   }
   if (page.tooLong) results.append(el('p','Document exceeds scan limits. Paste a shorter section for review.', 'warning'))
@@ -64,6 +68,14 @@ async function run() {
   }
   if (!results.childElementCount) {
     results.append(el('h1','No policy detected'), el('p','Try opening the full terms, or paste the wording to review it locally. Some embedded banners are inaccessible.'))
+  } else if (page.banner && results.querySelectorAll('section').length > 1) {
+    const next = results.querySelectorAll('section')[1]
+    const jump = action(next.querySelector('h1').textContent + ' ↓', () => {
+      next.tabIndex = -1
+      next.focus({preventScroll:true})
+      next.scrollIntoView()
+    })
+    results.querySelectorAll('.choice')[1].after(jump)
   }
 }
 run().catch(() => message('This page could not be read. Try a regular website or paste the text below.', true))

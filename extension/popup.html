@@ -4,13 +4,14 @@
 <title>Before You Agree</title>
 <link rel="stylesheet" href="style.css">
 <body class="popup">
-<header><img src="icons/mark.svg" alt="" width="32"><strong>Before You Agree</strong><button id="prefs" class="text">Settings</button></header>
+<header><img src="icons/mark.svg" alt="" width="27"><strong>Before You Agree</strong><span class="local" data-icon="lock">Local</span></header>
 <main>
 <div id="site" class="kicker"></div>
 <div id="status" role="status">Reading this tab…</div>
 <div id="results"></div>
 </main>
-<footer><button id="history" class="text">Policy Memory ↗</button><button id="paste" class="text">Paste text ↗</button></footer>
+<footer><button id="history" class="text" data-icon="clock">Policy Memory</button><button id="paste" class="text">Paste text</button><button id="prefs" class="text" data-icon="sliders">Settings</button></footer>
+<script src="icons.js"></script>
 <script src="engine.js"></script>
 <script src="scan.js"></script>
 <script src="shared.js"></script>

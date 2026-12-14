@@ -8,11 +8,12 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / 'extension'
 OUT = ROOT / 'build'
 files = sorted(p for p in SRC.rglob('*') if p.is_file() and p.suffix in
-               {'.js', '.html', '.css', '.png', '.svg'})
+               {'.js', '.html', '.css', '.png', '.svg', '.woff2'})
 OUT.mkdir(exist_ok=True)
 for browser in ('chrome', 'firefox'):
     manifest = json.loads((SRC / 'manifest.json').read_text(encoding='utf8'))
     if browser == 'firefox':
+        manifest['background'] = {'scripts': ['install.js']}
         manifest['browser_specific_settings'] = {'gecko': {
             'id': 'before-you-agree@rolfe099-sketch.github.io',
             'strict_min_version': '142.0',
@@ -21,6 +22,7 @@ for browser in ('chrome', 'firefox'):
     else:
         manifest['minimum_chrome_version'] = '120'
     entries = {p.relative_to(SRC).as_posix(): p.read_bytes() for p in files}
+    entries['fonts/OFL.txt'] = (SRC / 'fonts/OFL.txt').read_bytes()
     entries['LICENSE.txt'] = (ROOT / 'LICENSE').read_bytes()
     entries['manifest.json'] = (json.dumps(manifest, indent=2) + '\n').encode()
     package = OUT / f"before-you-agree-{manifest['version']}-{browser}.zip"

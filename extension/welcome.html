@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welcome · Before You Agree</title>
+<link rel="icon" href="icons/mark.svg">
+<link rel="stylesheet" href="style.css">
+<body class="welcome">
+<header><div class="wrap">
+  <img src="icons/mark.svg" width="34" alt=""><strong>Before You Agree</strong>
+  <a href="reader.html#memory" id="skip">Skip setup</a>
+</div></header>
+<main class="wrap">
+  <div class="progress" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div id="step" class="kicker" aria-live="polite">Step 1 of 3</div>
+  <section id="intro">
+    <h1 tabindex="-1">Know what you’re agreeing to</h1>
+    <p class="lead">Open Before You Agree from your browser toolbar when you see a signup form, cookie banner or policy.</p>
+    <div class="benefits">
+      <article class="card"><span data-icon="cookie"></span><h2>Understand the choices</h2><p>See what the site says about accepting or declining cookies. You choose which button to press.</p></article>
+      <article class="card"><span data-icon="terms"></span><h2>Read the key clauses</h2><p>Find topics like data sharing or automatic renewal. Expand a finding to read the original words.</p></article>
+      <article class="card"><span data-icon="compare"></span><h2>Spot what changed</h2><p>Save a copy in Policy Memory and compare it with the next version, even months later.</p></article>
+    </div>
+    <div class="assurance" data-icon="lock">Reviews stay on this device. Only you can choose to save a copy.</div>
+    <div class="row"><button id="start" class="primary">Choose priorities →</button></div>
+  </section>
+  <section id="priorities" hidden>
+    <h1 tabindex="-1">What matters to you?</h1>
+    <div id="watch"></div>
+    <div class="row"><button class="secondary" id="back">Back</button><button id="next" class="primary">Continue →</button></div>
+    <small>Optional. Your stars take effect when you finish setup.</small>
+  </section>
+  <section id="access" hidden>
+    <h1 tabindex="-1">Want a reminder?</h1>
+    <p class="lead">You can always use the toolbar. Automatic hints are optional.</p>
+    <article class="card access">
+      <div class="sample"><img src="icons/mark.svg" alt="" width="32"><div><strong>Cookie choices</strong><small>Open Before You Agree in your toolbar for details.</small></div></div>
+      <h2>How automatic hints work</h2>
+      <p>To spot signup forms, cookie banners and policies, the extension needs permission to read pages on HTTP and HTTPS websites.</p>
+      <p>Detection runs locally. Hints never choose an option, save a policy or send page text anywhere. You can turn them off in Settings.</p>
+    </article>
+    <div class="row">
+      <button class="primary" id="finish">Finish without hints</button>
+      <button class="secondary" id="enable">Enable hints &amp; finish</button>
+    </div>
+    <button id="previous" class="text">Back to priorities</button>
+  </section>
+  <div id="status" role="status"></div>
+</main>
+<script src="icons.js"></script>
+<script src="engine.js"></script>
+<script src="shared.js"></script>
+<script src="preferences.js"></script>
+<script src="welcome.js"></script>
+</body></html>

@@ -1,6 +1,10 @@
-# Privacy notice for Before You Agree 0.1.0
+# Privacy notice for Before You Agree 0.2.0
 
 The extension has no accounts, analytics, remote models, advertising SDKs or developer-operated backend. It does not send your policies, email text, watch list or history to the project. It does not read the browser cookie jar or access an email account.
+
+## Installation
+
+The welcome guide opens inside the extension on first install. A local yes/no flag keeps it from reopening, including after upgrades. No website access is required to skip it or choose priorities. The guide stores priority changes only when you finish. Settings saves changes immediately. Hints remain optional, require a separate browser permission, and can be disabled in Settings. The interface font is packaged locally.
 
 ## When data is read
 
@@ -17,7 +21,7 @@ Settings save topic identifiers and the browser remembers granted permissions. N
 
 ## Your controls
 
-Remove one copy or delete all copies in Policy Memory. Clear watched topics in Settings. Close other open review tabs to discard their in-memory copies. Export copies creates an unencrypted JSON file on your device. Keep it private and delete it separately. There is no import function yet.
+Remove one copy or delete all copies in Policy Memory. Clear starred topics in Settings. Close other open review tabs to discard their in-memory copies. Export copies creates an unencrypted JSON file on your device. Keep it private and delete it separately. There is no import function yet.
 
 The repository README uses badges hosted by GitHub and Shields.io, and links to Buy Me a Coffee. Those services are outside the extension. No badges or donation requests load while you review a policy.
 
