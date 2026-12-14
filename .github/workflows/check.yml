@@ -12,6 +12,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Validate translations
+        run: |
+          python3 scripts/locales.py >> "$GITHUB_STEP_SUMMARY"
+          python3 -m unittest discover -s tests -p 'test_*.py'
       - name: Build unsigned packages
         run: python3 scripts/build.py
       - name: Syntax and tests
@@ -23,3 +27,46 @@ jobs:
           sha256sum build/*.zip > /tmp/packages.sha256
           python3 scripts/build.py
           sha256sum -c /tmp/packages.sha256
+      - name: Summarize successful checks
+        run: echo "Both packages built twice with identical hashes. Locale validation, syntax and automated tests passed." >> "$GITHUB_STEP_SUMMARY"
+
+  contribution:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Review changed areas
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git show "$BASE:scripts/pr_report.py" > "$RUNNER_TEMP/review.py"
+          python3 "$RUNNER_TEMP/review.py" "$BASE" "$HEAD" >> "$GITHUB_STEP_SUMMARY"
+
+  screenshots:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        version: [before, after]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.version == 'before' && github.event.pull_request.base.sha || github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Capture isolated Chrome interface
+        run: |
+          python3 scripts/build.py
+          python3 -m pip install playwright==1.58.0
+          python3 -m playwright install chromium --with-deps --no-shell
+          python3 tests/welcome.py
+          python3 tests/browser.py chrome
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chrome-${{ matrix.version }}
+          path: build/*.png
+          retention-days: 5
+          if-no-files-found: error

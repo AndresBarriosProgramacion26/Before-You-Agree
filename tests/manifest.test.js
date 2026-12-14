@@ -5,6 +5,8 @@ for (const browser of ['firefox','chrome']) {
   test(browser + ' package permissions and files', () => {
     const root = 'build/' + browser + '/'
     const manifest = JSON.parse(fs.readFileSync(root + 'manifest.json'))
+    assert.equal(manifest.default_locale,'en')
+    for (const lang of ['en', browser==='chrome'?'no':'nb']) assert.ok(fs.existsSync(root+'_locales/'+lang+'/messages.json'))
     assert.deepEqual(manifest.permissions, ['activeTab','scripting','storage'])
     assert.deepEqual(manifest.optional_host_permissions,['https://*/*','http://*/*'])
     assert.equal(manifest.host_permissions, undefined)

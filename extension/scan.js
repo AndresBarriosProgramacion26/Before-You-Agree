@@ -78,7 +78,7 @@ globalThis.scanPage = function scanPage(probe = false) {
     const candidates = anchor ? [anchor.parentElement, anchor.parentElement?.parentElement,
       anchor.parentElement?.parentElement?.parentElement] : []
     if (modal || input) candidates.push(...[...scope.querySelectorAll('p,label,small,[class*="agreement" i],[class*="terms" i]')].slice(0,60))
-    if (modal) candidates.push(modal)
+    if (modal && !modal.querySelector('textarea,[contenteditable],[role="textbox"]')) candidates.push(modal)
     for (const node of candidates) {
       if (!node || node === document.body || node.textContent.length > 1800 || banner?.contains(node)) continue
       if (!/continuing|registering|signing|creating|clicking|proceeding|agree|accept|confirm|ved å/i.test(node.textContent)) continue

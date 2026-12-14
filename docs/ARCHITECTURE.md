@@ -37,6 +37,10 @@ Choosing the source review opens an extension page with a tab ID, frame ID and r
 
 The toolbar route does not require persistent all-site access. Browser-internal pages, store pages and other restricted contexts can deny access. The toolbar scans the main frame. Inaccessible frames and sites’ own shadow DOM can hide notices. Read the browser references for [Firefox](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/activeTab_permission) and [Chrome](https://developer.chrome.com/docs/extensions/develop/concepts/activeTab).
 
+## Languages
+
+Browser i18n supplies strings from the packaged locale catalogs, with English as the fallback. Only the packaged interface pages replace static translation markers. Dynamic messages use text nodes. Source quotations and form input are never interpreted as message keys. The build maps the Bokmål catalog to Chrome’s Norwegian language code. The [translation guide](../TRANSLATING.md) describes checks and language coverage.
+
 ## Data model
 
 | Storage key | Value |

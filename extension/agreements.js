@@ -6,18 +6,18 @@ globalThis.Agreements = (() => {
     if (notice) {
       const adult = links.length && /^by continuing,? you confirm (?:that )?you are an adult and have read and accepted [^.!?]+\./i.test(notice) &&
         !/\b(if|unless|except|subject to|provided that)\b/i.test(notice)
-      if (adult) lines.push('Continuing confirms you’re an adult and have read and accepted the agreements below.')
+      if (adult) lines.push(byaText('continuingConfirmsYoureAnAdultAnd'))
       const clauses = Policy.clauses(notice)
       for (const line of clauses) {
         if (adult && /^by continuing/i.test(line)) continue
         if (/^your information may be used for marketing purposes,? but you can opt out at any time\.?$/i.test(line)) {
-          lines.push('Your information may be used for marketing. You can opt out at any time.')
+          lines.push(byaText('yourInformationMayBeUsedFor'))
         } else if (/agree|confirm|accept|continuing|terms|privacy|marketing|opt.out|consent|godtar|samtykke/i.test(line)) lines.push(line)
       }
       if (!lines.length) lines.push(notice)
     }
-    if (checkedMarketing) lines.push('A marketing-related box is checked. Review it before continuing.')
-    if (!lines.length && links.length) lines.push('These documents are linked here. The visible wording doesn’t explain what continuing means.')
+    if (checkedMarketing) lines.push(byaText('aMarketingrelatedBoxIsCheckedReview'))
+    if (!lines.length && links.length) lines.push(byaText('theseDocumentsAreLinkedHereThe'))
     return lines
   }
 
@@ -36,7 +36,7 @@ globalThis.Agreements = (() => {
     const response = await fetch(link.url,{mode:'same-origin',credentials:'omit',redirect:'error',
       cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)})
     const type = response.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase()
-    if (!response.ok || !['text/plain','text/html'].includes(type)) throw new Error('Unavailable')
+    if (response.status !== 200 || !['text/plain','text/html'].includes(type)) throw new Error('Unavailable')
     const reader = response.body.getReader()
     const decoder = new TextDecoder('utf-8',{fatal:true})
     let raw = '', bytes = 0
@@ -68,7 +68,7 @@ globalThis.Agreements = (() => {
       }
       text = article.textContent.replace(/[ \t]+/g,' ').replace(/ *\n\s*/g,'\n').trim()
     }
-    if (text.length < 80 || text.length > Policy.limit || !/privacy|agreement|terms|policy|personvern|vilkår/i.test(title+' '+text.slice(0,500))) throw new Error('Check manually')
+    if (text.length < 80 || text.length > Policy.limit || !/privacy|agreement|terms|policy|personvern|vilkår|cookies?|eula/i.test(text.slice(0,1600))) throw new Error('Check manually')
     const kind = /privacy|personvern/i.test(link.name) ? 'Privacy' : /cookie/i.test(link.name) ? 'Cookies' : 'Terms'
     return {kind,title,text,site:link.host,path:new URL(link.url).pathname}
   }

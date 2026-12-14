@@ -4,7 +4,7 @@ function showStep(index) {
   message('')
   steps.forEach((id,i) => { $(id).hidden = i !== index })
   document.querySelectorAll('.progress span').forEach((bar,i) => bar.classList.toggle('done',i <= index))
-  $('step').textContent = 'Step ' + (index + 1) + ' of 3'
+  $('step').textContent = byaText('setupStep',index+1)
   if (index) $(steps[index]).querySelector('h1').focus({preventScroll:true})
   window.scrollTo(0,0)
 }
@@ -15,13 +15,13 @@ async function personalize() {
     priorityPicker($('watch'),draft ?? priorities, selection => {draft = selection})
     showStep(1)
   } catch {
-    message('Could not load your priorities. You can skip setup and try Settings later.',true)
+    message(byaText('couldNotLoadYourPrioritiesYou'),true)
   }
 }
 async function access() {
   showStep(2)
   try { await accessPicker($('permissions')) }
-  catch { message('Could not check permissions. You can finish and check Privacy later.',true) }
+  catch { message(byaText('couldNotCheckPermissionsYouCan'),true) }
 }
 
 async function finish() {
@@ -31,7 +31,7 @@ async function finish() {
     if (draft !== null) await api.storage.local.set({priorities: draft})
     location.replace('reader.html#memory')
   } catch {
-    message('Could not save stars. Try again or skip setup. Website permissions are managed separately.',true)
+    message(byaText('couldNotSaveStarsTryAgain'),true)
   } finally {
     $('finish').disabled = false
   }

@@ -1,0 +1,25 @@
+name: Report an undetected cookie banner
+description: Which browser, version, language and access mode?
+labels: ["cookie banner"]
+body:
+  - type: markdown
+    attributes:
+      value: "Public report. Use fictional examples only. Never include personal details, contracts, email, session links or exports. [Report security concerns privately](https://github.com/rolfe099-sketch/Before-You-Agree/security/advisories/new)."
+  - type: textarea
+    id: answer1
+    attributes:
+      label: "Which browser, version, language and access mode?"
+    validations:
+      required: true
+  - type: textarea
+    id: answer2
+    attributes:
+      label: "What would an invented banner and its buttons say?"
+    validations:
+      required: true
+  - type: textarea
+    id: answer3
+    attributes:
+      label: "What did the extension show and what should change?"
+    validations:
+      required: false

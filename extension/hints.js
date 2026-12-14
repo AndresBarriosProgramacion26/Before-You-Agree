@@ -59,7 +59,7 @@
     folded = value
     body.hidden = value
     const toggle = root.querySelector('button')
-    toggle.textContent = value ? 'Show summary' : 'Minimize'
+    toggle.textContent = value ? byaText('showSummary') : byaText('minimize')
     toggle.setAttribute('aria-expanded', String(!value))
     place()
   }
@@ -89,8 +89,8 @@
     section.setAttribute('aria-label','Before You Agree')
     const header = node('header','')
     const close = button('×',()=>{dismissed = previous;clear()})
-    close.setAttribute('aria-label','Dismiss Before You Agree')
-    header.append(node('b','Before You Agree'), button('Minimize',()=>{
+    close.setAttribute('aria-label',byaText('dismissBeforeYouAgree'))
+    header.append(node('b','Before You Agree'), button(byaText('minimize'),()=>{
       manualSize = true
       fold(!folded)
     }),close)
@@ -102,46 +102,46 @@
     resize.observe(host)
     if (page.banner) {
       const {text,buttons} = page.banner
-      body.append(node('h2','Cookie choices'))
+      body.append(node('h2',byaText('cookieChoices')))
       const choices = Policy.cookies(text,buttons)
       const purpose = Policy.clauses(text).find(s => s.length > 22 && !buttons.includes(s) && !choices.some(c=>c.evidence.includes(s)))
       if (purpose) body.append(node('p',purpose))
       for (const c of choices) {
         if (!c.button) continue
         const p = node('p','')
-        p.append(node('b',c.button+' · '), c.evidence[0] || (c.name === 'Settings' ? 'Check for individual controls.' : 'Effect unclear from this banner.'))
+        p.append(node('b',c.button+' · '), c.evidence[0] || (c.name === 'Settings' ? byaText('checkForIndividualControls') : byaText('effectUnclearFromThisBanner')))
         body.append(p)
       }
-      if (!choices[1].button) body.append(node('p','No direct decline detected. Check the settings.'))
-      body.append(node('small','Banner wording only. Tracking isn’t verified.'))
-      evidence(body,'Banner text',text)
+      if (!choices[1].button) body.append(node('p',byaText('noDirectDeclineDetectedCheckThe')))
+      body.append(node('small',byaText('bannerWordingOnlyTrackingIsntVerified')))
+      evidence(body,byaText('bannerText'),text)
     }
     if (page.signup && (page.notice || page.links.length || page.checkedMarketing)) {
       if (page.banner) body.append(node('hr',''))
-      body.append(node('h2','Before you continue'))
+      body.append(node('h2',byaText('beforeYouContinue')))
       for (const s of Agreements.signup(page)) body.append(node('p',s))
-      if (page.notice) evidence(body,'Original notice',page.notice)
+      if (page.notice) evidence(body,byaText('originalNotice'),page.notice)
       if (page.links.length) {
         for (const link of page.links) body.append(node('small',link.name+' · '+link.host+
-          (Agreements.eligible(link.url,location.origin) ? '' : ' · Open separately')))
+          (Agreements.eligible(link.url,location.origin) ? '' : ' · '+byaText('openSeparately'))))
         const eligible = page.links.filter(l=>Agreements.eligible(l.url,location.origin))
-        const info = node('small','Linked documents haven’t been read. ' + (eligible.length ?
-          'Review requests public text from this site.' : 'Open these links separately to check them.'))
+        const info = node('small',byaText('linkedDocumentsHaventBeenRead') + ' ' + (eligible.length ?
+          byaText('reviewRequestsPublicTextFromThisAlt') : byaText('openTheseLinksSeparatelyToCheck')))
         body.append(info)
         if (eligible.length) {
-          const review = button('Review '+eligible.length+' linked agreement'+(eligible.length===1?'':'s'),()=>readLinks(page))
+          const review = button(byaText(eligible.length===1?'agreementSingle':'agreementPlural',eligible.length),()=>readLinks(page))
           review.id = 'review'
           body.append(review)
         }
       }
     } else if (page.policy && !page.banner) {
       const doc = scanPage()?.document
-      body.append(node('h2',doc?.title || 'Policy found'))
+      body.append(node('h2',doc?.title || byaText('policyFound')))
       const items = doc && Policy.highlights(doc.text)
       if (items?.length) {
         for (const item of items) evidence(body,(item.scope ? item.scope+' · ' : '')+item.summary,item.name+' · '+item.quote+'\n'+item.help)
-      } else body.append(node('p','No clear highlights. Check the original.'))
-      body.append(node('small','Visible wording only. Use the toolbar to compare or save a copy.'))
+      } else body.append(node('p',byaText('noClearHighlightsCheckTheOriginal')))
+      body.append(node('small',byaText('visibleWordingOnlyUseTheToolbar')))
     }
     fold(false)
   }
@@ -154,30 +154,30 @@
     const review = root.getElementById('review')
     if (!review || review.disabled || page !== active) return
     review.disabled = true
-    review.textContent = 'Reading public text…'
+    review.textContent = byaText('readingPublicText')
     const output = node('div','')
     output.setAttribute('aria-live','polite')
     body.append(output)
     const results = await Promise.allSettled(page.links.map(Agreements.read))
     if (page !== active) return
     const docs = results.filter(r=>r.status==='fulfilled').map(r=>r.value)
-    const count = node('h2',docs.length+' of '+page.links.length+' documents read')
+    const count = node('h2',byaText('documentsRead',docs.length,page.links.length))
     output.append(count)
     results.forEach((r,i)=>{
       const link = page.links[i]
       output.append(node('hr',''),node('b',link.name))
-      if (!r.value) return output.append(node('p','Couldn’t read this document. Open the link separately.'))
+      if (!r.value) return output.append(node('p',byaText('couldntReadThisDocumentOpenThe')))
       const items = Policy.highlights(r.value.text)
-      if (!items.length) output.append(node('p','No clear matches. Check the original.'))
+      if (!items.length) output.append(node('p',byaText('noClearMatchesCheckTheOriginal')))
       for (const item of items) evidence(output,(item.scope ? item.scope+' · ' : '')+item.summary,item.name+' · '+item.quote+'\n'+item.help)
     })
     if (docs.length) {
       const id = Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')
       bundle = {id,docs}
-      output.append(node('small','Public text may differ from your signed-in version.'),
-        button('Review sources & save…',async()=>{
+      output.append(node('small',byaText('publicTextMayDifferFromYour')),
+        button(byaText('reviewSourcesSave'),async()=>{
           try { if (!await api.runtime.sendMessage({openBundle:id})) throw new Error() }
-          catch { output.append(node('p','Reload this page and try again.')) }
+          catch { output.append(node('p',byaText('reloadThisPageAndTryAgain'))) }
         }))
     }
     review.previousElementSibling.remove()

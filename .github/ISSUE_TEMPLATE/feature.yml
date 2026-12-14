@@ -1,0 +1,25 @@
+name: Suggest a feature
+description: What decision would this help someone make?
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "Public report. Use fictional examples only. Never include personal details, contracts, email, session links or exports. [Report security concerns privately](https://github.com/rolfe099-sketch/Before-You-Agree/security/advisories/new)."
+  - type: textarea
+    id: answer1
+    attributes:
+      label: "What decision would this help someone make?"
+    validations:
+      required: true
+  - type: textarea
+    id: answer2
+    attributes:
+      label: "What would you like to happen?"
+    validations:
+      required: true
+  - type: textarea
+    id: answer3
+    attributes:
+      label: "Would it require new data or permissions?"
+    validations:
+      required: false

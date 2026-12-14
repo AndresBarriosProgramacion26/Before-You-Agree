@@ -4,7 +4,7 @@ This is an early developer preview. Fixes target the latest revision on main. Th
 
 ## Report privately
 
-Use the repository’s [Security tab](https://github.com/rolfe099-sketch/Before-You-Agree/security) and choose **Report a vulnerability** if available. If the option is missing, open a public issue asking the maintainer to enable private reporting. Keep the issue free of vulnerability details, private text and links with tokens.
+[Report a vulnerability privately on GitHub](https://github.com/rolfe099-sketch/Before-You-Agree/security/advisories/new) or email [security@eriksenlabs.com](mailto:security@eriksenlabs.com). Never put vulnerability details or private data in a public issue.
 
 Use a synthetic example. Include browser and extension versions, required permissions, expected behavior and impact. Never attach a browser profile or Policy Memory export.
 

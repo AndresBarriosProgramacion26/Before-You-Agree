@@ -22,6 +22,11 @@ for browser in ('chrome', 'firefox'):
     else:
         manifest['minimum_chrome_version'] = '120'
     entries = {p.relative_to(SRC).as_posix(): p.read_bytes() for p in files}
+    for path in sorted((SRC / '_locales').glob('*/messages.json')):
+        locale = path.parent.name
+        if browser == 'chrome' and locale == 'nb':
+            locale = 'no'
+        entries[f'_locales/{locale}/messages.json'] = path.read_bytes()
     entries['fonts/OFL.txt'] = (SRC / 'fonts/OFL.txt').read_bytes()
     entries['LICENSE.txt'] = (ROOT / 'LICENSE').read_bytes()
     entries['manifest.json'] = (json.dumps(manifest, indent=2) + '\n').encode()

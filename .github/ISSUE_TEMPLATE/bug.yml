@@ -1,0 +1,25 @@
+name: Report a bug
+description: Which browser, OS and extension version?
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Public report. Use fictional examples only. Never include personal details, contracts, email, session links or exports. [Report security concerns privately](https://github.com/rolfe099-sketch/Before-You-Agree/security/advisories/new)."
+  - type: textarea
+    id: answer1
+    attributes:
+      label: "Which browser, OS and extension version?"
+    validations:
+      required: true
+  - type: textarea
+    id: answer2
+    attributes:
+      label: "How can we reproduce this with fictional data?"
+    validations:
+      required: true
+  - type: textarea
+    id: answer3
+    attributes:
+      label: "What happened and what did you expect?"
+    validations:
+      required: false

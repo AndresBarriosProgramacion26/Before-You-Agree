@@ -11,7 +11,7 @@
 
 [Install](#install-a-development-build) · [Try the demo](docs/TESTING.md) · [Permissions](docs/ARCHITECTURE.md#permissions) · [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Roadmap](docs/ROADMAP.md) · [Contribute](CONTRIBUTING.md)
 
-A desktop Firefox and Chrome extension for privacy policies, cookie notices and terms of service. **0.4.0 is an unsigned developer preview.** There’s no account, tracking, remote AI or browser store release.
+A desktop Firefox and Chrome extension for privacy policies, cookie notices and terms of service. **0.5.0 is an unsigned release candidate.** There’s no account, tracking, remote AI or browser store release.
 
 ## See the summary where you decide
 
@@ -37,7 +37,7 @@ The three built-in permissions are **activeTab** to read the current tab when yo
 
 Open the [Privacy dashboard](docs/privacy.png) from the toolbar to check actual browser grants and saved data. Selecting a mode previews the scope. Use the separate request or removal button to apply a change. Site changes apply immediately, independently of setup. To switch from Everywhere to individual sites, revoke broad access first.
 
-The interface follows your system appearance and bundles IBM Plex Sans locally. Dates use your browser locale. The interface is in English.
+The interface follows your system appearance and bundles IBM Plex Sans locally. Dates use your browser locale. English and Norwegian Bokmål interface catalogs are included. Quoted text stays in its original language.
 
 ![The welcome guide with the three ways to review an agreement](docs/welcome.png)
 
@@ -101,6 +101,18 @@ Pin the icon for quick access. Use a test profile and fictional documents while 
 Local rules select passages for 15 topics and paraphrase a limited set of common statements. Some findings show only the source wording. It can miss an exception, a synonym, collapsed content or an embedded banner. English is the primary language and some Norwegian wording is recognized. Email checks compare wording, topic keywords and selected figures, so a match does not establish full disclosure. Read the original before making a decision. This tool cannot provide legal advice.
 
 Automatic policy monitoring, inbox integrations, semantic questions and answers, verified opt-out links and verification of actual tracking are on the [roadmap](docs/ROADMAP.md).
+
+## Help translate
+
+[Translate in your browser](TRANSLATING.md) · [Language progress](docs/LANGUAGES.md) · [Contributors](CONTRIBUTORS.md) · [Community guidelines](CODE_OF_CONDUCT.md)
+
+Contribute one phrase or a whole screen through a pull request. No local installation is required. Each contribution gets automated catalog and placeholder checks. We review policy analysis rules separately from interface translations.
+
+## Contact Eriksen Labs
+
+[Support](mailto:support@eriksenlabs.com) · [Privacy](mailto:privacy@eriksenlabs.com) · [Security](mailto:security@eriksenlabs.com) · [Report privately](https://github.com/rolfe099-sketch/Before-You-Agree/security/advisories/new) · [Discussions](https://github.com/rolfe099-sketch/Before-You-Agree/discussions)
+
+Use [fictional examples](SUPPORT.md) when asking for help. Never post a real agreement, email, personal screenshot or Policy Memory export.
 
 ## Help make the fine print easier to read
 

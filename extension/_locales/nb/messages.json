@@ -1,0 +1,1106 @@
+{
+  "cookieChoices": {
+    "message": "Valg for informasjonskapsler"
+  },
+  "whatTheBannerSaysTrackingNot": {
+    "message": "Dette sier banneret · Sporing er ikke kontrollert"
+  },
+  "accept": {
+    "message": "Godta"
+  },
+  "theEffectOfThisButtonIs": {
+    "message": "Det er uklart hva denne knappen gjør ut fra den synlige teksten."
+  },
+  "noMatchingButtonDetectedHere": {
+    "message": "Fant ingen tilsvarende knapp her."
+  },
+  "noTextExtracted": {
+    "message": "Fant ingen tekst."
+  },
+  "noDirectDeclineFoundCheckWhether": {
+    "message": "Fant ingen knapp for å avvise direkte. Sjekk om innstillingene gir flere valg."
+  },
+  "readBannerText": {
+    "message": "Les teksten i banneret"
+  },
+  "checkThisControlForMoreChoices": {
+    "message": "Se etter flere valg her."
+  },
+  "topicsToCheckInTheVisible": {
+    "message": "Emner i den synlige teksten. Utvid for å lese kilden."
+  },
+  "noMatchingTopicsReadTheText": {
+    "message": "Ingen emner funnet. Les teksten før du trekker konklusjoner."
+  },
+  "reviewCompare": {
+    "message": "Les og sammenlign →"
+  },
+  "documentExceedsScanLimitsPasteA": {
+    "message": "Dokumentet er for langt. Lim inn et kortere utdrag."
+  },
+  "beforeYouSignUp": {
+    "message": "Før du registrerer deg"
+  },
+  "linkedPolicies": {
+    "message": "Lenker til vilkår"
+  },
+  "reviewRequestsPublicTextFromThis": {
+    "message": "Når du velger gjennomgang, hentes offentlig tekst fra dette nettstedet. Åpne andre lenker separat."
+  },
+  "reviewLinkedAgreementsOnPage": {
+    "message": "Gjennomgå lenkede avtaler på siden"
+  },
+  "pageChangedOrBlockedOpenA": {
+    "message": "Siden ble endret eller blokkert. Åpne lenken separat."
+  },
+  "noPolicyDetected": {
+    "message": "Fant ingen vilkår"
+  },
+  "tryOpeningTheFullTermsOr": {
+    "message": "Åpne hele avtalen eller lim inn teksten for lokal gjennomgang. Noen innebygde bannere er utilgjengelige."
+  },
+  "manageSummariesForThisSite": {
+    "message": "Administrer sammendrag for dette nettstedet"
+  },
+  "thisPageCouldNotBeRead": {
+    "message": "Kunne ikke lese siden. Prøv en vanlig nettside eller lim inn teksten nedenfor."
+  },
+  "acceptedSelfreported": {
+    "message": "Godtatt (egen opplysning)"
+  },
+  "declinedSelfreported": {
+    "message": "Avvist (egen opplysning)"
+  },
+  "reviewedOnly": {
+    "message": "Kun gjennomgått"
+  },
+  "noSavedVersionsYet": {
+    "message": "Ingen lagrede versjoner ennå"
+  },
+  "openAPolicyClickBeforeYou": {
+    "message": "Åpne en avtale, klikk på Before You Agree i verktøylinjen og velg Les og sammenlign. Sjekk ordlyden og velg Lagre kopi."
+  },
+  "remove": {
+    "message": "Fjern"
+  },
+  "deleteThisSavedCopy": {
+    "message": "Slette denne kopien?"
+  },
+  "deleteAllListedPolicyCopiesPermanently": {
+    "message": "Slette alle oppførte kopier permanent?"
+  },
+  "showingTheLatestSavedCopyWith": {
+    "message": "Viser den nyeste lagrede kopien med denne ordlyden."
+  },
+  "copySavedOnThisDeviceThis": {
+    "message": "Kopien er lagret på denne enheten. Bare ordlyden er registrert."
+  },
+  "couldNotSaveCheckBrowserStorage": {
+    "message": "Kunne ikke lagre. Sjekk lagringsplassen i nettleseren og prøv igjen."
+  },
+  "saveAPreviousVersionFirstYou": {
+    "message": "Lagre en tidligere versjon først. Du kan lime inn eldre tekst fra et arkiv og oppgi tjenesten selv."
+  },
+  "sourceMatchUnconfirmedCheckThatThese": {
+    "message": "Kilden er ikke bekreftet. Sjekk at kopiene hører sammen."
+  },
+  "theComparisonCopyWasSavedLater": {
+    "message": "Sammenligningskopien ble lagret senere enn versjonen til høyre."
+  },
+  "identicalText": {
+    "message": "Identisk tekst"
+  },
+  "formattingOrOrderChanged": {
+    "message": "Formatering eller rekkefølge er endret"
+  },
+  "orderAndSpacingAloneAreIgnored": {
+    "message": "Endringer i rekkefølge og mellomrom ignoreres. Les hele teksten for å sjekke sammenhengen."
+  },
+  "groupedByTopicARewriteCan": {
+    "message": "Gruppert etter emne. Omskrevet tekst kan vises på begge sider. Vurder betydningen av hver endring."
+  },
+  "priority": {
+    "message": "★ Prioritert"
+  },
+  "comparisonCopy": {
+    "message": "Sammenligningskopi"
+  },
+  "thisVersion": {
+    "message": "Denne versjonen"
+  },
+  "noMatchingChangedText": {
+    "message": "Ingen tilsvarende endret tekst."
+  },
+  "saveCopy": {
+    "message": "Lagre kopi"
+  },
+  "checkTheSourceForPersonalDetails": {
+    "message": "Sjekk om kilden inneholder personopplysninger før du lagrer."
+  },
+  "savedWordingDoesNotEstablishAcceptance": {
+    "message": "Lagret tekst dokumenterer verken samtykke eller ikrafttredelsesdato."
+  },
+  "whatThisMeansForYou": {
+    "message": "Hva dette betyr for deg"
+  },
+  "noSpecificClausesDetected": {
+    "message": "Fant ingen konkrete vilkår"
+  },
+  "thisCanHappenWithUnfamiliarLanguage": {
+    "message": "Dette kan skyldes ukjent språk. Les kildeteksten."
+  },
+  "filterHighlightsBySection": {
+    "message": "Filtrer høydepunkter etter del"
+  },
+  "allSections": {
+    "message": "Alle deler"
+  },
+  "otherPassages": {
+    "message": "Andre utdrag"
+  },
+  "viewSourceWording": {
+    "message": "Vis ordlyden i kilden"
+  },
+  "topicMatchesAcrossTheDocument": {
+    "message": "Emner i hele dokumentet"
+  },
+  "chooseASavedVersion": {
+    "message": "Velg en lagret versjon …"
+  },
+  "policyMemory": {
+    "message": "Avtalearkiv"
+  },
+  "previousCopyFound": {
+    "message": "Fant en tidligere kopi"
+  },
+  "startATimeline": {
+    "message": "Start en tidslinje"
+  },
+  "saveACopyToCompareAgainst": {
+    "message": "Lagre en kopi for å kunne sammenligne med en fremtidig oppdatering."
+  },
+  "compareVersions": {
+    "message": "Sammenlign versjoner →"
+  },
+  "thisCopyWasRemoved": {
+    "message": "Denne kopien er fjernet."
+  },
+  "decisionUpdatedOnThisDevice": {
+    "message": "Valget er oppdatert på denne enheten."
+  },
+  "couldNotSaveThisDecision": {
+    "message": "Kunne ikke lagre valget."
+  },
+  "linkedAgreement": {
+    "message": "Lenket avtale"
+  },
+  "sourceText": {
+    "message": "Kildetekst"
+  },
+  "reviewCompareIndividually": {
+    "message": "Les og sammenlign enkeltvis"
+  },
+  "couldNotSaveCopiesCheckStorage": {
+    "message": "Kunne ikke lagre kopiene. Sjekk lagringsplassen."
+  },
+  "enterAServiceAnd1300000Characters": {
+    "message": "Oppgi en tjeneste og en avtaletekst på 1–300 000 tegn."
+  },
+  "privacyPolicy": {
+    "message": "Personvernerklæring"
+  },
+  "termsAndConditions": {
+    "message": "Vilkår og betingelser"
+  },
+  "cookiePolicy": {
+    "message": "Retningslinjer for informasjonskapsler"
+  },
+  "legalDocument": {
+    "message": "Juridisk dokument"
+  },
+  "manualPaste": {
+    "message": "Innlimt tekst"
+  },
+  "checkingPermissions": {
+    "message": "Sjekker tillatelser …"
+  },
+  "setupStatusAndTopicPreferencesAre": {
+    "message": "Oppsett og emnevalg lagres også her."
+  },
+  "couldNotCheckPermissionsCheckThe": {
+    "message": "Kunne ikke sjekke tillatelser. Sjekk utvidelsen i nettleserinnstillingene."
+  },
+  "prioritiesSaved": {
+    "message": "Prioriteringene er lagret."
+  },
+  "couldNotSavePrioritiesCheckBrowser": {
+    "message": "Kunne ikke lagre prioriteringene. Sjekk lagringsplassen og prøv igjen."
+  },
+  "thisCopyIsNoLongerAvailable": {
+    "message": "Denne kopien er ikke lenger tilgjengelig."
+  },
+  "pageScan": {
+    "message": "Lest fra nettsiden"
+  },
+  "theDocumentChangedOrCouldNot": {
+    "message": "Dokumentet er endret eller kunne ikke leses. Prøv å lime inn teksten."
+  },
+  "unableToLoadThisCopyOr": {
+    "message": "Kan ikke laste kopien eller fanen. Prøv å lime inn teksten."
+  },
+  "personalData": {
+    "message": "Personopplysninger"
+  },
+  "trackingAI": {
+    "message": "Sporing og KI"
+  },
+  "termsAccounts": {
+    "message": "Vilkår og kontoer"
+  },
+  "everyReviewChecksAll15Topics": {
+    "message": "Alle 15 emner sjekkes hver gang. Merk emnene du vil se først med en stjerne."
+  },
+  "star4SuggestedTopics": {
+    "message": "Merk fire foreslåtte emner"
+  },
+  "clearStars": {
+    "message": "Fjern stjerner"
+  },
+  "everyTopicHasTheSamePriority": {
+    "message": "Alle emner er likt prioritert. Fjern noen stjerner for å prioritere bestemte emner."
+  },
+  "noPrioritiesYet": {
+    "message": "Ingen prioriteringer ennå"
+  },
+  "onDemand": {
+    "message": "På forespørsel"
+  },
+  "selectedWebsites": {
+    "message": "Valgte nettsteder"
+  },
+  "everywhere": {
+    "message": "Overalt"
+  },
+  "partialAccess": {
+    "message": "Delvis tilgang"
+  },
+  "useTheToolbarWhenYouWant": {
+    "message": "Bruk verktøylinjen når du vil lese en avtale."
+  },
+  "showSummariesOnSitesYouApprove": {
+    "message": "Vis sammendrag på nettsteder du godkjenner."
+  },
+  "showSummariesAcrossTheWeb": {
+    "message": "Vis sammendrag på tvers av nettet."
+  },
+  "includedWithTheExtension": {
+    "message": "Følger med utvidelsen"
+  },
+  "activeTab": {
+    "message": "Aktiv fane"
+  },
+  "temporarilyReadTheCurrentPageWhen": {
+    "message": "Les siden midlertidig når du åpner utvidelsen fra verktøylinjen."
+  },
+  "scripting": {
+    "message": "Skript"
+  },
+  "runTheLocalScannerAndDisplay": {
+    "message": "Kjør det lokale søket og vis sammendrag på siden."
+  },
+  "storage": {
+    "message": "Lagring"
+  },
+  "keepSetupTopicPrioritiesAndCopies": {
+    "message": "Husk oppsett, prioriteringer og kopier du lagrer i nettleseren."
+  },
+  "currentAccess": {
+    "message": "Gjeldende tilgang"
+  },
+  "automaticScanningIsOffWebsitePermissions": {
+    "message": "Automatisk søk er av. Nettstedstilgang er fortsatt gitt."
+  },
+  "chooseWebsiteAccess": {
+    "message": "Velg nettstedstilgang"
+  },
+  "permissionDeclinedNoNewSiteWas": {
+    "message": "Tillatelsen ble avslått. Ingen nye nettsteder er aktivert."
+  },
+  "couldNotCompleteTheChangeCheck": {
+    "message": "Endringen kunne ikke fullføres. Sjekk tillatelsene nedenfor og i nettleseren."
+  },
+  "cannotReadWebsiteAccessCheckYour": {
+    "message": "Kunne ikke lese nettstedstilgang. Sjekk nettleserinnstillingene."
+  },
+  "switchToToolbarReviewsOnly": {
+    "message": "Bytt til gjennomgang kun fra verktøylinjen"
+  },
+  "noOngoingWebsiteAccess": {
+    "message": "Ingen varig nettstedstilgang"
+  },
+  "theToolbarCanReadThePage": {
+    "message": "Verktøylinjen kan lese siden du åpner den på. Du trenger ingen nettstedstilgang for å lime inn tekst."
+  },
+  "removeAllWebsiteAccess": {
+    "message": "Fjern all nettstedstilgang"
+  },
+  "onDemandIsActiveReloadOpen": {
+    "message": "På forespørsel er aktivert. Last inn åpne faner på nytt for å fjerne gjenværende kort."
+  },
+  "removeBroadAccessFirst": {
+    "message": "Fjern bred tilgang først"
+  },
+  "yourExistingWebsitePermissionsCoverMore": {
+    "message": "Tillatelsene dine dekker flere nettsteder. Fjern dem og godkjenn deretter hvert nettsted du vil beholde."
+  },
+  "removeAccessChooseSites": {
+    "message": "Fjern tilgang og velg nettsteder"
+  },
+  "broadAccessRemovedAddASite": {
+    "message": "Bred tilgang er fjernet. Legg til et nettsted nedenfor."
+  },
+  "allowAutomaticSummaries": {
+    "message": "Tillat automatiske sammendrag"
+  },
+  "accessUpdatedReloadTheWebsiteTo": {
+    "message": "Tilgangen er oppdatert. Last siden på nytt for å se sammendrag."
+  },
+  "websiteOrURL": {
+    "message": "Nettsted eller nettadresse"
+  },
+  "enterOneWebsiteHTTPSIsThe": {
+    "message": "Oppgi ett nettsted. HTTPS er standard."
+  },
+  "toSpotNoticesAsTheyAppear": {
+    "message": "For å oppdage varsler når de vises trenger vi lesetilgang til alle sider på dette vertsnavnet med denne protokollen, også andre stier og porter. Andre underdomener krever egen godkjenning."
+  },
+  "alreadyEnabled": {
+    "message": "Allerede aktivert"
+  },
+  "requestAccessToThisSite": {
+    "message": "Be om tilgang til dette nettstedet"
+  },
+  "allHTTPAndHTTPSWebsites": {
+    "message": "Alle HTTP- og HTTPS-nettsteder"
+  },
+  "toFindSignupTermsCookieBanners": {
+    "message": "For å oppdage registreringsvilkår, samtykkebannere og avtaler automatisk kjører søket på alle tillatte sider, også sensitive nettsteder. Nettleseren kan vise «Tilgang til dataene dine for alle nettsteder»."
+  },
+  "everywhereIsActive": {
+    "message": "Overalt er aktivert"
+  },
+  "requestAccessToAllWebsites": {
+    "message": "Be om tilgang til alle nettsteder"
+  },
+  "thisAccessCanIncludeTypedData": {
+    "message": "Tilgangen kan omfatte det du skriver. Søket hopper over verdier i inndatafelt og analyserer synlig tekst lokalt. Avtaler hentes først når du velger gjennomgang. Avslag bevarer gjeldende tilgang."
+  },
+  "websitePermissionsGrantedByYourBrowser": {
+    "message": "Nettstedstillatelser gitt i nettleseren"
+  },
+  "revoke": {
+    "message": "Trekk tilbake"
+  },
+  "websiteAccessRemovedRefreshOpenPages": {
+    "message": "Nettstedstilgang fjernet. Last åpne sider på nytt."
+  },
+  "revokeAllWebsiteAccess": {
+    "message": "Trekk tilbake all nettstedstilgang"
+  },
+  "moreMatchesInTheSourceText": {
+    "message": "Flere treff i kildeteksten."
+  },
+  "aiTraining": {
+    "message": "KI-trening"
+  },
+  "canTheyUseYourWorkTo": {
+    "message": "Kan de bruke arbeidet ditt til å trene modeller? Se etter reservasjonsmuligheter og grenser for privat innhold."
+  },
+  "dataSharing": {
+    "message": "Deling av data"
+  },
+  "checkWhoReceivesYourInformationAnd": {
+    "message": "Sjekk hvem som mottar opplysningene dine, og om det gis penger eller andre fordeler i bytte."
+  },
+  "retentionDeletion": {
+    "message": "Lagring og sletting"
+  },
+  "checkWhenTheClockStartsAnd": {
+    "message": "Sjekk når fristen starter og om sikkerhetskopier eller lovbestemte unntak forlenger den."
+  },
+  "renewalCancellation": {
+    "message": "Fornyelse og oppsigelse"
+  },
+  "checkTheNextChargeCancellationDeadline": {
+    "message": "Sjekk neste belastning, oppsigelsesfrist og vilkår for refusjon."
+  },
+  "contentRights": {
+    "message": "Innholdsrettigheter"
+  },
+  "keepingOwnershipCanStillLetThe": {
+    "message": "Selv om du beholder eierskapet, kan tjenesten få rett til gjenbruk eller viderelisensiering."
+  },
+  "adsProfiling": {
+    "message": "Reklame og profilering"
+  },
+  "lookForProfilingAcrossSitesAnd": {
+    "message": "Se etter profilering på tvers av nettsteder og egne valg for personlig tilpasset reklame."
+  },
+  "location": {
+    "message": "Posisjon"
+  },
+  "checkWhetherTheyUseAnApproximate": {
+    "message": "Sjekk om de bruker omtrentlig område eller nøyaktige koordinater."
+  },
+  "disputes": {
+    "message": "Tvister"
+  },
+  "lookForLimitsOnWhereAnd": {
+    "message": "Se etter begrensninger på hvor og hvordan du kan fremme krav, og eventuelle reservasjonsfrister."
+  },
+  "accountAccess": {
+    "message": "Kontotilgang"
+  },
+  "checkWhenTheServiceCanRestrict": {
+    "message": "Sjekk når tjenesten kan begrense eller stenge kontoen."
+  },
+  "yourChoices": {
+    "message": "Dine valg"
+  },
+  "checkHowToWithdrawAChoice": {
+    "message": "Sjekk hvordan du kan trekke tilbake et valg, protestere eller be om en kopi."
+  },
+  "analytics": {
+    "message": "Analyse"
+  },
+  "lookForWhatIsMeasuredWho": {
+    "message": "Se etter hva som måles, hvem som utfører analysen og hvordan du kan si nei."
+  },
+  "legitimateInterest": {
+    "message": "Berettiget interesse"
+  },
+  "lookForSeparateObjectionControlsIn": {
+    "message": "Se etter egne muligheter for å protestere i de detaljerte innstillingene."
+  },
+  "informationCollected": {
+    "message": "Opplysninger som samles inn"
+  },
+  "checkWhichIdentifiersAndActivityAre": {
+    "message": "Sjekk hvilke identifikatorer og aktiviteter som er inkludert."
+  },
+  "security": {
+    "message": "Sikkerhet"
+  },
+  "checkWhichSafeguardsTheServiceDescribes": {
+    "message": "Sjekk hvilke sikkerhetstiltak tjenesten beskriver og hva de omfatter."
+  },
+  "changesToTerms": {
+    "message": "Endringer i vilkår"
+  },
+  "checkWhenNewRulesTakeEffect": {
+    "message": "Sjekk når nye regler trer i kraft og hvordan du blir varslet."
+  },
+  "otherWording": {
+    "message": "Annen ordlyd"
+  },
+  "decline": {
+    "message": "Avvis"
+  },
+  "settings": {
+    "message": "Innstillinger"
+  },
+  "checkTheCondition": {
+    "message": "Sjekk betingelsen ·"
+  },
+  "checkWhenToCancel": {
+    "message": "Sjekk når du må si opp ·"
+  },
+  "checkSeparatelyForOtherSharing": {
+    "message": "Sjekk annen deling separat."
+  },
+  "whoHandlesBilling": {
+    "message": "Hvem håndterer faktureringen?"
+  },
+  "whichTermsApply": {
+    "message": "Hvilke vilkår gjelder?"
+  },
+  "readTheReferencedAgreementTooThis": {
+    "message": "Les også avtalen det vises til. Bare teksten du har oppgitt er gjennomgått."
+  },
+  "isUptimeGuaranteed": {
+    "message": "Er oppetiden garantert?"
+  },
+  "checkWhichServiceAgreementCoversAn": {
+    "message": "Sjekk hvilken tjenesteavtale som dekker driftsavbrudd."
+  },
+  "canAFailedScanPass": {
+    "message": "Kan en mislykket skanning bli godkjent?"
+  },
+  "checkTheLogBeforeRelyingOn": {
+    "message": "Sjekk loggen før du stoler på en godkjent kontroll."
+  },
+  "whatIfYouUseTheFree": {
+    "message": "Hva om du bruker gratisversjonen?"
+  },
+  "checkTheWarrantyDisclaimerBeforeRelying": {
+    "message": "Sjekk garantifraskrivelsen før du baserer deg på gratisversjonen."
+  },
+  "canYouUseItCommercially": {
+    "message": "Kan du bruke det kommersielt?"
+  },
+  "checkTheLicenceConditionsForRedistribution": {
+    "message": "Sjekk lisensvilkårene for videredistribusjon."
+  },
+  "whatLimitsCompensation": {
+    "message": "Hva begrenser erstatningen?"
+  },
+  "checkTheCapTheTimePeriod": {
+    "message": "Sjekk beløpsgrensen, tidsperioden og eventuelle unntak for produktet du bruker."
+  },
+  "whenDoExtraDataTermsApply": {
+    "message": "Når gjelder ekstra datavilkår?"
+  },
+  "readTheSeparateDataTermsIf": {
+    "message": "Les de separate datavilkårene hvis de gjelder for din bruk."
+  },
+  "whereDoesTheDataStay": {
+    "message": "Hvor oppbevares dataene?"
+  },
+  "checkTheStorageLocationForThe": {
+    "message": "Sjekk lagringsstedet for produktet du bruker."
+  },
+  "whatCanTheAppAccess": {
+    "message": "Hva har appen tilgang til?"
+  },
+  "checkThePermissionsShownDuringInstallation": {
+    "message": "Sjekk tillatelsene som vises under installasjonen."
+  },
+  "whichUsesAreRestricted": {
+    "message": "Hvilken bruk er begrenset?"
+  },
+  "checkWhetherYourIntendedUseIs": {
+    "message": "Sjekk om et unntak dekker din planlagte bruk."
+  },
+  "whenCouldYouLoseAccess": {
+    "message": "Når kan du miste tilgang?"
+  },
+  "lookForNoticePeriodsAndHow": {
+    "message": "Se etter varslingsfrister og hvordan du kan hente ut dataene dine."
+  },
+  "whenShouldYouCancel": {
+    "message": "Når bør du si opp?"
+  },
+  "checkTheDeadlineBeforeTheNext": {
+    "message": "Sjekk fristen før neste belastning."
+  },
+  "howAreDisputesHandled": {
+    "message": "Hvordan håndteres tvister?"
+  },
+  "lookForAnOptoutDeadline": {
+    "message": "Se etter en frist for å reservere deg."
+  },
+  "canTheServiceReuseYourWork": {
+    "message": "Kan tjenesten gjenbruke arbeidet ditt?"
+  },
+  "checkWhetherTheLicenceContinuesAfter": {
+    "message": "Sjekk om lisensen fortsetter etter at kontoen er slettet."
+  },
+  "newWordingAlsoAppearsInThe": {
+    "message": "Den nye ordlyden står også i e-posten."
+  },
+  "topicAndFiguresAppearInThe": {
+    "message": "Emne og tall står i e-posten. Sjekk betingelsene."
+  },
+  "relatedTopicOnlyCheckWhetherThe": {
+    "message": "Kun beslektet emne. Sjekk om e-posten forklarer endringen."
+  },
+  "newWordingAboutAPossibleUse": {
+    "message": "Ny ordlyd om mulig bruk eller tillatelse"
+  },
+  "newWording": {
+    "message": "Ny ordlyd"
+  },
+  "possibleProtectionRemovedCheckForReplacement": {
+    "message": "Mulig beskyttelse fjernet · se etter erstatningstekst"
+  },
+  "removedWording": {
+    "message": "Fjernet ordlyd"
+  },
+  "checkChangesToConditionsOrExceptions": {
+    "message": "Sjekk endringer i betingelser eller unntak"
+  },
+  "wordingChanged": {
+    "message": "Endret ordlyd"
+  },
+  "showSummary": {
+    "message": "Vis sammendrag"
+  },
+  "minimize": {
+    "message": "Minimer"
+  },
+  "dismissBeforeYouAgree": {
+    "message": "Lukk Before You Agree"
+  },
+  "checkForIndividualControls": {
+    "message": "Se etter individuelle valg."
+  },
+  "effectUnclearFromThisBanner": {
+    "message": "Virkningen er uklar ut fra banneret."
+  },
+  "noDirectDeclineDetectedCheckThe": {
+    "message": "Fant ikke et direkte avslag. Sjekk innstillingene."
+  },
+  "bannerWordingOnlyTrackingIsntVerified": {
+    "message": "Bare ordlyden i banneret. Sporing er ikke kontrollert."
+  },
+  "bannerText": {
+    "message": "Bannertekst"
+  },
+  "beforeYouContinue": {
+    "message": "Før du fortsetter"
+  },
+  "originalNotice": {
+    "message": "Opprinnelig varsel"
+  },
+  "linkedDocumentsHaventBeenRead": {
+    "message": "Lenkede dokumenter er ikke lest."
+  },
+  "reviewRequestsPublicTextFromThisAlt": {
+    "message": "Ved gjennomgang hentes offentlig tekst fra nettstedet."
+  },
+  "openTheseLinksSeparatelyToCheck": {
+    "message": "Åpne lenkene separat for å sjekke dem."
+  },
+  "policyFound": {
+    "message": "Fant vilkår"
+  },
+  "noClearHighlightsCheckTheOriginal": {
+    "message": "Ingen tydelige treff. Sjekk originalen."
+  },
+  "visibleWordingOnlyUseTheToolbar": {
+    "message": "Bare synlig ordlyd. Bruk verktøylinjen for å sammenligne eller lagre."
+  },
+  "readingPublicText": {
+    "message": "Leser offentlig tekst …"
+  },
+  "couldntReadThisDocumentOpenThe": {
+    "message": "Kunne ikke lese dokumentet. Åpne lenken separat."
+  },
+  "noClearMatchesCheckTheOriginal": {
+    "message": "Ingen tydelige treff. Sjekk originalen."
+  },
+  "publicTextMayDifferFromYour": {
+    "message": "Offentlig tekst kan avvike fra versjonen du ser når du er logget inn."
+  },
+  "reviewSourcesSave": {
+    "message": "Les kilder og lagre …"
+  },
+  "reloadThisPageAndTryAgain": {
+    "message": "Last inn siden på nytt og prøv igjen."
+  },
+  "continuingConfirmsYoureAnAdultAnd": {
+    "message": "Ved å fortsette bekrefter du at du er voksen og har lest og godtatt avtalene nedenfor."
+  },
+  "yourInformationMayBeUsedFor": {
+    "message": "Opplysningene dine kan brukes til markedsføring. Du kan når som helst reservere deg."
+  },
+  "aMarketingrelatedBoxIsCheckedReview": {
+    "message": "Et felt for markedsføring er avkrysset. Sjekk det før du fortsetter."
+  },
+  "theseDocumentsAreLinkedHereThe": {
+    "message": "Det er lenker til disse dokumentene her. Den synlige teksten forklarer ikke hva det betyr å fortsette."
+  },
+  "openSeparately": {
+    "message": "Åpne separat"
+  },
+  "privacy": {
+    "message": "Personvern"
+  },
+  "cookies": {
+    "message": "Informasjonskapsler"
+  },
+  "terms": {
+    "message": "Vilkår"
+  },
+  "couldNotLoadYourPrioritiesYou": {
+    "message": "Kunne ikke laste prioriteringene. Du kan hoppe over oppsettet og prøve igjen i Innstillinger."
+  },
+  "couldNotCheckPermissionsYouCan": {
+    "message": "Kunne ikke sjekke tillatelser. Du kan fullføre og sjekke Personvern senere."
+  },
+  "couldNotSaveStarsTryAgain": {
+    "message": "Kunne ikke lagre stjernene. Prøv igjen eller hopp over oppsettet. Nettstedstillatelser håndteres separat."
+  },
+  "local": {
+    "message": "Lokalt"
+  },
+  "readingThisTab": {
+    "message": "Leser denne fanen …"
+  },
+  "pasteText": {
+    "message": "Lim inn tekst"
+  },
+  "policyMemoryBeforeYouAgree": {
+    "message": "Avtalearkiv · Before You Agree"
+  },
+  "reviewText": {
+    "message": "Les tekst"
+  },
+  "onThisDevice": {
+    "message": "På denne enheten"
+  },
+  "saveAPolicyTodayAndCompare": {
+    "message": "Lagre vilkårene i dag og sammenlign versjoner når ordlyden endres."
+  },
+  "reviewNewText": {
+    "message": "Les ny tekst"
+  },
+  "exportCopies": {
+    "message": "Eksporter kopier"
+  },
+  "deleteAllCopies": {
+    "message": "Slett alle kopier"
+  },
+  "pasteAPolicyOrSelectedClauses": {
+    "message": "Lim inn en avtale eller utvalgte vilkår. Utelat personopplysninger og kontodetaljer."
+  },
+  "serviceOrWebsite": {
+    "message": "Tjeneste eller nettsted"
+  },
+  "documentType": {
+    "message": "Dokumenttype"
+  },
+  "other": {
+    "message": "Annet"
+  },
+  "documentTitleOptional": {
+    "message": "Dokumenttittel (valgfritt)"
+  },
+  "policyText": {
+    "message": "Avtaletekst"
+  },
+  "reviewLocally": {
+    "message": "Les lokalt →"
+  },
+  "linkedAgreements": {
+    "message": "Lenkede avtaler"
+  },
+  "publicTextFromTheSignupPages": {
+    "message": "Offentlig tekst fra lenkene på registreringssiden. Sjekk om teksten inneholder personopplysninger. Lagring registrerer kun en gjennomgang."
+  },
+  "saveReviewedCopies": {
+    "message": "Lagre gjennomgåtte kopier"
+  },
+  "recordYourDecision": {
+    "message": "Registrer valget ditt"
+  },
+  "thisOptionalNoteRecordsWhatYou": {
+    "message": "Dette valgfrie notatet inneholder det du selv oppgir. Ingenting sendes til nettstedet."
+  },
+  "decision": {
+    "message": "Valg"
+  },
+  "iAcceptedThisVersion": {
+    "message": "Jeg godtok denne versjonen"
+  },
+  "iDeclinedThisVersion": {
+    "message": "Jeg avviste denne versjonen"
+  },
+  "decisionDateOptional": {
+    "message": "Dato for valget (valgfritt)"
+  },
+  "choicesOptional": {
+    "message": "Valg (valgfritt)"
+  },
+  "saveDecision": {
+    "message": "Lagre valg"
+  },
+  "highlights": {
+    "message": "Høydepunkter"
+  },
+  "changes": {
+    "message": "Endringer"
+  },
+  "compareThisVersionWith": {
+    "message": "Sammenlign denne versjonen med"
+  },
+  "checkAnUpdateEmail": {
+    "message": "Sjekk en e-post om endringer"
+  },
+  "pasteOnlyTheAnnouncementEmailText": {
+    "message": "Lim bare inn kunngjøringen. E-postteksten blir i denne fanen. Vi sjekker ordlyd, emner og tall. Les e-posten for å se sammenhengen."
+  },
+  "checkTheOriginal": {
+    "message": "Sjekk originalen"
+  },
+  "localRulesCanMissContextExceptions": {
+    "message": "Lokale regler kan gå glipp av sammenheng, unntak og nektelser. Les den nøyaktige ordlyden før du bestemmer deg."
+  },
+  "choosePriorities": {
+    "message": "Velg prioriteringer →"
+  },
+  "topicPriorities": {
+    "message": "Prioriterte emner"
+  },
+  "pageAccessStorage": {
+    "message": "Sidetilgang og lagring"
+  },
+  "privacyDashboard": {
+    "message": "Personvernoversikt"
+  },
+  "manageAutomaticSummariesBrowserPermissionsAnd": {
+    "message": "Administrer automatiske sammendrag, nettlesertillatelser og lagrede data."
+  },
+  "manageAccess": {
+    "message": "Administrer tilgang"
+  },
+  "revisitSetup": {
+    "message": "Gå gjennom oppsettet igjen"
+  },
+  "ibmPlexSansLicense": {
+    "message": "Lisens for IBM Plex Sans"
+  },
+  "sourceOnGitHub": {
+    "message": "Kildekode på GitHub ↗"
+  },
+  "privacyNotice": {
+    "message": "Personvernerklæring ↗"
+  },
+  "chooseWhereSummariesAppearCheckBrowser": {
+    "message": "Velg hvor sammendrag skal vises, sjekk nettlesertillatelser og administrer lagrede data."
+  },
+  "websiteAccess": {
+    "message": "Nettstedstilgang"
+  },
+  "savedInThisBrowser": {
+    "message": "Lagret i denne nettleseren"
+  },
+  "copiesIncludeTextExcerptsAndAny": {
+    "message": "Kopier inkluderer tekst, utdrag og eventuelle notater om valg. Ingen ekstra kryptering eller synkronisering. Eksport bruker ukryptert JSON."
+  },
+  "exportOrDeleteCopies": {
+    "message": "Eksporter eller slett kopier →"
+  },
+  "whatLeavesYourDevice": {
+    "message": "Hva forlater enheten din?"
+  },
+  "analysisRunsLocallyWeReceiveNo": {
+    "message": "Analysen kjøres lokalt. Vi mottar ingen sidetekst, e-poster eller bruksstatistikk."
+  },
+  "reviewingLinksRequestsUpToSix": {
+    "message": "Gjennomgang av lenker henter opptil seks dokumenter fra samme nettsted uten informasjonskapsler eller henvisningsadresse. Nettstedet ser IP-adressen din og stiene du ber om."
+  },
+  "openingALinkDirectlyIsA": {
+    "message": "Å åpne en lenke direkte er et vanlig nettbesøk."
+  },
+  "thisDescribesHowTheExtensionWorks": {
+    "message": "Dette beskriver hvordan utvidelsen fungerer. Den lagrer ingen aktivitets- eller trafikklogg."
+  },
+  "whatTheScannerReads": {
+    "message": "Hva søket leser"
+  },
+  "itChecksHeadingsLinksNoticesButton": {
+    "message": "Det sjekker overskrifter, lenker, varsler, knapper og markedsføringsvalg på hovedsiden. Det hopper over verdier i inndatafelt. Nettsider kan vise personopplysninger i teksten."
+  },
+  "managePriorities": {
+    "message": "Administrer prioriteringer →"
+  },
+  "welcomeBeforeYouAgree": {
+    "message": "Velkommen · Before You Agree"
+  },
+  "skipSetup": {
+    "message": "Hopp over oppsett"
+  },
+  "step1Of3": {
+    "message": "Trinn 1 av 3"
+  },
+  "knowWhatYoureAgreeingTo": {
+    "message": "Vit hva du godtar"
+  },
+  "seeSummariesBesideSignupFormsAnd": {
+    "message": "Se sammendrag ved registrering og i samtykkebannere, eller les en side fra verktøylinjen."
+  },
+  "understandTheChoices": {
+    "message": "Forstå valgene"
+  },
+  "seeWhatTheSiteSaysAbout": {
+    "message": "Se hva nettstedet sier om å godta eller avvise informasjonskapsler. Du bestemmer hvilken knapp du trykker på."
+  },
+  "readTheKeyClauses": {
+    "message": "Les viktige vilkår"
+  },
+  "findTopicsLikeDataSharingOr": {
+    "message": "Finn emner som datadeling eller automatisk fornyelse. Utvid et treff for å lese den opprinnelige ordlyden."
+  },
+  "spotWhatChanged": {
+    "message": "Se hva som er endret"
+  },
+  "saveACopyInPolicyMemory": {
+    "message": "Lagre en kopi i avtalearkivet og sammenlign med neste versjon, selv flere måneder senere."
+  },
+  "reviewsStayOnThisDeviceOnly": {
+    "message": "Gjennomgangen blir på denne enheten. Bare du kan velge å lagre en kopi."
+  },
+  "whatMattersToYou": {
+    "message": "Hva er viktig for deg?"
+  },
+  "back": {
+    "message": "Tilbake"
+  },
+  "continue": {
+    "message": "Fortsett →"
+  },
+  "optionalYourStarsTakeEffectWhen": {
+    "message": "Valgfritt. Stjernene gjelder når du fullfører oppsettet."
+  },
+  "whereShouldSummariesAppear": {
+    "message": "Hvor skal sammendrag vises?"
+  },
+  "onDemandStartsWithNoOngoing": {
+    "message": "På forespørsel gir ingen varig tilgang. Du kan endre dette senere under Personvern."
+  },
+  "websitePermissionsTakeEffectImmediatelyFinish": {
+    "message": "Nettstedstillatelser trer i kraft med en gang. Fullfør for å lagre prioriteringene."
+  },
+  "finishSetup": {
+    "message": "Fullfør oppsettet"
+  },
+  "backToPriorities": {
+    "message": "Tilbake til prioriteringer"
+  },
+  "workspace": {
+    "message": "Arbeidsområde"
+  },
+  "forExampleMarketplaceAppAgreement": {
+    "message": "For eksempel avtale for markedsplassapper"
+  },
+  "pasteTheOriginalWordingHere": {
+    "message": "Lim inn den opprinnelige ordlyden her …"
+  },
+  "forExampleOptedOutOfMarketing": {
+    "message": "For eksempel reservert mot markedsføring"
+  },
+  "wereUpdatingOurPrivacyPolicy": {
+    "message": "Vi oppdaterer personvernerklæringen vår …"
+  },
+  "extensionDescription": {
+    "message": "Les vilkår, forstå valg om informasjonskapsler og sammenlign avtaler. Analysen skjer på enheten."
+  },
+  "editDecision": {
+    "message": "Rediger valg"
+  },
+  "scannerInactive": {
+    "message": "Søk er av"
+  },
+  "sourceFingerprint": {
+    "message": "Kildens fingeravtrykk"
+  },
+  "removedRestriction": {
+    "message": "Tidligere begrensning fjernet · sjekk den nye tillatelsen"
+  },
+  "newRestriction": {
+    "message": "Ny begrensning for denne praksisen"
+  },
+  "changeCount": {
+    "message": "$1 lagt til · $2 fjernet"
+  },
+  "wordCount": {
+    "message": "$1 ord · Hentet $2"
+  },
+  "savedCount": {
+    "message": "$1 lagrede kopier"
+  },
+  "inventoryCounts": {
+    "message": "$1 med valg · $2 stjernemerkede emner"
+  },
+  "manageAccessMode": {
+    "message": "Gjeldende tilgang · $1. Administrer nettstedstillatelser og lagrede data."
+  },
+  "priorityLabel": {
+    "message": "Prioriter $1"
+  },
+  "prioritySingle": {
+    "message": "$1 prioritering"
+  },
+  "priorityPlural": {
+    "message": "$1 prioriteringer"
+  },
+  "accessScope": {
+    "message": "Alle sider på $1"
+  },
+  "revokeHost": {
+    "message": "Trekk tilbake $1"
+  },
+  "billingParty": {
+    "message": "$1 håndterer fornyelser, fakturering og refusjoner."
+  },
+  "billingRules": {
+    "message": "Sjekk $1 for regler om oppsigelse og refusjon."
+  },
+  "termsApply": {
+    "message": "$1 følger $2."
+  },
+  "emailMissing": {
+    "message": "Ingen tilsvarende nøkkelord i e-posten for $1."
+  },
+  "emailFigures": {
+    "message": "Beslektet emne, men finner ikke $1 i den aktuelle e-postteksten."
+  },
+  "amountChange": {
+    "message": "Beløp endret fra $1 til $2"
+  },
+  "periodChange": {
+    "message": "Tidsperiode endret fra $1 til $2"
+  },
+  "agreementSingle": {
+    "message": "Les $1 lenket avtale"
+  },
+  "agreementPlural": {
+    "message": "Les $1 lenkede avtaler"
+  },
+  "documentsRead": {
+    "message": "$1 av $2 dokumenter lest"
+  },
+  "setupStep": {
+    "message": "Trinn $1 av 3"
+  },
+  "retentionPeriod": {
+    "message": "Etter «$1» beholder tjenesten «$2» i $3."
+  },
+  "trainingNo": {
+    "message": "Tjenesten utelukker bruk av «$1» til KI-trening."
+  },
+  "trainingMay": {
+    "message": "Tjenesten kan bruke «$1» til KI-trening."
+  },
+  "trainingWill": {
+    "message": "Tjenesten vil bruke «$1» til KI-trening."
+  },
+  "trainingYes": {
+    "message": "Tjenesten bruker «$1» til KI-trening."
+  },
+  "contact": {
+    "message": "Kontakt"
+  },
+  "support": {
+    "message": "Brukerstøtte"
+  },
+  "translations": {
+    "message": "Bidra med oversettelse ↗"
+  },
+  "analysisNotice": {
+    "message": "Grensesnittspråket endrer ikke kildeteksten. Analysen fungerer best på engelsk og har enkelte norske regler."
+  },
+  "versionLabel": {
+    "message": "versjon"
+  },
+  "updatedLabel": {
+    "message": "oppdatert"
+  },
+  "publishedLabel": {
+    "message": "publisert"
+  },
+  "effectiveLabel": {
+    "message": "gjelder fra"
+  }
+}

@@ -1,0 +1,25 @@
+name: Report an incorrect policy summary
+description: Which language and document type?
+labels: ["policy analysis"]
+body:
+  - type: markdown
+    attributes:
+      value: "Public report. Use fictional examples only. Never include personal details, contracts, email, session links or exports. [Report security concerns privately](https://github.com/rolfe099-sketch/Before-You-Agree/security/advisories/new)."
+  - type: textarea
+    id: answer1
+    attributes:
+      label: "Which language and document type?"
+    validations:
+      required: true
+  - type: textarea
+    id: answer2
+    attributes:
+      label: "Can you invent a brief clause that shows the problem?"
+    validations:
+      required: true
+  - type: textarea
+    id: answer3
+    attributes:
+      label: "What was misleading and which exception matters?"
+    validations:
+      required: false

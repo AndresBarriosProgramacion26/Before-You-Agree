@@ -4,13 +4,13 @@ globalThis.SiteAccess = (() => {
   const api = globalThis.browser || globalThis.chrome
   const all = ['https://*/*','http://*/*']
   const id = 'policy-hints'
-  const files = ['engine.js','scan.js','agreements.js','hints.js']
+  const files = ['i18n.js','engine.js','scan.js','agreements.js','hints.js']
   function site(value) {
     const raw = value.trim()
     if (!raw || /[\s*\\@]/.test(raw) || /^[a-z][\w+.-]*:\/\//i.test(raw) && !/^https?:\/\//i.test(raw)) return ''
     try {
       const url = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://'+raw)
-      if (!url.hostname || url.username || url.password || url.hostname.includes(':')) return ''
+      if (!url.hostname || url.username || url.password || /[:*]/.test(url.hostname)) return ''
       return url.protocol+'//'+url.hostname+'/*'
     } catch { return '' }
   }
@@ -37,7 +37,7 @@ globalThis.SiteAccess = (() => {
     else await api.scripting.registerContentScripts([config])
   }
   async function grant(before,pattern) {
-    if (pattern && (site(pattern.slice(0,-2)) !== pattern || before.grants.some(p=>all.includes(p)))) {
+    if (pattern !== undefined && (!pattern || site(pattern.slice(0,-2)) !== pattern || before.grants.some(p=>all.includes(p)))) {
       throw new Error('Remove broad access first')
     }
     const requested = pattern ? [pattern] : all

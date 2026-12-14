@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/rolfe099-sketch/Before-You-Agree/security/advisories/new
+    about: Do not disclose private or security-sensitive details in a public issue.
+  - name: Ask a question or discuss an idea
+    url: https://github.com/rolfe099-sketch/Before-You-Agree/discussions
+    about: Use Discussions for support, direction and translation coordination.
+  - name: Help translate
+    url: https://github.com/rolfe099-sketch/Before-You-Agree/blob/main/TRANSLATING.md
+    about: Edit a language catalog directly in your browser.

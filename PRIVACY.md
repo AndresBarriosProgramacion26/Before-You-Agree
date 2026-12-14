@@ -1,4 +1,6 @@
-# Privacy notice for Before You Agree 0.4.0
+# Privacy notice for Before You Agree 0.5.0
+
+For privacy questions contact [privacy@eriksenlabs.com](mailto:privacy@eriksenlabs.com). Emailing Eriksen Labs shares your address and message with us. Avoid including identifying information or agreements.
 
 The extension has no accounts, analytics, remote models, advertising SDKs or developer-operated backend. It does not send your policies, email text, watch list or history to the project. It does not read the browser cookie jar or access an email account.
 

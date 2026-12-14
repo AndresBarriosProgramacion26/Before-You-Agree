@@ -2,91 +2,99 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Policy Memory · Before You Agree</title>
+<title>__MSG_policyMemoryBeforeYouAgree__</title>
 <link rel="icon" href="icons/mark.svg">
 <link rel="stylesheet" href="style.css">
 <body class="reader">
 <header>
 <div class="wrap"><img src="icons/mark.svg" width="36" alt=""><strong>Before You Agree</strong>
-<nav aria-label="Workspace"><a href="#memory">Policy Memory</a><a href="#paste">Review text</a><a href="#privacy">Privacy</a><a href="#settings">Settings</a></nav>
-<span class="local" data-icon="lock">On this device</span></div>
+<nav aria-label="__MSG_workspace__"><a href="#memory">__MSG_policyMemory__</a><a href="#paste">__MSG_reviewText__</a><a href="#privacy">__MSG_privacy__</a><a href="#settings">__MSG_settings__</a></nav>
+<span class="local" data-icon="lock">__MSG_onThisDevice__</span></div>
 </header>
 <main class="wrap">
 <div id="status" role="status"></div>
 <section id="memory" hidden>
-<h1>Policy Memory</h1>
-<p>Save a policy today and compare versions when the wording changes.</p>
-<div class="row"><a class="primary" href="#paste">Review new text</a><button id="export" class="secondary">Export copies</button><button id="clear" class="text">Delete all copies</button></div>
+<h1>__MSG_policyMemory__</h1>
+<p>__MSG_saveAPolicyTodayAndCompare__</p>
+<div class="row"><a class="primary" href="#paste">__MSG_reviewNewText__</a><button id="export" class="secondary">__MSG_exportCopies__</button><button id="clear" class="text">__MSG_deleteAllCopies__</button></div>
 <div id="library"></div>
 </section>
 <section id="paste" hidden>
-<h1>Review text</h1>
-<p>Paste a policy or selected clauses. Leave out personal details and account information.</p>
+<h1>__MSG_reviewText__</h1>
+<p>__MSG_pasteAPolicyOrSelectedClauses__</p>
+<p>__MSG_analysisNotice__</p>
 <form id="manual" class="card">
-<div class="pair"><label>Service or website<input id="service" required maxlength="120" placeholder="example.org"></label>
-<label>Document type<select id="kind"><option>Privacy</option><option>Terms</option><option>Cookies</option><option>Other</option></select></label></div>
-<label>Document title (optional)<input id="document-title" maxlength="150" placeholder="For example, Marketplace app agreement"></label>
-<label>Policy text<textarea id="body" required rows="13" placeholder="Paste the original wording here…"></textarea></label>
-<button class="primary">Review locally →</button>
+<div class="pair"><label>__MSG_serviceOrWebsite__<input id="service" required maxlength="120" placeholder="example.org"></label>
+<label>__MSG_documentType__<select id="kind"><option value="Privacy">__MSG_privacy__</option><option value="Terms">__MSG_terms__</option><option value="Cookies">__MSG_cookies__</option><option value="Other">__MSG_other__</option></select></label></div>
+<label>__MSG_documentTitleOptional__<input id="document-title" maxlength="150" placeholder="__MSG_forExampleMarketplaceAppAgreement__"></label>
+<label>__MSG_policyText__<textarea id="body" required rows="13" placeholder="__MSG_pasteTheOriginalWordingHere__"></textarea></label>
+<button class="primary">__MSG_reviewLocally__</button>
 </form>
 </section>
-<section id="bundle" hidden><h1>Linked agreements</h1>
-<p>Public text from the signup page’s links. Check the wording for personal details. Saving records a review only.</p>
-<div id="bundle-list"></div><div class="row"><button class="primary" id="save-all">Save reviewed copies</button></div></section>
+<section id="bundle" hidden><h1>__MSG_linkedAgreements__</h1>
+<p>__MSG_publicTextFromTheSignupPages__</p>
+<div id="bundle-list"></div><div class="row"><button class="primary" id="save-all">__MSG_saveReviewedCopies__</button></div></section>
 <section id="review" hidden>
 <div class="kicker" id="source"></div>
 <h1 id="title"></h1>
 <div id="meta"></div>
 <div class="row" id="tools"></div>
-<details id="decision" class="card" hidden><summary>Record your decision</summary>
-<p>This optional note records what you tell us. It sends nothing to the site.</p>
-<label>Decision<select id="accepted"><option value="">Reviewed only</option><option value="accepted">I accepted this version</option><option value="declined">I declined this version</option></select></label>
-<label>Decision date (optional)<input id="decision-date" type="date"></label>
-<label>Choices (optional)<input id="choices" maxlength="240" placeholder="For example, opted out of marketing"></label>
-<button id="record" class="secondary">Save decision</button></details>
+<details id="decision" class="card" hidden><summary>__MSG_recordYourDecision__</summary>
+<p>__MSG_thisOptionalNoteRecordsWhatYou__</p>
+<label>__MSG_decision__<select id="accepted"><option value="">__MSG_reviewedOnly__</option><option value="accepted">__MSG_iAcceptedThisVersion__</option><option value="declined">__MSG_iDeclinedThisVersion__</option></select></label>
+<label>__MSG_decisionDateOptional__<input id="decision-date" type="date"></label>
+<label>__MSG_choicesOptional__<input id="choices" maxlength="240" placeholder="__MSG_forExampleOptedOutOfMarketing__"></label>
+<button id="record" class="secondary">__MSG_saveDecision__</button></details>
 <div class="layout">
 <article>
-<div class="row tabs"><button id="overview">Highlights</button><button id="compare">Changes</button><button id="original">Source text</button></div>
+<div class="row tabs"><button id="overview">__MSG_highlights__</button><button id="compare">__MSG_changes__</button><button id="original">__MSG_sourceText__</button></div>
 <div id="highlights"></div>
 <div id="changes" hidden>
 <div class="card">
-<label>Compare this version with<select id="baseline"></select></label>
-<details id="announcement"><summary>Check an update email</summary>
-<p>Paste only the announcement. Email text stays in this tab. We check wording, topics and figures. Read the email to verify the context.</p>
-<textarea id="email" rows="4" maxlength="30000" placeholder="We’re updating our privacy policy…"></textarea>
+<label>__MSG_compareThisVersionWith__<select id="baseline"></select></label>
+<details id="announcement"><summary>__MSG_checkAnUpdateEmail__</summary>
+<p>__MSG_pasteOnlyTheAnnouncementEmailText__</p>
+<textarea id="email" rows="4" maxlength="30000" placeholder="__MSG_wereUpdatingOurPrivacyPolicy__"></textarea>
 </details>
 </div>
 <div id="comparison"></div>
 </div>
 <div id="full" hidden><div class="card"><p id="hash"></p><div id="raw"></div></div></div>
 </article>
-<aside><div class="card" id="context"></div><div class="card"><h3>Check the original</h3><p>Local rules can miss context, exceptions and negations. Review the exact words before deciding.</p><a href="#settings">Choose priorities →</a></div></aside>
+<aside><div class="card" id="context"></div><div class="card"><h3>__MSG_checkTheOriginal__</h3><p>__MSG_localRulesCanMissContextExceptions__</p><a href="#settings">__MSG_choosePriorities__</a></div></aside>
 </div>
 </section>
 <section id="settings" hidden>
-<h1>Topic priorities</h1>
+<h1>__MSG_topicPriorities__</h1>
 <div id="watch"></div><div id="priority-status" class="sr-only" role="status"></div>
-<h2 class="options-title">Page access &amp; storage</h2>
-<div class="card option"><div><h3>Privacy dashboard</h3><p id="access-description">Manage automatic summaries, browser permissions and saved data.</p></div><a class="secondary" href="#privacy">Manage access</a></div>
-<div class="row legal"><a href="welcome.html">Revisit setup</a><a href="fonts/OFL.txt" target="_blank" rel="noopener">IBM Plex Sans license</a><a href="LICENSE.txt" target="_blank" rel="noopener">MPL 2.0</a><a href="https://github.com/rolfe099-sketch/Before-You-Agree" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a><a href="https://github.com/rolfe099-sketch/Before-You-Agree/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy notice ↗</a></div>
+<h2 class="options-title">__MSG_pageAccessStorage__</h2>
+<div class="card option"><div><h3>__MSG_privacyDashboard__</h3><p id="access-description">__MSG_manageAutomaticSummariesBrowserPermissionsAnd__</p></div><a class="secondary" href="#privacy">__MSG_manageAccess__</a></div>
+<section class="card"><h2>__MSG_contact__</h2>
+<p>__MSG_support__ · <a href="mailto:support@eriksenlabs.com">support@eriksenlabs.com</a></p>
+<p>__MSG_security__ · <a href="mailto:security@eriksenlabs.com">security@eriksenlabs.com</a></p>
+<p>__MSG_privacy__ · <a href="mailto:privacy@eriksenlabs.com">privacy@eriksenlabs.com</a></p>
+<a href="https://github.com/rolfe099-sketch/Before-You-Agree/blob/main/TRANSLATING.md" target="_blank" rel="noopener noreferrer">__MSG_translations__</a></section>
+<div class="row legal"><a href="welcome.html">__MSG_revisitSetup__</a><a href="fonts/OFL.txt" target="_blank" rel="noopener">__MSG_ibmPlexSansLicense__</a><a href="LICENSE.txt" target="_blank" rel="noopener">MPL 2.0</a><a href="https://github.com/rolfe099-sketch/Before-You-Agree" target="_blank" rel="noopener noreferrer">__MSG_sourceOnGitHub__</a><a href="https://github.com/rolfe099-sketch/Before-You-Agree/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">__MSG_privacyNotice__</a></div>
 </section>
 <section id="privacy" hidden>
-<h1>Privacy dashboard</h1>
-<p>Choose where summaries appear, check browser permissions and manage saved data.</p>
+<h1>__MSG_privacyDashboard__</h1>
+<p>__MSG_chooseWhereSummariesAppearCheckBrowser__</p>
 <div class="layout">
-<article><h2>Website access</h2><div id="permissions" class="card access-picker"></div></article>
+<article><h2>__MSG_websiteAccess__</h2><div id="permissions" class="card access-picker"></div></article>
 <aside>
-<div class="card"><h3>Saved in this browser</h3><div id="inventory"></div>
-<p>Copies include text, excerpts and any decision notes. No extra encryption or sync. Exports are plain JSON.</p>
-<a href="#memory">Export or delete copies →</a></div>
-<div class="card"><h3>What leaves your device?</h3>
-<p>Analysis runs locally. We receive no page text, emails or analytics.</p>
-<p>Reviewing links requests up to six documents from the same site without cookies or a referrer. The site sees your IP and the paths requested.</p>
-<p>Opening a link directly is a normal browser visit.</p>
-<small>This describes how the extension works. It keeps no activity or traffic log.</small></div>
-<div class="card"><h3>What the scanner reads</h3><p>It checks headings, links, notices, button labels and marketing checkbox states on the main page. It skips typed input values. A page can display personal details in its text.</p><a href="#settings">Manage priorities →</a></div>
+<div class="card"><h3>__MSG_savedInThisBrowser__</h3><div id="inventory"></div>
+<p>__MSG_copiesIncludeTextExcerptsAndAny__</p>
+<a href="#memory">__MSG_exportOrDeleteCopies__</a></div>
+<div class="card"><h3>__MSG_whatLeavesYourDevice__</h3>
+<p>__MSG_analysisRunsLocallyWeReceiveNo__</p>
+<p>__MSG_reviewingLinksRequestsUpToSix__</p>
+<p>__MSG_openingALinkDirectlyIsA__</p>
+<small>__MSG_thisDescribesHowTheExtensionWorks__</small></div>
+<div class="card"><h3>__MSG_whatTheScannerReads__</h3><p>__MSG_itChecksHeadingsLinksNoticesButton__</p><a href="#settings">__MSG_managePriorities__</a></div>
 </aside></div></section>
 </main>
+<script src="i18n.js"></script>
+<script src="interface.js"></script>
 <script src="icons.js"></script>
 <script src="access.js"></script>
 <script src="preferences.js"></script>

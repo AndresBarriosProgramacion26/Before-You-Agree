@@ -3,9 +3,9 @@ const key = doc => 'snapshot:' + doc.id
 const label = doc => doc.site + ' · ' + doc.title + ' · ' + dateLabel(doc.time) + ' · ' + doc.hash.slice(0,6)
 const same = (a,b) => a.site === b.site && a.kind === b.kind &&
   !!a.sourceId && a.sourceId === b.sourceId
-const decisionLabel = d => ({accepted:'Accepted (self-reported)',declined:'Declined (self-reported)'})[d.decision] || 'Reviewed only'
+const decisionLabel = d => ({accepted:byaText('acceptedSelfreported'),declined:byaText('declinedSelfreported')})[d.decision] || byaText('reviewedOnly')
 function details(doc) {
-  return Object.entries(doc.metadata || {}).map(([k,v])=>k+' '+v).join(' · ')
+  return Object.entries(doc.metadata || {}).map(([k,v])=>byaText(k+'Label')+' '+v).join(' · ')
 }
 const pages = ['memory','paste','review','settings','bundle','privacy']
 function display(id) {
@@ -22,8 +22,8 @@ function library() {
   $('clear').disabled = $('export').disabled = !snapshots.length
   if (!snapshots.length) {
     const empty = el('div',null,'card empty')
-    empty.append(icon('clock'), el('h2','No saved versions yet'),
-      el('p','Open a policy, click Before You Agree in your toolbar and choose Review & compare. Check the wording, then choose Save copy.'))
+    empty.append(icon('clock'), el('h2',byaText('noSavedVersionsYet')),
+      el('p',byaText('openAPolicyClickBeforeYou')))
     list.append(empty)
   }
   for (const doc of snapshots) {
@@ -31,8 +31,8 @@ function library() {
     const link = el('a', doc.site + ' · ' + doc.title)
     link.href = '#saved=' + doc.id
     link.append(el('small', dateLabel(doc.time) + ' · ' + doc.origin + ' · ' + decisionLabel(doc) + ' · ' + (details(doc) || doc.hash.slice(0,10))))
-    row.append(link, action('Remove',async () => {
-      if (!confirm('Delete this saved copy?')) return
+    row.append(link, action(byaText('remove'),async () => {
+      if (!confirm(byaText('deleteThisSavedCopy'))) return
       await api.storage.local.remove(key(doc))
       await route()
     }, 'text'))
@@ -40,7 +40,7 @@ function library() {
   }
 }
 $('clear').onclick = async () => {
-  if (!confirm('Delete all listed policy copies permanently?')) return
+  if (!confirm(byaText('deleteAllListedPolicyCopiesPermanently'))) return
   await api.storage.local.remove(snapshots.map(key))
   await route()
 }
@@ -60,7 +60,7 @@ async function save() {
     if (latest?.hash === doc.hash) {
       history.replaceState(null,'','#saved=' + latest.id)
       review(latest)
-      message('Showing the latest saved copy with this wording.')
+      message(byaText('showingTheLatestSavedCopyWith'))
       return
     }
     const record = {...doc, id:crypto.randomUUID(), savedAt:Date.now()}
@@ -69,10 +69,10 @@ async function save() {
       snapshots = [record,...stored]
       history.replaceState(null,'','#saved=' + record.id)
       review(record)
-      message('Copy saved on this device. This records the wording only.')
+      message(byaText('copySavedOnThisDeviceThis'))
     }
   } catch {
-    message('Could not save. Check browser storage space and try again.',true)
+    message(byaText('couldNotSaveCheckBrowserStorage'),true)
   } finally {
     if ($('save')) $('save').disabled = false
   }
@@ -100,38 +100,39 @@ function compare() {
   target.replaceChildren()
   const base = snapshots.find(d => d.id === $('baseline').value)
   if (!base) {
-    target.append(el('p','Save a previous version first. You can paste older wording from an archive and label the service yourself.'))
+    target.append(el('p',byaText('saveAPreviousVersionFirstYou')))
     return
   }
-  if (!same(base,current)) target.append(el('p','Source match unconfirmed. Check that these copies belong together.','warning'))
-  if (base.time > current.time) target.append(el('p','The comparison copy was saved later than the version on the right.','warning'))
+  if (!same(base,current)) target.append(el('p',byaText('sourceMatchUnconfirmedCheckThatThese'),'warning'))
+  if (base.time > current.time) target.append(el('p',byaText('theComparisonCopyWasSavedLater'),'warning'))
   const result = Policy.diff(base.text, current.text, priorities)
   const email = $('email').value.trim()
   if (!result.groups.length) {
-    target.append(el('h2',current.hash === base.hash ? 'Identical text' : 'Formatting or order changed'),
-      el('p','Order and spacing alone are ignored. Check the full text for changes in context.'))
+    target.append(el('h2',current.hash === base.hash ? byaText('identicalText') : byaText('formattingOrOrderChanged')),
+      el('p',byaText('orderAndSpacingAloneAreIgnored')))
     return
   }
-  target.append(el('h2', result.added.length + ' added · ' + result.removed.length + ' removed'),
-    el('p','Grouped by topic. A rewrite can show up on both sides. Check whether each change matters to you.'))
+  target.append(el('h2', byaText('changeCount',result.added.length,result.removed.length)),
+    el('p',byaText('groupedByTopicARewriteCan')))
 
   for (const group of result.groups) {
     const card = el('section', null,'card')
     const heading = el('h3',group.name)
-    if (group.pinned) heading.append(el('span','★ Priority','badge'))
+    if (group.pinned) heading.append(el('span',byaText('priority'),'badge'))
     card.append(heading)
     card.append(el('p', Policy.changeSummary(group), 'change-label'))
     if (email) {
-      const note = Policy.announcement(group,email)
-      card.append(el('p',note, note.startsWith('No matching') || note.includes('but no') ? 'warning' : 'note'))
+      const status = {}
+      const note = Policy.announcement(group,email,status)
+      card.append(el('p',note, status.missing ? 'warning' : 'note'))
     }
     const tokens = group.before.length === 1 && group.after.length === 1 ?
       Policy.words(group.before[0],group.after[0]) : null
     const pair = el('div',null,'pair')
-    for (const [title, lines, cls] of [['Comparison copy',group.before,'minus'],['This version',group.after,'plus']]) {
+    for (const [title, lines, cls] of [[byaText('comparisonCopy'),group.before,'minus'],[byaText('thisVersion'),group.after,'plus']]) {
       const side = el('div',null,cls)
       side.append(el('strong',title))
-      if (!lines.length) side.append(el('p','No matching changed text.'))
+      if (!lines.length) side.append(el('p',byaText('noMatchingChangedText')))
       else if (tokens) {
         const p = el('p')
         const old = cls === 'minus'
@@ -150,27 +151,26 @@ function review(doc) {
   display('review')
   $('source').textContent = doc.site + ' / ' + doc.origin
   $('title').textContent = doc.title
-  $('meta').textContent = doc.text.split(/\s+/).length.toLocaleString() + ' words · ' +
-    'Captured ' + dateLabel(doc.time) + (details(doc) ? ' · '+details(doc) : '')
+  $('meta').textContent = byaText('wordCount',doc.text.split(/\s+/).length.toLocaleString(),dateLabel(doc.time)) + (details(doc) ? ' · '+details(doc) : '')
   $('decision').hidden = !doc.id
   $('decision').open = false
-  $('decision').querySelector('summary').textContent = decisionLabel(doc) + (doc.decisionDate ? ' · '+doc.decisionDate : '') + ' · Edit decision'
+  $('decision').querySelector('summary').textContent = decisionLabel(doc) + (doc.decisionDate ? ' · '+doc.decisionDate : '') + ' · '+byaText('editDecision')
   $('accepted').value = doc.decision || ''
   $('decision-date').value = doc.decisionDate || ''
   $('choices').value = doc.choices || ''
   $('tools').replaceChildren()
   if (!doc.id) {
-    const button = action('Save copy', save, 'primary')
+    const button = action(byaText('saveCopy'), save, 'primary')
     button.id = 'save'
-    $('tools').append(button,el('small','Check the source for personal details before saving.'))
-  } else $('tools').append(el('small','Saved wording does not establish acceptance or the effective date.'))
+    $('tools').append(button,el('small',byaText('checkTheSourceForPersonalDetails')))
+  } else $('tools').append(el('small',byaText('savedWordingDoesNotEstablishAcceptance')))
   const topics = Policy.find(doc.text, priorities)
   const highlights = $('highlights')
   highlights.replaceChildren()
   const intro = el('div',null,'card')
   const facts = Policy.highlights(doc.text, priorities,12)
-  intro.append(el('h2',facts.length ? 'What this means for you' : 'No specific clauses detected'))
-  if (!facts.length) intro.append(el('p','This can happen with unfamiliar language. Review the source text.'))
+  intro.append(el('h2',facts.length ? byaText('whatThisMeansForYou') : byaText('noSpecificClausesDetected')))
+  if (!facts.length) intro.append(el('p',byaText('thisCanHappenWithUnfamiliarLanguage')))
   const scopes = new Map()
   for (const item of facts) {
     const scope = item.scope || ''
@@ -180,9 +180,9 @@ function review(doc) {
   const sections = []
   if (scopes.size>1) {
     const select = el('select')
-    select.setAttribute('aria-label','Filter highlights by section')
-    select.add(new Option('All sections',''))
-    for (const scope of scopes.keys()) select.add(new Option(scope || 'Other passages',String(select.length)))
+    select.setAttribute('aria-label',byaText('filterHighlightsBySection'))
+    select.add(new Option(byaText('allSections'),''))
+    for (const scope of scopes.keys()) select.add(new Option(scope || byaText('otherPassages'),String(select.length)))
     select.onchange = ()=>{
       sections.forEach((section,i)=>{section.hidden=!!select.value && Number(select.value)!==i+1})
     }
@@ -192,14 +192,14 @@ function review(doc) {
     const section = el('div')
     sections.push(section)
     intro.append(section)
-    if (scope || scopes.size>1) section.append(el('h3',scope || 'Other passages','scope-title'))
+    if (scope || scopes.size>1) section.append(el('h3',scope || byaText('otherPassages'),'scope-title'))
     for (const item of items) {
       const block = el('section',null,'insight')
       const title = el('strong',item.name)
-      if (priorities.includes(item.id)) title.append(el('span','★ Priority','badge'))
+      if (priorities.includes(item.id)) title.append(el('span',byaText('priority'),'badge'))
       block.append(title,el('p',item.summary),el('small',item.help))
       section.append(block)
-      block.append(action('View source wording',()=>{
+      block.append(action(byaText('viewSourceWording'),()=>{
         panel('full')
         const text = doc.text.normalize('NFC')
         const offsets = []
@@ -219,21 +219,21 @@ function review(doc) {
     }
   }
   highlights.append(intro)
-  if (topics.length) highlights.append(el('h2','Topic matches across the document'))
+  if (topics.length) highlights.append(el('h2',byaText('topicMatchesAcrossTheDocument')))
   for (const t of topics) highlights.append(finding(t))
   $('raw').textContent = doc.text
-  $('hash').textContent = 'SHA-256 · ' + doc.hash + (doc.sourceId ? '\nSource fingerprint · '+doc.sourceId : '')
+  $('hash').textContent = 'SHA-256 · ' + doc.hash + (doc.sourceId ? '\n'+byaText('sourceFingerprint')+' · '+doc.sourceId : '')
   $('email').value = ''
   $('announcement').open = false
   const others = snapshots.filter(d => d.id !== doc.id)
   const earlier = others.find(d => same(d,doc) && d.time <= doc.time)
-  $('baseline').replaceChildren(new Option('Choose a saved version…',''))
+  $('baseline').replaceChildren(new Option(byaText('chooseASavedVersion'),''))
   for (const other of others) $('baseline').add(new Option(label(other),other.id))
   $('baseline').value = earlier?.id || ''
-  $('context').replaceChildren(el('div','Policy Memory','kicker'),
-    el('h2', earlier ? 'Previous copy found' : 'Start a timeline'),
-    el('p',earlier ? label(earlier) : 'Save a copy to compare against a future update.'))
-  if (others.length) $('context').append(action('Compare versions →', () => panel('changes')))
+  $('context').replaceChildren(el('div',byaText('policyMemory'),'kicker'),
+    el('h2', earlier ? byaText('previousCopyFound') : byaText('startATimeline')),
+    el('p',earlier ? label(earlier) : byaText('saveACopyToCompareAgainst')))
+  if (others.length) $('context').append(action(byaText('compareVersions'), () => panel('changes')))
   panel(earlier && earlier.hash !== doc.hash ? 'changes' : 'highlights')
 }
 
@@ -243,13 +243,13 @@ $('record').onclick = async ()=>{
   const updated = {...doc,decision:$('accepted').value,decisionDate:$('decision-date').value,
     choices:$('choices').value.trim(),recordedAt:Date.now()}
   try {
-    if (!(await api.storage.local.get(key(doc)))[key(doc)]) return message('This copy was removed.',true)
+    if (!(await api.storage.local.get(key(doc)))[key(doc)]) return message(byaText('thisCopyWasRemoved'),true)
     await api.storage.local.set({[key(doc)]:updated})
     if (current === doc) {
       review(updated)
-      message('Decision updated on this device.')
+      message(byaText('decisionUpdatedOnThisDevice'))
     }
-  } catch { message('Could not save this decision.',true) }
+  } catch { message(byaText('couldNotSaveThisDecision'),true) }
 }
 async function prepare(doc, origin) {
   const {site,kind,title,text,path} = doc
@@ -267,7 +267,7 @@ async function loadBundle(ref,ticket) {
   const [tab,frame,bundle] = ref.split('.')
   const response = await api.tabs.sendMessage(Number(tab),{bundle},{frameId:Number(frame)})
   if (!response?.length) throw new Error('Unavailable')
-  const docs = await Promise.all(response.map(d=>prepare(d,'Linked agreement')))
+  const docs = await Promise.all(response.map(d=>prepare(d,byaText('linkedAgreement'))))
   if (ticket !== generation) return
   display('bundle')
   history.replaceState(null,'','#draft')
@@ -275,11 +275,11 @@ async function loadBundle(ref,ticket) {
   list.replaceChildren()
   for (const doc of docs) {
     const card = el('section',null,'card')
-    card.append(el('h2',doc.title),el('small',doc.site+' · '+doc.kind+' · '+dateLabel(doc.time)))
+    card.append(el('h2',doc.title),el('small',doc.site+' · '+kindName(doc.kind)+' · '+dateLabel(doc.time)))
     for (const item of Policy.highlights(doc.text,priorities)) card.append(el('strong',item.name),el('p',item.summary))
     const source = el('details')
-    source.append(el('summary','Source text'),el('p',doc.text,'bundle-text'))
-    card.append(source,action('Review & compare individually',()=>review(doc),'secondary'))
+    source.append(el('summary',byaText('sourceText')),el('p',doc.text,'bundle-text'))
+    card.append(source,action(byaText('reviewCompareIndividually'),()=>review(doc),'secondary'))
     list.append(card)
   }
   const saveAll = $('save-all')
@@ -292,7 +292,7 @@ async function loadBundle(ref,ticket) {
         .map(d=>({...d,id:crypto.randomUUID(),savedAt:Date.now()}))
       if (records.length) await api.storage.local.set(Object.fromEntries(records.map(d=>[key(d),d])))
       if (generation === ticket) location.hash = 'memory'
-    } catch { message('Could not save copies. Check storage space.',true);saveAll.disabled=false }
+    } catch { message(byaText('couldNotSaveCopiesCheckStorage'),true);saveAll.disabled=false }
   }
 }
 $('manual').onsubmit = async e => {
@@ -301,10 +301,10 @@ $('manual').onsubmit = async e => {
   const site = /^https?:\/\//i.test(service) ? SiteAccess.site(service).split('/')[2] : service
   const text = $('body').value.trim()
   const kind = $('kind').value
-  if (!site || !text || text.length > Policy.limit) return message('Enter a service and 1–300,000 characters of policy text.',true)
+  if (!site || !text || text.length > Policy.limit) return message(byaText('enterAServiceAnd1300000Characters'),true)
   message('')
-  const title = $('document-title').value.trim() || {Privacy:'Privacy policy',Terms:'Terms and conditions',Cookies:'Cookie policy',Other:'Legal document'}[kind]
-  await loadDraft({site, text, kind, title},'Manual paste')
+  const title = $('document-title').value.trim() || {Privacy:byaText('privacyPolicy'),Terms:byaText('termsAndConditions'),Cookies:byaText('cookiePolicy'),Other:byaText('legalDocument')}[kind]
+  await loadDraft({site, text, kind, title},byaText('manualPaste'))
   $('body').value = ''
   $('document-title').value = ''
   history.replaceState(null,'','#draft')
@@ -313,12 +313,12 @@ $('manual').onsubmit = async e => {
 async function dashboard(tabId) {
   display('privacy')
   const parent = $('permissions')
-  parent.replaceChildren(el('p','Checking permissions…'))
+  parent.replaceChildren(el('p',byaText('checkingPermissions')))
   const data = $('inventory')
   const notes = snapshots.filter(d=>d.decision || d.choices || d.decisionDate)
-  data.replaceChildren(el('strong',snapshots.length+' saved copies'),
-    el('small',notes.length+' with decision details · '+priorities.length+' starred topics'),
-    el('small','Setup status and topic preferences are also stored here.'))
+  data.replaceChildren(el('strong',byaText('savedCount',snapshots.length)),
+    el('small',byaText('inventoryCounts',notes.length,priorities.length)),
+    el('small',byaText('setupStatusAndTopicPreferencesAre')))
   let preset = ''
   if (tabId) {
     history.replaceState(null,'','#privacy')
@@ -329,21 +329,21 @@ async function dashboard(tabId) {
   }
   try {
     await accessPicker(parent,preset ? 'selected' : '',preset)
-  } catch { parent.replaceChildren(el('p','Could not check permissions. Check the extension in your browser settings.')) }
+  } catch { parent.replaceChildren(el('p',byaText('couldNotCheckPermissionsCheckThe'))) }
 }
 async function settings() {
   priorityPicker($('watch'), priorities, async selection => {
     try {
       await api.storage.local.set({priorities: selection})
       priorities = selection
-      $('priority-status').textContent = 'Priorities saved.'
+      $('priority-status').textContent = byaText('prioritiesSaved')
     } catch {
-      message('Could not save priorities. Check browser storage and try again.',true)
+      message(byaText('couldNotSavePrioritiesCheckBrowser'),true)
       await settings()
     }
   })
   const state = await SiteAccess.state()
-  $('access-description').textContent = 'Current access · '+accessNames[state.mode]+'. Manage website permissions and saved data.'
+  $('access-description').textContent = byaText('manageAccessMode',accessNames[state.mode])
 }
 window.addEventListener('focus',async()=>{
   if (!$('privacy').hidden && !$('permissions').dataset.busy && !$('site-input')?.value) {
@@ -374,22 +374,22 @@ async function route() {
     if (hash.startsWith('saved=')) {
       const doc = snapshots.find(d => d.id === hash.slice(6))
       if (doc) return review(doc)
-      message('This copy is no longer available.',true)
+      message(byaText('thisCopyIsNoLongerAvailable'),true)
     }
     if (/^scan=\d+$/.test(hash)) {
       const page = await scan(Number(hash.slice(5)))
       if (ticket !== generation) return
       if (page?.document) {
         history.replaceState(null,'','#draft')
-        return await loadDraft(page.document,'Page scan')
+        return await loadDraft(page.document,byaText('pageScan'))
       }
-      message('The document changed or could not be read. Try pasting the wording.',true)
+      message(byaText('theDocumentChangedOrCouldNot'),true)
     }
     display('memory')
     library()
   } catch {
     display('paste')
-    message('Unable to load this copy or tab. Try pasting the text.',true)
+    message(byaText('unableToLoadThisCopyOr'),true)
   }
 }
 window.addEventListener('hashchange',route)

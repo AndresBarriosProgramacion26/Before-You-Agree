@@ -1,6 +1,5 @@
-// Runs only in a temporary copy. The test page receives a loopback URL.
+// The disposable test package supplies a constant loopback URL in fixture.js.
 const api = globalThis.browser || chrome
-const fixture = location.hash.slice(1)
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms))
 async function until(condition, label) {
   for (let i = 0; i < 80; i++) {

@@ -5,6 +5,8 @@ From a checkout with Python 3.10+ and Node.js 24, run:
 ```sh
 python scripts/build.py
 node --test tests/*.test.js
+python scripts/locales.py
+python -m unittest discover -s tests -p "test_*.py"
 ```
 
 On systems where Python is called python3, substitute that command. The build uses only the standard library. The tests cover install-event filtering, topic coverage, simulated permission grant, denial and cleanup, clause differences, duplicate counts, source negation, missing button evidence, topic priority, simple Norwegian phrases, duration summaries and package permissions. GitHub Actions runs syntax, unit and manifest checks and builds twice to compare archive digests.
@@ -44,9 +46,13 @@ python tests/browser.py firefox
 
 The [integration harness](../tests/browser.py) copies a build into a temporary directory, adds loopback permission, a test-only script to the welcome page and an isolated handle to the closed shadow root, and relies on the production install listener to open that page and start [checks](../tests/browser-check.js) in a disposable profile. It uses Playwright for Chrome for Testing and local Marionette for Firefox. It exercises popup and reader pages inside a test frame against invented content served on localhost. Both targets use the dashboard to register scripts for the pre-authorized loopback host, load a delayed dialog and switch to a cookie banner. Firefox invokes the on-demand entry point in the isolated world. Chrome clicks the actual card, checks the form at 375px, opens the reader, saves the bundle and captures screenshots. The server rejects unexpected subresource requests and credentials on linked reviews. No test host access or startup code is included in the distributed ZIPs.
 
+## Contribution checks
+
+The Checks workflow validates message catalogs, syntax, unit tests, packaged permissions and repeatable builds. Pull requests also get a file and permission summary plus separate Chrome screenshots for base and proposed code. These are prompts for human review. Treat artifacts from a fork as untrusted. Do not install fork builds in a real profile. Workflows run with read-only repository permissions and no deployment secrets.
+
 ## Verification scope
 
-The 0.4.0 preview was exercised on Windows using Firefox 162 and Chrome for Testing 151. The checks cover skipping and completing setup, preserving saved priorities and copies, signup links, banner evidence, excluded inputs, local saving, version comparison, announcement matching and starred preferences. The test-specific permissions bypass normal toolbar activation.
+The 0.5.0 preview was exercised on Windows using Firefox 162 and Chrome for Testing 151. The checks cover skipping and completing setup, preserving saved priorities and copies, signup links, banner evidence, excluded inputs, local saving, version comparison, announcement matching and starred preferences. The test-specific permissions bypass normal toolbar activation.
 
 The separate manual review smoke check used the public [Eriksen Labs terms](https://eriksenlabs.com/eula) in a temporary Chrome profile. Pasting the main text produced separate Marketplace and scanner sections. The check exercised filtering, a source jump and the absence of a data-sharing match for component licences. This single example helped develop the rules and cannot measure general accuracy.
 

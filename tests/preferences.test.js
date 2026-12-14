@@ -1,3 +1,4 @@
+require('./locale.js')
 const {test} = require('node:test')
 const assert = require('node:assert/strict')
 const vm = require('node:vm')
@@ -33,7 +34,7 @@ test('only fresh installation opens the local welcome page', async () => {
 
 test('all topic IDs are presented once and the preset is a subset', () => {
   // Read the declarations from the same isolated context.
-  const sandbox = script('preferences.js',{})
+  const sandbox = script('preferences.js',{byaText:globalThis.byaText})
   const choices = Array.from(vm.runInContext('topicGroups.flatMap(g=>g[2])',sandbox))
   assert.deepEqual(choices.sort(),Policy.topics.map(t=>t.id).sort())
   assert.deepEqual(Array.from(vm.runInContext('suggested',sandbox)),['ai','sharing','retention','billing'])
@@ -67,10 +68,11 @@ test('exact scheme and host only, no paths, credentials, queries or wildcards',(
   const {access} = sandbox()
   assert.equal(access.site('example.org'), 'https://example.org/*')
   assert.equal(access.site('http://a.example.org:8888/doc?secret=1'), 'http://a.example.org/*')
-  for(const bad of ['https://*.org','file:///etc','http://name:password@host/path','javascript:alert(1)','*','']) assert.equal(access.site(bad),'')
+  for(const bad of ['https://%2a','https://*.org','file:///etc','http://name:password@host/path','javascript:alert(1)','*','']) assert.equal(access.site(bad),'')
 })
 test('no registration or escalation on denial',async()=>{
   const {access,requests}=sandbox({allow:false})
+  await assert.rejects(access.grant(await access.state(),''))
   assert.equal(await access.grant(await access.state(),'https://example.org/*'),false)
   assert.deepEqual(requests,[['https://example.org/*']])
   assert.equal((await access.state()).mode,'demand')

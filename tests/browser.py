@@ -50,8 +50,9 @@ def prepare(tmp, target, url):
                       'root = globalThis.testCard = host.attachShadow'), encoding='utf8')
     query = '?screenshots' if target == 'chrome' else ''
     (source / 'boot.js').write_text(
-        'if (window === window.top) location.replace("check.html' + query + '#' + url + '")')
-    (source / 'check.html').write_text('<!doctype html><meta charset="utf-8"><body><script src="check.js"></script>')
+        'if (window === window.top) location.replace("check.html' + query + '")')
+    (source / 'fixture.js').write_text('const fixture = ' + json.dumps(url))
+    (source / 'check.html').write_text('<!doctype html><meta charset="utf-8"><body><script src="fixture.js"></script><script src="check.js"></script>')
     shutil.copy(ROOT / 'tests/browser-check.js', source / 'check.js')
     return source
 

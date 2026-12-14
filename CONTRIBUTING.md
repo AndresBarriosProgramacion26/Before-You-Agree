@@ -1,5 +1,7 @@
 # Contributing
 
+[Translate in your browser](TRANSLATING.md) · [Issue forms](https://github.com/rolfe099-sketch/Before-You-Agree/issues/new/choose) · [Code of conduct](CODE_OF_CONDUCT.md) · [Contributor credit](CONTRIBUTORS.md)
+
 Good first contributions include a short fictional banner that breaks detection, a Norwegian phrase we miss or a clearer explanation for a confusing clause.
 
 1. Fork the repository and create a branch.
@@ -8,7 +10,7 @@ Good first contributions include a short fictional banner that breaks detection,
 4. Make the smallest change that handles the case. Preserve original words and qualifiers. Do not turn a missing match into reassurance.
 5. Run the [checks](docs/TESTING.md) and describe browser coverage in your pull request.
 
-Use English in code and documentation. Include an English explanation for language-specific examples. Keep runtime code dependency-free where practical. Explain the need for new dependencies, site permissions and network access before adding them.
+Use English in code and shared documentation. Translation-only PRs can edit a single catalog and use the browser guide instead of the code steps above. Include an English explanation for language-specific examples. Keep runtime code dependency-free where practical. Explain the need for new dependencies, site permissions and network access before adding them.
 
 ## Respect contributors and user data
 

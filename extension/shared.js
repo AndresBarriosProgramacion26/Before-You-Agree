@@ -24,7 +24,7 @@ async function scan(tabId) {
 function finding(topic, compact = false) {
   const item = el('details', null, 'finding')
   const title = el('summary', topic.name)
-  if (topic.pinned) title.append(el('span', '★ Priority', 'badge'))
+  if (topic.pinned) title.append(el('span', byaText('priority'), 'badge'))
   if (compact) {
     const symbols = {ai:'tracking', retention:'clock', ads:'tracking', metrics:'metrics', sharing:'privacy', security:'privacy', choices:'sliders'}
     title.prepend(icon(symbols[topic.id] || 'terms'))
@@ -33,7 +33,7 @@ function finding(topic, compact = false) {
   }
   item.append(title, el('p', topic.help))
   for (const quote of topic.quotes.slice(0, compact ? 2 : 20)) item.append(el('blockquote', quote))
-  if (topic.quotes.length > (compact ? 2 : 20)) item.append(el('small', 'More matches in the source text.'))
+  if (topic.quotes.length > (compact ? 2 : 20)) item.append(el('small', byaText('moreMatchesInTheSourceText')))
   return item
 }
 async function historyList() {
@@ -44,4 +44,9 @@ async function historyList() {
 async function digest(text) {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
   return Array.from(new Uint8Array(bytes), n => n.toString(16).padStart(2,'0')).join('')
+}
+
+function kindName(value) {
+  const key = {Privacy:'privacy',Terms:'terms',Cookies:'cookies',Other:'other'}[value]
+  return key ? byaText(key) : value
 }

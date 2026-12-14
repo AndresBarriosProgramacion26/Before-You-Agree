@@ -1,0 +1,1474 @@
+{
+  "cookieChoices": {
+    "message": "Cookie choices",
+    "description": "Shown in hints.js, scan.js, popup.js."
+  },
+  "whatTheBannerSaysTrackingNot": {
+    "message": "What the banner says · Tracking not verified",
+    "description": "Shown in popup.js."
+  },
+  "accept": {
+    "message": "Accept",
+    "description": "Shown in popup.js, reader.js, engine.js."
+  },
+  "theEffectOfThisButtonIs": {
+    "message": "The effect of this button is unclear from the visible text.",
+    "description": "Shown in popup.js."
+  },
+  "noMatchingButtonDetectedHere": {
+    "message": "No matching button detected here.",
+    "description": "Shown in popup.js."
+  },
+  "noTextExtracted": {
+    "message": "No text extracted.",
+    "description": "Shown in popup.js."
+  },
+  "noDirectDeclineFoundCheckWhether": {
+    "message": "No direct decline found. Check whether settings offer more choices.",
+    "description": "Shown in popup.js."
+  },
+  "readBannerText": {
+    "message": "Read banner text",
+    "description": "Shown in popup.js."
+  },
+  "checkThisControlForMoreChoices": {
+    "message": "Check this control for more choices.",
+    "description": "Shown in popup.js."
+  },
+  "topicsToCheckInTheVisible": {
+    "message": "Topics to check in the visible text. Expand for evidence.",
+    "description": "Shown in popup.js."
+  },
+  "noMatchingTopicsReadTheText": {
+    "message": "No matching topics. Read the text before drawing conclusions.",
+    "description": "Shown in popup.js."
+  },
+  "reviewCompare": {
+    "message": "Review & compare →",
+    "description": "Shown in popup.js."
+  },
+  "documentExceedsScanLimitsPasteA": {
+    "message": "Document exceeds scan limits. Paste a shorter section for review.",
+    "description": "Shown in popup.js."
+  },
+  "beforeYouSignUp": {
+    "message": "Before you sign up",
+    "description": "Shown in popup.js."
+  },
+  "linkedPolicies": {
+    "message": "Linked policies",
+    "description": "Shown in popup.js."
+  },
+  "reviewRequestsPublicTextFromThis": {
+    "message": "Review requests public text from this site. Other links must be opened separately.",
+    "description": "Shown in popup.js."
+  },
+  "reviewLinkedAgreementsOnPage": {
+    "message": "Review linked agreements on page",
+    "description": "Shown in popup.js."
+  },
+  "pageChangedOrBlockedOpenA": {
+    "message": "Page changed or blocked. Open a link separately.",
+    "description": "Shown in popup.js."
+  },
+  "noPolicyDetected": {
+    "message": "No policy detected",
+    "description": "Shown in popup.js."
+  },
+  "tryOpeningTheFullTermsOr": {
+    "message": "Try opening the full terms, or paste the wording to review it locally. Some embedded banners are inaccessible.",
+    "description": "Shown in popup.js."
+  },
+  "manageSummariesForThisSite": {
+    "message": "Manage summaries for this site",
+    "description": "Shown in popup.js."
+  },
+  "thisPageCouldNotBeRead": {
+    "message": "This page could not be read. Try a regular website or paste the text below.",
+    "description": "Shown in popup.js."
+  },
+  "acceptedSelfreported": {
+    "message": "Accepted (self-reported)",
+    "description": "Shown in reader.js."
+  },
+  "declinedSelfreported": {
+    "message": "Declined (self-reported)",
+    "description": "Shown in reader.js."
+  },
+  "reviewedOnly": {
+    "message": "Reviewed only",
+    "description": "Shown in reader.html, reader.js."
+  },
+  "noSavedVersionsYet": {
+    "message": "No saved versions yet",
+    "description": "Shown in reader.js."
+  },
+  "openAPolicyClickBeforeYou": {
+    "message": "Open a policy, click Before You Agree in your toolbar and choose Review & compare. Check the wording, then choose Save copy.",
+    "description": "Shown in reader.js."
+  },
+  "remove": {
+    "message": "Remove",
+    "description": "Shown in reader.js, preferences.js, install.js, access.js, engine.js."
+  },
+  "deleteThisSavedCopy": {
+    "message": "Delete this saved copy?",
+    "description": "Shown in reader.js."
+  },
+  "deleteAllListedPolicyCopiesPermanently": {
+    "message": "Delete all listed policy copies permanently?",
+    "description": "Shown in reader.js."
+  },
+  "showingTheLatestSavedCopyWith": {
+    "message": "Showing the latest saved copy with this wording.",
+    "description": "Shown in reader.js."
+  },
+  "copySavedOnThisDeviceThis": {
+    "message": "Copy saved on this device. This records the wording only.",
+    "description": "Shown in reader.js."
+  },
+  "couldNotSaveCheckBrowserStorage": {
+    "message": "Could not save. Check browser storage space and try again.",
+    "description": "Shown in reader.js."
+  },
+  "saveAPreviousVersionFirstYou": {
+    "message": "Save a previous version first. You can paste older wording from an archive and label the service yourself.",
+    "description": "Shown in reader.js."
+  },
+  "sourceMatchUnconfirmedCheckThatThese": {
+    "message": "Source match unconfirmed. Check that these copies belong together.",
+    "description": "Shown in reader.js."
+  },
+  "theComparisonCopyWasSavedLater": {
+    "message": "The comparison copy was saved later than the version on the right.",
+    "description": "Shown in reader.js."
+  },
+  "identicalText": {
+    "message": "Identical text",
+    "description": "Shown in reader.js."
+  },
+  "formattingOrOrderChanged": {
+    "message": "Formatting or order changed",
+    "description": "Shown in reader.js."
+  },
+  "orderAndSpacingAloneAreIgnored": {
+    "message": "Order and spacing alone are ignored. Check the full text for changes in context.",
+    "description": "Shown in reader.js."
+  },
+  "groupedByTopicARewriteCan": {
+    "message": "Grouped by topic. A rewrite can show up on both sides. Check whether each change matters to you.",
+    "description": "Shown in reader.js."
+  },
+  "priority": {
+    "message": "★ Priority",
+    "description": "Shown in shared.js, reader.js."
+  },
+  "comparisonCopy": {
+    "message": "Comparison copy",
+    "description": "Shown in reader.js."
+  },
+  "thisVersion": {
+    "message": "This version",
+    "description": "Shown in reader.js."
+  },
+  "noMatchingChangedText": {
+    "message": "No matching changed text.",
+    "description": "Shown in reader.js."
+  },
+  "saveCopy": {
+    "message": "Save copy",
+    "description": "Shown in reader.js."
+  },
+  "checkTheSourceForPersonalDetails": {
+    "message": "Check the source for personal details before saving.",
+    "description": "Shown in reader.js."
+  },
+  "savedWordingDoesNotEstablishAcceptance": {
+    "message": "Saved wording does not establish acceptance or the effective date.",
+    "description": "Shown in reader.js."
+  },
+  "whatThisMeansForYou": {
+    "message": "What this means for you",
+    "description": "Shown in reader.js."
+  },
+  "noSpecificClausesDetected": {
+    "message": "No specific clauses detected",
+    "description": "Shown in reader.js."
+  },
+  "thisCanHappenWithUnfamiliarLanguage": {
+    "message": "This can happen with unfamiliar language. Review the source text.",
+    "description": "Shown in reader.js."
+  },
+  "filterHighlightsBySection": {
+    "message": "Filter highlights by section",
+    "description": "Shown in reader.js."
+  },
+  "allSections": {
+    "message": "All sections",
+    "description": "Shown in reader.js."
+  },
+  "otherPassages": {
+    "message": "Other passages",
+    "description": "Shown in reader.js."
+  },
+  "viewSourceWording": {
+    "message": "View source wording",
+    "description": "Shown in reader.js."
+  },
+  "topicMatchesAcrossTheDocument": {
+    "message": "Topic matches across the document",
+    "description": "Shown in reader.js."
+  },
+  "chooseASavedVersion": {
+    "message": "Choose a saved version…",
+    "description": "Shown in reader.js."
+  },
+  "policyMemory": {
+    "message": "Policy Memory",
+    "description": "Shown in popup.html, welcome.html, reader.html, reader.js."
+  },
+  "previousCopyFound": {
+    "message": "Previous copy found",
+    "description": "Shown in reader.js."
+  },
+  "startATimeline": {
+    "message": "Start a timeline",
+    "description": "Shown in reader.js."
+  },
+  "saveACopyToCompareAgainst": {
+    "message": "Save a copy to compare against a future update.",
+    "description": "Shown in reader.js."
+  },
+  "compareVersions": {
+    "message": "Compare versions →",
+    "description": "Shown in reader.js."
+  },
+  "thisCopyWasRemoved": {
+    "message": "This copy was removed.",
+    "description": "Shown in reader.js."
+  },
+  "decisionUpdatedOnThisDevice": {
+    "message": "Decision updated on this device.",
+    "description": "Shown in reader.js."
+  },
+  "couldNotSaveThisDecision": {
+    "message": "Could not save this decision.",
+    "description": "Shown in reader.js."
+  },
+  "linkedAgreement": {
+    "message": "Linked agreement",
+    "description": "Shown in reader.html, reader.js."
+  },
+  "sourceText": {
+    "message": "Source text",
+    "description": "Shown in reader.html, reader.js."
+  },
+  "reviewCompareIndividually": {
+    "message": "Review & compare individually",
+    "description": "Shown in reader.js."
+  },
+  "couldNotSaveCopiesCheckStorage": {
+    "message": "Could not save copies. Check storage space.",
+    "description": "Shown in reader.js."
+  },
+  "enterAServiceAnd1300000Characters": {
+    "message": "Enter a service and 1–300,000 characters of policy text.",
+    "description": "Shown in reader.js."
+  },
+  "privacyPolicy": {
+    "message": "Privacy policy",
+    "description": "Shown in reader.js."
+  },
+  "termsAndConditions": {
+    "message": "Terms and conditions",
+    "description": "Shown in reader.js."
+  },
+  "cookiePolicy": {
+    "message": "Cookie policy",
+    "description": "Shown in reader.js."
+  },
+  "legalDocument": {
+    "message": "Legal document",
+    "description": "Shown in reader.js."
+  },
+  "manualPaste": {
+    "message": "Manual paste",
+    "description": "Shown in reader.js."
+  },
+  "checkingPermissions": {
+    "message": "Checking permissions…",
+    "description": "Shown in reader.js."
+  },
+  "setupStatusAndTopicPreferencesAre": {
+    "message": "Setup status and topic preferences are also stored here.",
+    "description": "Shown in reader.js."
+  },
+  "couldNotCheckPermissionsCheckThe": {
+    "message": "Could not check permissions. Check the extension in your browser settings.",
+    "description": "Shown in reader.js."
+  },
+  "prioritiesSaved": {
+    "message": "Priorities saved.",
+    "description": "Shown in reader.js."
+  },
+  "couldNotSavePrioritiesCheckBrowser": {
+    "message": "Could not save priorities. Check browser storage and try again.",
+    "description": "Shown in reader.js."
+  },
+  "thisCopyIsNoLongerAvailable": {
+    "message": "This copy is no longer available.",
+    "description": "Shown in reader.js."
+  },
+  "pageScan": {
+    "message": "Page scan",
+    "description": "Shown in reader.js."
+  },
+  "theDocumentChangedOrCouldNot": {
+    "message": "The document changed or could not be read. Try pasting the wording.",
+    "description": "Shown in reader.js."
+  },
+  "unableToLoadThisCopyOr": {
+    "message": "Unable to load this copy or tab. Try pasting the text.",
+    "description": "Shown in reader.js."
+  },
+  "personalData": {
+    "message": "Personal data",
+    "description": "Shown in preferences.js."
+  },
+  "trackingAI": {
+    "message": "Tracking & AI",
+    "description": "Shown in preferences.js."
+  },
+  "termsAccounts": {
+    "message": "Terms & accounts",
+    "description": "Shown in preferences.js."
+  },
+  "everyReviewChecksAll15Topics": {
+    "message": "Every review checks all 15 topics. Star the ones you want to see first.",
+    "description": "Shown in preferences.js."
+  },
+  "star4SuggestedTopics": {
+    "message": "Star 4 suggested topics",
+    "description": "Shown in preferences.js."
+  },
+  "clearStars": {
+    "message": "Clear stars",
+    "description": "Shown in preferences.js."
+  },
+  "everyTopicHasTheSamePriority": {
+    "message": "Every topic has the same priority. Clear some stars to bring specific topics to the top.",
+    "description": "Shown in preferences.js."
+  },
+  "noPrioritiesYet": {
+    "message": "No priorities yet",
+    "description": "Shown in preferences.js."
+  },
+  "onDemand": {
+    "message": "On demand",
+    "description": "Shown in welcome.html, preferences.js."
+  },
+  "selectedWebsites": {
+    "message": "Selected websites",
+    "description": "Shown in preferences.js."
+  },
+  "everywhere": {
+    "message": "Everywhere",
+    "description": "Shown in preferences.js."
+  },
+  "partialAccess": {
+    "message": "Partial access",
+    "description": "Shown in preferences.js."
+  },
+  "useTheToolbarWhenYouWant": {
+    "message": "Use the toolbar when you want a review.",
+    "description": "Shown in preferences.js."
+  },
+  "showSummariesOnSitesYouApprove": {
+    "message": "Show summaries on sites you approve.",
+    "description": "Shown in preferences.js."
+  },
+  "showSummariesAcrossTheWeb": {
+    "message": "Show summaries across the web.",
+    "description": "Shown in preferences.js."
+  },
+  "includedWithTheExtension": {
+    "message": "Included with the extension",
+    "description": "Shown in preferences.js."
+  },
+  "activeTab": {
+    "message": "Active tab",
+    "description": "Shown in preferences.js."
+  },
+  "temporarilyReadTheCurrentPageWhen": {
+    "message": "Temporarily read the current page when you open the toolbar.",
+    "description": "Shown in preferences.js."
+  },
+  "scripting": {
+    "message": "Scripting",
+    "description": "Shown in preferences.js."
+  },
+  "runTheLocalScannerAndDisplay": {
+    "message": "Run the local scanner and display on-page summaries.",
+    "description": "Shown in preferences.js."
+  },
+  "storage": {
+    "message": "Storage",
+    "description": "Shown in preferences.js."
+  },
+  "keepSetupTopicPrioritiesAndCopies": {
+    "message": "Keep setup, topic priorities and copies you save in this browser.",
+    "description": "Shown in preferences.js."
+  },
+  "currentAccess": {
+    "message": "Current access",
+    "description": "Shown in reader.js, preferences.js."
+  },
+  "automaticScanningIsOffWebsitePermissions": {
+    "message": "Automatic scanning is off. Website permissions are still granted.",
+    "description": "Shown in preferences.js."
+  },
+  "chooseWebsiteAccess": {
+    "message": "Choose website access",
+    "description": "Shown in preferences.js."
+  },
+  "permissionDeclinedNoNewSiteWas": {
+    "message": "Permission declined. No new site was enabled.",
+    "description": "Shown in preferences.js."
+  },
+  "couldNotCompleteTheChangeCheck": {
+    "message": "Could not complete the change. Check the grants below and your browser’s extension settings.",
+    "description": "Shown in preferences.js."
+  },
+  "cannotReadWebsiteAccessCheckYour": {
+    "message": "Cannot read website access. Check your browser settings.",
+    "description": "Shown in preferences.js."
+  },
+  "switchToToolbarReviewsOnly": {
+    "message": "Switch to toolbar reviews only",
+    "description": "Shown in preferences.js."
+  },
+  "noOngoingWebsiteAccess": {
+    "message": "No ongoing website access",
+    "description": "Shown in preferences.js."
+  },
+  "theToolbarCanReadThePage": {
+    "message": "The toolbar can read the page you open it on. Pasting text needs no site permission.",
+    "description": "Shown in preferences.js."
+  },
+  "removeAllWebsiteAccess": {
+    "message": "Remove all website access",
+    "description": "Shown in preferences.js."
+  },
+  "onDemandIsActiveReloadOpen": {
+    "message": "On demand is active. Reload open tabs to clear any remaining cards.",
+    "description": "Shown in preferences.js."
+  },
+  "removeBroadAccessFirst": {
+    "message": "Remove broad access first",
+    "description": "Shown in preferences.js, access.js."
+  },
+  "yourExistingWebsitePermissionsCoverMore": {
+    "message": "Your existing website permissions cover more than one site. Remove them, then approve each site you want to keep.",
+    "description": "Shown in preferences.js."
+  },
+  "removeAccessChooseSites": {
+    "message": "Remove access & choose sites",
+    "description": "Shown in preferences.js."
+  },
+  "broadAccessRemovedAddASite": {
+    "message": "Broad access removed. Add a site below.",
+    "description": "Shown in preferences.js."
+  },
+  "allowAutomaticSummaries": {
+    "message": "Allow automatic summaries",
+    "description": "Shown in preferences.js."
+  },
+  "accessUpdatedReloadTheWebsiteTo": {
+    "message": "Access updated. Reload the website to see summaries.",
+    "description": "Shown in preferences.js."
+  },
+  "websiteOrURL": {
+    "message": "Website or URL",
+    "description": "Shown in preferences.js."
+  },
+  "enterOneWebsiteHTTPSIsThe": {
+    "message": "Enter one website. HTTPS is the default.",
+    "description": "Shown in preferences.js."
+  },
+  "toSpotNoticesAsTheyAppear": {
+    "message": "To spot notices as they appear, the scanner needs permission to read every page on this host and protocol, including other paths and ports. Other subdomains need separate approval.",
+    "description": "Shown in preferences.js."
+  },
+  "alreadyEnabled": {
+    "message": "Already enabled",
+    "description": "Shown in preferences.js."
+  },
+  "requestAccessToThisSite": {
+    "message": "Request access to this site",
+    "description": "Shown in preferences.js."
+  },
+  "allHTTPAndHTTPSWebsites": {
+    "message": "All HTTP and HTTPS websites",
+    "description": "Shown in preferences.js."
+  },
+  "toFindSignupTermsCookieBanners": {
+    "message": "To find signup terms, cookie banners and policies without a toolbar click, the scanner runs on every permitted page, including sensitive sites. Your browser may say “Access your data for all websites”.",
+    "description": "Shown in preferences.js."
+  },
+  "everywhereIsActive": {
+    "message": "Everywhere is active",
+    "description": "Shown in preferences.js."
+  },
+  "requestAccessToAllWebsites": {
+    "message": "Request access to all websites",
+    "description": "Shown in preferences.js."
+  },
+  "thisAccessCanIncludeTypedData": {
+    "message": "This access can include typed data. Our scanner skips input values and analyzes visible text locally. Linked documents load only if you click Review. Declining keeps your current access.",
+    "description": "Shown in preferences.js."
+  },
+  "websitePermissionsGrantedByYourBrowser": {
+    "message": "Website permissions granted by your browser",
+    "description": "Shown in preferences.js."
+  },
+  "revoke": {
+    "message": "Revoke",
+    "description": "Shown in preferences.js."
+  },
+  "websiteAccessRemovedRefreshOpenPages": {
+    "message": "Website access removed. Refresh open pages.",
+    "description": "Shown in preferences.js."
+  },
+  "revokeAllWebsiteAccess": {
+    "message": "Revoke all website access",
+    "description": "Shown in preferences.js."
+  },
+  "moreMatchesInTheSourceText": {
+    "message": "More matches in the source text.",
+    "description": "Shown in shared.js."
+  },
+  "aiTraining": {
+    "message": "AI training",
+    "description": "Shown in engine.js."
+  },
+  "canTheyUseYourWorkTo": {
+    "message": "Can they use your work to train models? Look for an opt-out and limits on private content.",
+    "description": "Shown in engine.js."
+  },
+  "dataSharing": {
+    "message": "Data sharing",
+    "description": "Shown in engine.js."
+  },
+  "checkWhoReceivesYourInformationAnd": {
+    "message": "Check who receives your information and whether money or other benefits change hands.",
+    "description": "Shown in engine.js."
+  },
+  "retentionDeletion": {
+    "message": "Retention & deletion",
+    "description": "Shown in engine.js."
+  },
+  "checkWhenTheClockStartsAnd": {
+    "message": "Check when the clock starts and whether backups or legal exceptions extend the deadline.",
+    "description": "Shown in engine.js."
+  },
+  "renewalCancellation": {
+    "message": "Renewal & cancellation",
+    "description": "Shown in engine.js."
+  },
+  "checkTheNextChargeCancellationDeadline": {
+    "message": "Check the next charge, cancellation deadline and refund conditions.",
+    "description": "Shown in engine.js."
+  },
+  "contentRights": {
+    "message": "Content rights",
+    "description": "Shown in engine.js."
+  },
+  "keepingOwnershipCanStillLetThe": {
+    "message": "Keeping ownership can still let the service reuse or sublicense your work.",
+    "description": "Shown in engine.js."
+  },
+  "adsProfiling": {
+    "message": "Ads & profiling",
+    "description": "Shown in engine.js."
+  },
+  "lookForProfilingAcrossSitesAnd": {
+    "message": "Look for profiling across sites and separate choices for personalized ads.",
+    "description": "Shown in engine.js."
+  },
+  "location": {
+    "message": "Location",
+    "description": "Shown in engine.js."
+  },
+  "checkWhetherTheyUseAnApproximate": {
+    "message": "Check whether they use an approximate area or precise coordinates.",
+    "description": "Shown in engine.js."
+  },
+  "disputes": {
+    "message": "Disputes",
+    "description": "Shown in engine.js."
+  },
+  "lookForLimitsOnWhereAnd": {
+    "message": "Look for limits on where and how you can bring a claim, including deadlines to opt out.",
+    "description": "Shown in engine.js."
+  },
+  "accountAccess": {
+    "message": "Account access",
+    "description": "Shown in engine.js."
+  },
+  "checkWhenTheServiceCanRestrict": {
+    "message": "Check when the service can restrict or close your account.",
+    "description": "Shown in engine.js."
+  },
+  "yourChoices": {
+    "message": "Your choices",
+    "description": "Shown in engine.js."
+  },
+  "checkHowToWithdrawAChoice": {
+    "message": "Check how to withdraw a choice, object or request a copy.",
+    "description": "Shown in engine.js."
+  },
+  "analytics": {
+    "message": "Analytics",
+    "description": "Shown in engine.js."
+  },
+  "lookForWhatIsMeasuredWho": {
+    "message": "Look for what is measured, who runs the analytics and how to decline.",
+    "description": "Shown in engine.js."
+  },
+  "legitimateInterest": {
+    "message": "Legitimate interest",
+    "description": "Shown in engine.js."
+  },
+  "lookForSeparateObjectionControlsIn": {
+    "message": "Look for separate objection controls in the detailed settings.",
+    "description": "Shown in engine.js."
+  },
+  "informationCollected": {
+    "message": "Information collected",
+    "description": "Shown in engine.js."
+  },
+  "checkWhichIdentifiersAndActivityAre": {
+    "message": "Check which identifiers and activity are included.",
+    "description": "Shown in engine.js."
+  },
+  "security": {
+    "message": "Security",
+    "description": "Shown in engine.js."
+  },
+  "checkWhichSafeguardsTheServiceDescribes": {
+    "message": "Check which safeguards the service describes and what they cover.",
+    "description": "Shown in engine.js."
+  },
+  "changesToTerms": {
+    "message": "Changes to terms",
+    "description": "Shown in engine.js."
+  },
+  "checkWhenNewRulesTakeEffect": {
+    "message": "Check when new rules take effect and how you will be notified.",
+    "description": "Shown in engine.js."
+  },
+  "otherWording": {
+    "message": "Other wording",
+    "description": "Shown in engine.js."
+  },
+  "decline": {
+    "message": "Decline",
+    "description": "Shown in reader.js, engine.js."
+  },
+  "settings": {
+    "message": "Settings",
+    "description": "Shown in popup.html, hints.js, reader.html, welcome.js, preferences.js, engine.js."
+  },
+  "checkTheCondition": {
+    "message": "Check the condition ·",
+    "description": "Shown in engine.js."
+  },
+  "checkWhenToCancel": {
+    "message": "Check when to cancel ·",
+    "description": "Shown in engine.js."
+  },
+  "checkSeparatelyForOtherSharing": {
+    "message": "Check separately for other sharing.",
+    "description": "Shown in engine.js."
+  },
+  "whoHandlesBilling": {
+    "message": "Who handles billing?",
+    "description": "Shown in engine.js."
+  },
+  "whichTermsApply": {
+    "message": "Which terms apply?",
+    "description": "Shown in engine.js."
+  },
+  "readTheReferencedAgreementTooThis": {
+    "message": "Read the referenced agreement too. This review covers only the supplied text.",
+    "description": "Shown in engine.js."
+  },
+  "isUptimeGuaranteed": {
+    "message": "Is uptime guaranteed?",
+    "description": "Shown in engine.js."
+  },
+  "checkWhichServiceAgreementCoversAn": {
+    "message": "Check which service agreement covers an outage.",
+    "description": "Shown in engine.js."
+  },
+  "canAFailedScanPass": {
+    "message": "Can a failed scan pass?",
+    "description": "Shown in engine.js."
+  },
+  "checkTheLogBeforeRelyingOn": {
+    "message": "Check the log before relying on a passing result.",
+    "description": "Shown in engine.js."
+  },
+  "whatIfYouUseTheFree": {
+    "message": "What if you use the free version?",
+    "description": "Shown in engine.js."
+  },
+  "checkTheWarrantyDisclaimerBeforeRelying": {
+    "message": "Check the warranty disclaimer before relying on the free version.",
+    "description": "Shown in engine.js."
+  },
+  "canYouUseItCommercially": {
+    "message": "Can you use it commercially?",
+    "description": "Shown in engine.js."
+  },
+  "checkTheLicenceConditionsForRedistribution": {
+    "message": "Check the licence conditions for redistribution.",
+    "description": "Shown in engine.js."
+  },
+  "whatLimitsCompensation": {
+    "message": "What limits compensation?",
+    "description": "Shown in engine.js."
+  },
+  "checkTheCapTheTimePeriod": {
+    "message": "Check the cap, the time period and any exceptions for the product you use.",
+    "description": "Shown in engine.js."
+  },
+  "whenDoExtraDataTermsApply": {
+    "message": "When do extra data terms apply?",
+    "description": "Shown in engine.js."
+  },
+  "readTheSeparateDataTermsIf": {
+    "message": "Read the separate data terms if this applies to your use.",
+    "description": "Shown in engine.js."
+  },
+  "whereDoesTheDataStay": {
+    "message": "Where does the data stay?",
+    "description": "Shown in engine.js."
+  },
+  "checkTheStorageLocationForThe": {
+    "message": "Check the storage location for the specific product you use.",
+    "description": "Shown in engine.js."
+  },
+  "whatCanTheAppAccess": {
+    "message": "What can the app access?",
+    "description": "Shown in engine.js."
+  },
+  "checkThePermissionsShownDuringInstallation": {
+    "message": "Check the permissions shown during installation for your app.",
+    "description": "Shown in engine.js."
+  },
+  "whichUsesAreRestricted": {
+    "message": "Which uses are restricted?",
+    "description": "Shown in engine.js."
+  },
+  "checkWhetherYourIntendedUseIs": {
+    "message": "Check whether your intended use is covered by an exception.",
+    "description": "Shown in engine.js."
+  },
+  "whenCouldYouLoseAccess": {
+    "message": "When could you lose access?",
+    "description": "Shown in engine.js."
+  },
+  "lookForNoticePeriodsAndHow": {
+    "message": "Look for notice periods and how to retrieve your data.",
+    "description": "Shown in engine.js."
+  },
+  "whenShouldYouCancel": {
+    "message": "When should you cancel?",
+    "description": "Shown in engine.js."
+  },
+  "checkTheDeadlineBeforeTheNext": {
+    "message": "Check the deadline before the next charge.",
+    "description": "Shown in engine.js."
+  },
+  "howAreDisputesHandled": {
+    "message": "How are disputes handled?",
+    "description": "Shown in engine.js."
+  },
+  "lookForAnOptoutDeadline": {
+    "message": "Look for an opt-out deadline.",
+    "description": "Shown in engine.js."
+  },
+  "canTheServiceReuseYourWork": {
+    "message": "Can the service reuse your work?",
+    "description": "Shown in engine.js."
+  },
+  "checkWhetherTheLicenceContinuesAfter": {
+    "message": "Check whether the licence continues after account deletion.",
+    "description": "Shown in engine.js."
+  },
+  "newWordingAlsoAppearsInThe": {
+    "message": "New wording also appears in the email.",
+    "description": "Shown in engine.js."
+  },
+  "topicAndFiguresAppearInThe": {
+    "message": "Topic and figures appear in the email. Check the conditions.",
+    "description": "Shown in engine.js."
+  },
+  "relatedTopicOnlyCheckWhetherThe": {
+    "message": "Related topic only. Check whether the email explains the change.",
+    "description": "Shown in engine.js."
+  },
+  "newWordingAboutAPossibleUse": {
+    "message": "New wording about a possible use or permission",
+    "description": "Shown in engine.js."
+  },
+  "newWording": {
+    "message": "New wording",
+    "description": "Shown in engine.js."
+  },
+  "possibleProtectionRemovedCheckForReplacement": {
+    "message": "Possible protection removed · check for replacement wording",
+    "description": "Shown in engine.js."
+  },
+  "removedWording": {
+    "message": "Removed wording",
+    "description": "Shown in engine.js."
+  },
+  "checkChangesToConditionsOrExceptions": {
+    "message": "Check changes to conditions or exceptions",
+    "description": "Shown in engine.js."
+  },
+  "wordingChanged": {
+    "message": "Wording changed",
+    "description": "Shown in engine.js."
+  },
+  "showSummary": {
+    "message": "Show summary",
+    "description": "Shown in hints.js."
+  },
+  "minimize": {
+    "message": "Minimize",
+    "description": "Shown in hints.js."
+  },
+  "dismissBeforeYouAgree": {
+    "message": "Dismiss Before You Agree",
+    "description": "Shown in hints.js."
+  },
+  "checkForIndividualControls": {
+    "message": "Check for individual controls.",
+    "description": "Shown in hints.js."
+  },
+  "effectUnclearFromThisBanner": {
+    "message": "Effect unclear from this banner.",
+    "description": "Shown in hints.js."
+  },
+  "noDirectDeclineDetectedCheckThe": {
+    "message": "No direct decline detected. Check the settings.",
+    "description": "Shown in hints.js."
+  },
+  "bannerWordingOnlyTrackingIsntVerified": {
+    "message": "Banner wording only. Tracking isn’t verified.",
+    "description": "Shown in hints.js."
+  },
+  "bannerText": {
+    "message": "Banner text",
+    "description": "Shown in hints.js."
+  },
+  "beforeYouContinue": {
+    "message": "Before you continue",
+    "description": "Shown in hints.js."
+  },
+  "originalNotice": {
+    "message": "Original notice",
+    "description": "Shown in hints.js."
+  },
+  "linkedDocumentsHaventBeenRead": {
+    "message": "Linked documents haven’t been read.",
+    "description": "Shown in hints.js."
+  },
+  "reviewRequestsPublicTextFromThisAlt": {
+    "message": "Review requests public text from this site.",
+    "description": "Shown in hints.js, popup.js."
+  },
+  "openTheseLinksSeparatelyToCheck": {
+    "message": "Open these links separately to check them.",
+    "description": "Shown in hints.js."
+  },
+  "policyFound": {
+    "message": "Policy found",
+    "description": "Shown in hints.js, scan.js."
+  },
+  "noClearHighlightsCheckTheOriginal": {
+    "message": "No clear highlights. Check the original.",
+    "description": "Shown in hints.js."
+  },
+  "visibleWordingOnlyUseTheToolbar": {
+    "message": "Visible wording only. Use the toolbar to compare or save a copy.",
+    "description": "Shown in hints.js."
+  },
+  "readingPublicText": {
+    "message": "Reading public text…",
+    "description": "Shown in hints.js."
+  },
+  "couldntReadThisDocumentOpenThe": {
+    "message": "Couldn’t read this document. Open the link separately.",
+    "description": "Shown in hints.js."
+  },
+  "noClearMatchesCheckTheOriginal": {
+    "message": "No clear matches. Check the original.",
+    "description": "Shown in hints.js."
+  },
+  "publicTextMayDifferFromYour": {
+    "message": "Public text may differ from your signed-in version.",
+    "description": "Shown in hints.js."
+  },
+  "reviewSourcesSave": {
+    "message": "Review sources & save…",
+    "description": "Shown in hints.js."
+  },
+  "reloadThisPageAndTryAgain": {
+    "message": "Reload this page and try again.",
+    "description": "Shown in hints.js."
+  },
+  "continuingConfirmsYoureAnAdultAnd": {
+    "message": "Continuing confirms you’re an adult and have read and accepted the agreements below.",
+    "description": "Shown in agreements.js."
+  },
+  "yourInformationMayBeUsedFor": {
+    "message": "Your information may be used for marketing. You can opt out at any time.",
+    "description": "Shown in agreements.js."
+  },
+  "aMarketingrelatedBoxIsCheckedReview": {
+    "message": "A marketing-related box is checked. Review it before continuing.",
+    "description": "Shown in agreements.js."
+  },
+  "theseDocumentsAreLinkedHereThe": {
+    "message": "These documents are linked here. The visible wording doesn’t explain what continuing means.",
+    "description": "Shown in agreements.js."
+  },
+  "openSeparately": {
+    "message": "Open separately",
+    "description": "Shown in hints.js, agreements.js."
+  },
+  "privacy": {
+    "message": "Privacy",
+    "description": "Shown in popup.html, scan.js, welcome.html, reader.html, reader.js, welcome.js, agreements.js."
+  },
+  "cookies": {
+    "message": "Cookies",
+    "description": "Shown in scan.js, popup.js, reader.html, reader.js, agreements.js."
+  },
+  "terms": {
+    "message": "Terms",
+    "description": "Shown in scan.js, reader.html, reader.js, agreements.js, preferences.js."
+  },
+  "couldNotLoadYourPrioritiesYou": {
+    "message": "Could not load your priorities. You can skip setup and try Settings later.",
+    "description": "Shown in welcome.js."
+  },
+  "couldNotCheckPermissionsYouCan": {
+    "message": "Could not check permissions. You can finish and check Privacy later.",
+    "description": "Shown in welcome.js."
+  },
+  "couldNotSaveStarsTryAgain": {
+    "message": "Could not save stars. Try again or skip setup. Website permissions are managed separately.",
+    "description": "Shown in welcome.js."
+  },
+  "local": {
+    "message": "Local",
+    "description": "Shown in popup.html, reader.html, shared.js, reader.js."
+  },
+  "readingThisTab": {
+    "message": "Reading this tab…",
+    "description": "Shown in popup.html."
+  },
+  "pasteText": {
+    "message": "Paste text",
+    "description": "Shown in popup.html."
+  },
+  "policyMemoryBeforeYouAgree": {
+    "message": "Policy Memory · Before You Agree",
+    "description": "Shown in reader.html."
+  },
+  "reviewText": {
+    "message": "Review text",
+    "description": "Shown in reader.html."
+  },
+  "onThisDevice": {
+    "message": "On this device",
+    "description": "Shown in reader.html."
+  },
+  "saveAPolicyTodayAndCompare": {
+    "message": "Save a policy today and compare versions when the wording changes.",
+    "description": "Shown in reader.html."
+  },
+  "reviewNewText": {
+    "message": "Review new text",
+    "description": "Shown in reader.html."
+  },
+  "exportCopies": {
+    "message": "Export copies",
+    "description": "Shown in reader.html."
+  },
+  "deleteAllCopies": {
+    "message": "Delete all copies",
+    "description": "Shown in reader.html."
+  },
+  "pasteAPolicyOrSelectedClauses": {
+    "message": "Paste a policy or selected clauses. Leave out personal details and account information.",
+    "description": "Shown in reader.html."
+  },
+  "serviceOrWebsite": {
+    "message": "Service or website",
+    "description": "Shown in reader.html."
+  },
+  "documentType": {
+    "message": "Document type",
+    "description": "Shown in reader.html."
+  },
+  "other": {
+    "message": "Other",
+    "description": "Shown in popup.js, reader.html, reader.js, preferences.js, engine.js."
+  },
+  "documentTitleOptional": {
+    "message": "Document title (optional)",
+    "description": "Shown in reader.html."
+  },
+  "policyText": {
+    "message": "Policy text",
+    "description": "Shown in reader.html."
+  },
+  "reviewLocally": {
+    "message": "Review locally →",
+    "description": "Shown in reader.html."
+  },
+  "linkedAgreements": {
+    "message": "Linked agreements",
+    "description": "Shown in reader.html."
+  },
+  "publicTextFromTheSignupPages": {
+    "message": "Public text from the signup page’s links. Check the wording for personal details. Saving records a review only.",
+    "description": "Shown in reader.html."
+  },
+  "saveReviewedCopies": {
+    "message": "Save reviewed copies",
+    "description": "Shown in reader.html."
+  },
+  "recordYourDecision": {
+    "message": "Record your decision",
+    "description": "Shown in reader.html."
+  },
+  "thisOptionalNoteRecordsWhatYou": {
+    "message": "This optional note records what you tell us. It sends nothing to the site.",
+    "description": "Shown in reader.html."
+  },
+  "decision": {
+    "message": "Decision",
+    "description": "Shown in reader.html, reader.js."
+  },
+  "iAcceptedThisVersion": {
+    "message": "I accepted this version",
+    "description": "Shown in reader.html."
+  },
+  "iDeclinedThisVersion": {
+    "message": "I declined this version",
+    "description": "Shown in reader.html."
+  },
+  "decisionDateOptional": {
+    "message": "Decision date (optional)",
+    "description": "Shown in reader.html."
+  },
+  "choicesOptional": {
+    "message": "Choices (optional)",
+    "description": "Shown in reader.html."
+  },
+  "saveDecision": {
+    "message": "Save decision",
+    "description": "Shown in reader.html."
+  },
+  "highlights": {
+    "message": "Highlights",
+    "description": "Shown in reader.html."
+  },
+  "changes": {
+    "message": "Changes",
+    "description": "Shown in reader.html, engine.js."
+  },
+  "compareThisVersionWith": {
+    "message": "Compare this version with",
+    "description": "Shown in reader.html."
+  },
+  "checkAnUpdateEmail": {
+    "message": "Check an update email",
+    "description": "Shown in reader.html."
+  },
+  "pasteOnlyTheAnnouncementEmailText": {
+    "message": "Paste only the announcement. Email text stays in this tab. We check wording, topics and figures. Read the email to verify the context.",
+    "description": "Shown in reader.html."
+  },
+  "checkTheOriginal": {
+    "message": "Check the original",
+    "description": "Shown in hints.js, reader.html."
+  },
+  "localRulesCanMissContextExceptions": {
+    "message": "Local rules can miss context, exceptions and negations. Review the exact words before deciding.",
+    "description": "Shown in reader.html."
+  },
+  "choosePriorities": {
+    "message": "Choose priorities →",
+    "description": "Shown in welcome.html, reader.html."
+  },
+  "topicPriorities": {
+    "message": "Topic priorities",
+    "description": "Shown in reader.html."
+  },
+  "pageAccessStorage": {
+    "message": "Page access & storage",
+    "description": "Shown in reader.html."
+  },
+  "privacyDashboard": {
+    "message": "Privacy dashboard",
+    "description": "Shown in reader.html."
+  },
+  "manageAutomaticSummariesBrowserPermissionsAnd": {
+    "message": "Manage automatic summaries, browser permissions and saved data.",
+    "description": "Shown in reader.html."
+  },
+  "manageAccess": {
+    "message": "Manage access",
+    "description": "Shown in reader.html."
+  },
+  "revisitSetup": {
+    "message": "Revisit setup",
+    "description": "Shown in reader.html."
+  },
+  "ibmPlexSansLicense": {
+    "message": "IBM Plex Sans license",
+    "description": "Shown in reader.html."
+  },
+  "sourceOnGitHub": {
+    "message": "Source on GitHub ↗",
+    "description": "Shown in reader.html."
+  },
+  "privacyNotice": {
+    "message": "Privacy notice ↗",
+    "description": "Shown in reader.html."
+  },
+  "chooseWhereSummariesAppearCheckBrowser": {
+    "message": "Choose where summaries appear, check browser permissions and manage saved data.",
+    "description": "Shown in reader.html."
+  },
+  "websiteAccess": {
+    "message": "Website access",
+    "description": "Shown in reader.html, preferences.js."
+  },
+  "savedInThisBrowser": {
+    "message": "Saved in this browser",
+    "description": "Shown in reader.html."
+  },
+  "copiesIncludeTextExcerptsAndAny": {
+    "message": "Copies include text, excerpts and any decision notes. No extra encryption or sync. Exports are plain JSON.",
+    "description": "Shown in reader.html."
+  },
+  "exportOrDeleteCopies": {
+    "message": "Export or delete copies →",
+    "description": "Shown in reader.html."
+  },
+  "whatLeavesYourDevice": {
+    "message": "What leaves your device?",
+    "description": "Shown in reader.html."
+  },
+  "analysisRunsLocallyWeReceiveNo": {
+    "message": "Analysis runs locally. We receive no page text, emails or analytics.",
+    "description": "Shown in reader.html."
+  },
+  "reviewingLinksRequestsUpToSix": {
+    "message": "Reviewing links requests up to six documents from the same site without cookies or a referrer. The site sees your IP and the paths requested.",
+    "description": "Shown in reader.html."
+  },
+  "openingALinkDirectlyIsA": {
+    "message": "Opening a link directly is a normal browser visit.",
+    "description": "Shown in reader.html."
+  },
+  "thisDescribesHowTheExtensionWorks": {
+    "message": "This describes how the extension works. It keeps no activity or traffic log.",
+    "description": "Shown in reader.html."
+  },
+  "whatTheScannerReads": {
+    "message": "What the scanner reads",
+    "description": "Shown in reader.html."
+  },
+  "itChecksHeadingsLinksNoticesButton": {
+    "message": "It checks headings, links, notices, button labels and marketing checkbox states on the main page. It skips typed input values. A page can display personal details in its text.",
+    "description": "Shown in reader.html."
+  },
+  "managePriorities": {
+    "message": "Manage priorities →",
+    "description": "Shown in reader.html."
+  },
+  "welcomeBeforeYouAgree": {
+    "message": "Welcome · Before You Agree",
+    "description": "Shown in welcome.html."
+  },
+  "skipSetup": {
+    "message": "Skip setup",
+    "description": "Shown in welcome.html."
+  },
+  "step1Of3": {
+    "message": "Step 1 of 3",
+    "description": "Shown in welcome.html."
+  },
+  "knowWhatYoureAgreeingTo": {
+    "message": "Know what you’re agreeing to",
+    "description": "Shown in welcome.html."
+  },
+  "seeSummariesBesideSignupFormsAnd": {
+    "message": "See summaries beside signup forms and cookie banners, or review a page from your toolbar.",
+    "description": "Shown in welcome.html."
+  },
+  "understandTheChoices": {
+    "message": "Understand the choices",
+    "description": "Shown in welcome.html."
+  },
+  "seeWhatTheSiteSaysAbout": {
+    "message": "See what the site says about accepting or declining cookies. You choose which button to press.",
+    "description": "Shown in welcome.html."
+  },
+  "readTheKeyClauses": {
+    "message": "Read the key clauses",
+    "description": "Shown in welcome.html."
+  },
+  "findTopicsLikeDataSharingOr": {
+    "message": "Find topics like data sharing or automatic renewal. Expand a finding to read the original words.",
+    "description": "Shown in welcome.html."
+  },
+  "spotWhatChanged": {
+    "message": "Spot what changed",
+    "description": "Shown in welcome.html."
+  },
+  "saveACopyInPolicyMemory": {
+    "message": "Save a copy in Policy Memory and compare it with the next version, even months later.",
+    "description": "Shown in welcome.html."
+  },
+  "reviewsStayOnThisDeviceOnly": {
+    "message": "Reviews stay on this device. Only you can choose to save a copy.",
+    "description": "Shown in welcome.html."
+  },
+  "whatMattersToYou": {
+    "message": "What matters to you?",
+    "description": "Shown in welcome.html."
+  },
+  "back": {
+    "message": "Back",
+    "description": "Shown in welcome.html."
+  },
+  "continue": {
+    "message": "Continue →",
+    "description": "Shown in welcome.html."
+  },
+  "optionalYourStarsTakeEffectWhen": {
+    "message": "Optional. Your stars take effect when you finish setup.",
+    "description": "Shown in welcome.html."
+  },
+  "whereShouldSummariesAppear": {
+    "message": "Where should summaries appear?",
+    "description": "Shown in welcome.html."
+  },
+  "onDemandStartsWithNoOngoing": {
+    "message": "On demand starts with no ongoing access. You can change this later in Privacy.",
+    "description": "Shown in welcome.html."
+  },
+  "websitePermissionsTakeEffectImmediatelyFinish": {
+    "message": "Website permissions take effect immediately. Finish saves your topic priorities.",
+    "description": "Shown in welcome.html."
+  },
+  "finishSetup": {
+    "message": "Finish setup",
+    "description": "Shown in welcome.html."
+  },
+  "backToPriorities": {
+    "message": "Back to priorities",
+    "description": "Shown in welcome.html."
+  },
+  "workspace": {
+    "message": "Workspace",
+    "description": "Shown in reader.html."
+  },
+  "forExampleMarketplaceAppAgreement": {
+    "message": "For example, Marketplace app agreement",
+    "description": "Shown in reader.html."
+  },
+  "pasteTheOriginalWordingHere": {
+    "message": "Paste the original wording here…",
+    "description": "Shown in reader.html."
+  },
+  "forExampleOptedOutOfMarketing": {
+    "message": "For example, opted out of marketing",
+    "description": "Shown in reader.html."
+  },
+  "wereUpdatingOurPrivacyPolicy": {
+    "message": "We’re updating our privacy policy…",
+    "description": "Shown in reader.html."
+  },
+  "extensionDescription": {
+    "message": "Review the fine print, understand cookie choices and compare saved policies. Analysis stays on this device.",
+    "description": "extension description. "
+  },
+  "editDecision": {
+    "message": "Edit decision",
+    "description": "edit decision. "
+  },
+  "scannerInactive": {
+    "message": "Scanner inactive",
+    "description": "scanner inactive. "
+  },
+  "sourceFingerprint": {
+    "message": "Source fingerprint",
+    "description": "source fingerprint. "
+  },
+  "removedRestriction": {
+    "message": "Previous restriction removed · check the new permission",
+    "description": "removed restriction. "
+  },
+  "newRestriction": {
+    "message": "New restriction on this practice",
+    "description": "new restriction. "
+  },
+  "changeCount": {
+    "message": "$1 added · $2 removed",
+    "description": "change count. Keep all numbered values. They contain counts, dates, source text or labels."
+  },
+  "wordCount": {
+    "message": "$1 words · Captured $2",
+    "description": "word count. Keep all numbered values. They contain counts, dates, source text or labels."
+  },
+  "savedCount": {
+    "message": "$1 saved copies",
+    "description": "saved count. Keep all numbered values. They contain counts, dates, source text or labels."
+  },
+  "inventoryCounts": {
+    "message": "$1 with decision details · $2 starred topics",
+    "description": "inventory counts. Keep all numbered values. They contain counts, dates, source text or labels."
+  },
+  "manageAccessMode": {
+    "message": "Current access · $1. Manage website permissions and saved data.",
+    "description": "manage access mode. Keep all numbered values. They contain counts, dates, source text or labels."
+  },
+  "priorityLabel": {
+    "message": "Prioritize $1",
+    "description": "priority label. Keep all numbered values. They contain counts, dates, source text or labels."
+  },
+  "prioritySingle": {
+    "message": "$1 priority",
+    "description": "priority single. Keep all numbered values. They contain counts, dates, source text or labels."
+  },
+  "priorityPlural": {
+    "message": "$1 priorities",
+    "description": "priority plural. Keep all numbered values. They contain counts, dates, source text or labels."
+  },
+  "accessScope": {
+    "message": "All pages on $1",
+    "description": "access scope. Keep all numbered values. They contain counts, dates, source text or labels."
+  },
+  "revokeHost": {
+    "message": "Revoke $1",
+    "description": "revoke host. Keep all numbered values. They contain counts, dates, source text or labels."
+  },
+  "billingParty": {
+    "message": "$1 handles renewals, billing and refunds.",
+    "description": "billing party. Keep all numbered values. They contain counts, dates, source text or labels."
+  },
+  "billingRules": {
+    "message": "Check $1 for cancellation and refund rules.",
+    "description": "billing rules. Keep all numbered values. They contain counts, dates, source text or labels."
+  },
+  "termsApply": {
+    "message": "$1 use the $2.",
+    "description": "terms apply. Keep all numbered values. They contain counts, dates, source text or labels."
+  },
+  "emailMissing": {
+    "message": "No matching keywords in the email for $1.",
+    "description": "email missing. Keep all numbered values. They contain counts, dates, source text or labels."
+  },
+  "emailFigures": {
+    "message": "Related topic, but no matching $1 in the related email text.",
+    "description": "email figures. Keep all numbered values. They contain counts, dates, source text or labels."
+  },
+  "amountChange": {
+    "message": "Amount changed from $1 to $2",
+    "description": "amount change. Keep all numbered values. They contain counts, dates, source text or labels."
+  },
+  "periodChange": {
+    "message": "Time period changed from $1 to $2",
+    "description": "period change. Keep all numbered values. They contain counts, dates, source text or labels."
+  },
+  "agreementSingle": {
+    "message": "Review $1 linked agreement",
+    "description": "agreement single. Keep all numbered values. They contain counts, dates, source text or labels."
+  },
+  "agreementPlural": {
+    "message": "Review $1 linked agreements",
+    "description": "agreement plural. Keep all numbered values. They contain counts, dates, source text or labels."
+  },
+  "documentsRead": {
+    "message": "$1 of $2 documents read",
+    "description": "documents read. Keep all numbered values. They contain counts, dates, source text or labels."
+  },
+  "setupStep": {
+    "message": "Step $1 of 3",
+    "description": "setup step. Keep all numbered values. They contain counts, dates, source text or labels."
+  },
+  "retentionPeriod": {
+    "message": "After $1, the service keeps $2 for $3.",
+    "description": "retention period. Keep all numbered values. They contain counts, dates, source text or labels."
+  },
+  "trainingNo": {
+    "message": "The service rules out using $1 for AI training.",
+    "description": "training no. Keep all numbered values. They contain counts, dates, source text or labels."
+  },
+  "trainingMay": {
+    "message": "The service may use $1 for AI training.",
+    "description": "training may. Keep all numbered values. They contain counts, dates, source text or labels."
+  },
+  "trainingWill": {
+    "message": "The service will use $1 for AI training.",
+    "description": "training will. Keep all numbered values. They contain counts, dates, source text or labels."
+  },
+  "trainingYes": {
+    "message": "The service uses $1 for AI training.",
+    "description": "training yes. Keep all numbered values. They contain counts, dates, source text or labels."
+  },
+  "contact": {
+    "message": "Contact",
+    "description": "contact. "
+  },
+  "support": {
+    "message": "Support",
+    "description": "support. "
+  },
+  "translations": {
+    "message": "Help translate ↗",
+    "description": "translations. "
+  },
+  "analysisNotice": {
+    "message": "The interface language does not change the source text. Analysis works best in English, with some Norwegian rules.",
+    "description": "analysis notice. "
+  },
+  "versionLabel": {
+    "message": "version",
+    "description": "version label. "
+  },
+  "updatedLabel": {
+    "message": "updated",
+    "description": "updated label. "
+  },
+  "publishedLabel": {
+    "message": "published",
+    "description": "published label. "
+  },
+  "effectiveLabel": {
+    "message": "effective",
+    "description": "effective label. "
+  }
+}
