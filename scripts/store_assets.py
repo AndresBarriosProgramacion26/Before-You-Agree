@@ -69,7 +69,8 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
         page.click('nav a[href="#privacy"]')
         page.click('#mode-selected')
         page.fill('#site-input','https://notes.example')
-        assert 'https://notes.example' in page.locator('.scope-detail').inner_text()
+        expected = 'All pages on ' if locale=='en' else 'Alle sider på '
+        assert page.locator('.scope-detail strong').inner_text() == expected+'https://notes.example'
         page.screenshot(path=OUT/f'{locale}-privacy.png')
         assert not page.evaluate('chrome.permissions.getAll()')['origins']
         for width in [375,320]:
