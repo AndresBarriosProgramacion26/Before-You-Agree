@@ -53,7 +53,7 @@ def report(base,head):
                 results.append((data,len(keys-data.keys()),len(keys&data.keys())/max(1,len(keys))))
             (a,_,before),(b,missing,after)=results
             changed=sum(a[k].get('message')!=b[k].get('message') for k in a.keys()&b.keys())
-            print(f'| {path.split("/")[2]} | {len(b.keys()-a.keys())} | {changed} | {len(a.keys()-b.keys())} | {missing} | {before:.0%} → {after:.0%} |')
+            print(f'| {path.split("/")[2]} | {len(b.keys()-a.keys())} | {changed} | {len(a.keys()-b.keys())} | {missing} | {before:.0%} to {after:.0%} |')
 
 
 if __name__=='__main__':
