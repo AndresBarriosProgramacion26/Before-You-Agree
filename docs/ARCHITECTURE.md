@@ -4,7 +4,7 @@ The two desktop targets use the same HTML, CSS and JavaScript. Python supplies t
 
 ## First-run choices
 
-The [welcome guide](../extension/welcome.js) and [Settings](../extension/reader.js) share [priority and permission controls](../extension/preferences.js). The guide keeps choices in memory until finish. Skip and close discard draft stars. Reopening setup reads stored priorities and leaves existing permissions alone unless the user explicitly requests access. Settings writes changes as they are made. Stars only affect presentation and topic grouping. Clearing all stars leaves all 15 rules active.
+The [welcome guide](../extension/welcome.js) and [Privacy dashboard](../extension/reader.js) share [priority and permission controls](../extension/preferences.js). The guide holds priority changes until finish. Permission changes apply separately and immediately. Skip and close discard draft stars. Reopening setup reads stored priorities and leaves existing permissions alone unless the user explicitly requests access. Settings writes changes as they are made. Stars only affect presentation and topic grouping. Clearing all stars leaves all 15 rules active.
 
 The UI uses an unmodified [Latin variable IBM Plex Sans file](https://fonts.gstatic.com/s/ibmplexsans/v23/zYXzKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1syxeKYY.woff2) with [license](../extension/fonts/OFL.txt) bundled in both packages. No page requests a remote font. The optional injected card falls back to the platform font to avoid exposing extension assets in host pages.
 
@@ -18,7 +18,7 @@ The UI uses an unmodified [Latin variable IBM Plex Sans file](https://fonts.gsta
 
 ## On-page summaries and linked documents
 
-The isolated [card](../extension/hints.js) runs in permitted frames, batches DOM mutations, and uses a closed shadow root to separate styles. Dismissal applies to the current notice. The toolbar can invoke an on-demand review without registering a persistent scanner. History and priorities never enter the card.
+The isolated [card](../extension/hints.js) runs only on permitted top-level pages, batches DOM mutations, and uses a closed shadow root to separate styles. Dismissal applies to the current notice. The toolbar can invoke an on-demand review without registering a persistent scanner. History and priorities never enter the card.
 
 [Agreement review](../extension/agreements.js) accepts up to six same-origin HTTP(S) links with recognizable legal paths. It skips query strings, fragments, credentials, suspicious paths and redirects. Fetches omit credentials and referrers and time out after eight seconds. Each response must be UTF-8 HTML or plain text, at most 1.5 MB, yielding 80–300,000 characters. HTML is parsed inside an inert template in a separate document. Only extracted text is rendered. Dynamic and CSS-hidden content may differ from the web page. Unread links need individual review.
 
@@ -32,6 +32,8 @@ Choosing the source review opens an extension page with a tab ID, frame ID and r
 | scripting | Run the scanner and register optional summaries. |
 | storage | Save user-selected copies and starred topic IDs in the browser profile. |
 | HTTP and HTTPS host access, optional | Run [hints.js](../extension/hints.js) on future page loads. The script watches for notices, including dialogs added after load. |
+
+[Site access](../extension/access.js) compares the browser’s grants with the registered scanner. The default has no host grant. The shared picker requests one explicit scheme and hostname for Selected websites or the two HTTP(S) wildcard patterns for Everywhere. It previews the full scope before the request. The script uses `allFrames: false`. A failed registration rolls back newly acquired grants. Revocation narrows or removes the registration and releases the corresponding host permissions. The background listener reconciles external removals and signals open scanners to stop when access is gone. Reload open tabs after changing access.
 
 The toolbar route does not require persistent all-site access. Browser-internal pages, store pages and other restricted contexts can deny access. The toolbar scans the main frame. Inaccessible frames and sites’ own shadow DOM can hide notices. Read the browser references for [Firefox](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/activeTab_permission) and [Chrome](https://developer.chrome.com/docs/extensions/develop/concepts/activeTab).
 
@@ -52,6 +54,10 @@ Automatic selection looks for the most recent earlier save with the same site, t
 A multiset difference counts each normalized clause. Moving a clause usually does not change the counts. New punctuation and paragraph boundaries may look like edits. Edited clauses can appear as both removed and added. Each changed clause goes under its first starred topic or first matching rule, with an other-wording fallback. Adjacent columns do not imply one-to-one semantic pairing. A numeric period summary requires just one period per side and otherwise identical wording.
 
 Bounded token comparison highlights edits for one-to-one clause pairs. Local rules flag some changes in permissions, conditions and amounts. The announcement check compares normalized sentences, topics and selected figures in related email lines. Overlap could reflect an unrelated sentence, and synonyms can go undetected. It cannot establish whether a company properly disclosed a change.
+
+## Practical highlights
+
+The reader groups questions by recognized section headings. It can flag additional agreements, billing, uptime, data processing, licence restrictions and liability. Some findings paraphrase narrow patterns. Others retain the sentence with a question and a suggested check. Source jumps locate normalized text in the draft. The section filter applies to highlights only. Topic matches, comparisons and saved copies cover the whole supplied document. No linked agreement is presumed to have been reviewed.
 
 ## Changing the rules
 

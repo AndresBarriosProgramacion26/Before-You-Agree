@@ -13,7 +13,7 @@ Use a synthetic example. Include browser and extension versions, required permis
 - Page content, link labels and pasted documents are untrusted. Render text through DOM text properties. Only user-activated HTTP(S) policy links are offered. Always verify the destination.
 - Only the current page’s public wording belongs on the injected card. A closed shadow root helps with page styling but cannot establish trust. Keep saved data and decision controls inside extension pages. Page scripts must never receive saved text, cross-site history or personal preferences.
 - [Agreement requests](extension/agreements.js) are initiated by the user and limited to eligible same-origin paths. Do not implement a general-purpose URL relay. Parse responses in isolation, render only text, and never attach response elements to the host page.
-- Keep all-site access optional. Any new permission or request to an external service needs a public explanation and updated privacy documentation.
+- Keep all-site access optional. Selected-site requests must never expand to a wildcard domain or protocol. Keep automatic scans in the main frame and display the full requested scope before prompting. Any new permission or request to an external service needs a public explanation and updated privacy documentation.
 - A digest can compare extracted text. It cannot authenticate a publisher, establish the validity of terms or prove acceptance.
 - The scanner cannot verify full document coverage, tracking behavior, legal compliance or the effect of clicking a button.
 

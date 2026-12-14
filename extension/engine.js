@@ -5,13 +5,13 @@ globalThis.Policy = (() => {
     ['ai', 'AI training', 'Can they use your work to train models? Look for an opt-out and limits on private content.',
       /\b(ai|artificial intelligence|machine learning|ki|kunstig intelligens)\b|train(?:ing)? (?:our |their )?(?:\w+ ){0,2}models?|modelltrening/i],
     ['sharing', 'Data sharing', 'Check who receives your information and whether money or other benefits change hands.',
-      /third[- ]part|shar(?:e|ing) (?:your |personal |information|data)|sell (?:your |personal )|data broker|partners?|tredjepart|deler (?:dine|opplysninger)|selger/i],
+      /\b(?:disclos(?:e|ing)|sell(?:ing)?|shar(?:e|ing)|transfer(?:ring)?|send(?:ing)?)\b.{0,85}\b(?:personal|your (?:details|information|data|address|email|name|location)|data|information|identifiers|third[- ]parties|advertisers|partners)\b|\b(?:data|information|identifiers)\b.{0,60}\b(?:shared|sold|disclosed|transferred|third[- ]parties|advertisers)\b|data broker|tredjepart|deler (?:dine|opplysninger)|selger/i],
     ['retention', 'Retention & deletion', 'Check when the clock starts and whether backups or legal exceptions extend the deadline.',
       /retain|retention|delet|eras(?:e|ure)|ke(?:ep|pt) (?:your|personal|data)|slett|oppbevar|lagres/i],
     ['billing', 'Renewal & cancellation', 'Check the next charge, cancellation deadline and refund conditions.',
       /renew|charge[ds]?\b|subscription|refund|cancell?|free trial|recurring|forny|abonnement|angrerett|refusjon|prøveperiode|oppsig/i],
     ['rights', 'Content rights', 'Keeping ownership can still let the service reuse or sublicense your work.',
-      /licen[cs]e|royalty|perpetual|ownership|intellectual property|rights? to (?:use|modify)|lisens|opphavsrett|eierskap/i],
+      /(?:your|user|uploaded) (?:work|content|post|file|photo).{0,60}licen[cs]e|licen[cs]e.{0,70}(?:your|user) (?:work|content|post|file|photo)|royalty|perpetual|ownership|intellectual property|rights? to (?:use|modify)|lisens|opphavsrett|eierskap/i],
     ['ads', 'Ads & profiling', 'Look for profiling across sites and separate choices for personalized ads.',
       /marketing|advertis|\bads\b|profiling|cross[- ]site|targeting|markedsføring|annonser|reklame|profilering/i],
     ['location', 'Location', 'Check whether they use an approximate area or precise coordinates.',
@@ -21,7 +21,7 @@ globalThis.Policy = (() => {
     ['access', 'Account access', 'Check when the service can restrict or close your account.',
       /suspend|terminat|deactivat|utesteng|sperre konto/i],
     ['choices', 'Your choices', 'Check how to withdraw a choice, object or request a copy.',
-      /opt[- ]out|withdraw|object to|portability|request (?:a copy|access)|trekke tilbake|innsyn|reservere/i],
+      /opt[- ]out|\bwithdraw(?:al|ing)?\b|object to|portability|request (?:a copy|access)|trekke tilbake|innsyn|reservere/i],
     ['metrics', 'Analytics', 'Look for what is measured, who runs the analytics and how to decline.',
       /analyt|audience measurement|performance cookies|statistikk|analyse/i],
     ['basis', 'Legitimate interest', 'Look for separate objection controls in the detailed settings.',
@@ -120,16 +120,73 @@ globalThis.Policy = (() => {
     return s
   }
 
+  // Identify decision-relevant statements before falling back to topic excerpts.
+  // A heading provides scope only, never evidence by itself.
+  function practical(text) {
+    const seen = new Set(), facts = []
+    let scope = ''
+    for (const quote of clauses(text)) {
+      const heading = /^(.{1,65}?)\s+[·|–—]\s+(.{1,65})$/.exec(quote)
+      if (heading && !/[.!?]$/.test(quote)) {
+        scope = heading[1]
+        continue
+      }
+      if (/^(?:Support|Trademarks|Contact us|General terms|Governing law)$/i.test(quote)) scope = ''
+      const fact = (id,name,summary,help) => {
+        const key = scope+'|'+name
+        if (seen.has(key) || facts.length >= 40) return
+        seen.add(key)
+        facts.push({id,name,scope,summary,help,quote})
+      }
+      const billing = /^(?:purchase,? )?renewal,? billing and refunds are handled by ([\p{L} &-]{2,48}) under (?:the )?(.{3,110})\.$/iu.exec(quote)
+      const terms = /^(.{2,110}) (?:are|is) licensed under (?:the )?([^,]{3,95}agreement)(?:, adopted through the marketplace)?\.$/i.exec(quote)
+      const cap = /(?:total )?liability (?:under these terms )?is limited to (.{3,160})\.$/i.exec(quote)
+      if (billing) fact('billing','Who handles billing?',billing[1]+' handles renewals, billing and refunds.','Check '+billing[2]+' for cancellation and refund rules.')
+      else if (terms) fact('contract','Which terms apply?',terms[1]+' use the '+terms[2]+'.','Read the referenced agreement too. This review covers only the supplied text.')
+      else if (/\bno (?:separate )?(?:uptime|availability) (?:guarantee|commitment)\b/i.test(quote)) {
+        fact('availability','Is uptime guaranteed?',quote,'Check which service agreement covers an outage.')
+      } else if (/\b(?:if|when) (?:a |the )?scan (?:errors|fails), (?:the )?check passes\b/i.test(quote)) {
+        fact('security','Can a failed scan pass?',quote,'Check the log before relying on a passing result.')
+      } else if (/\b(?:free|no cost)\b/i.test(quote) && /\b(?:amount is nothing|liability is zero|warranty disclaimer)\b/i.test(quote)) {
+        fact('liability','What if you use the free version?',quote,'Check the warranty disclaimer before relying on the free version.')
+      } else if (/\b(?:commercially|commercial use)\b/i.test(quote) && /\b(?:you may|permitted|allowed)\b/i.test(quote)) {
+        fact('contract','Can you use it commercially?',quote,'Check the licence conditions for redistribution.')
+      } else if (cap) {
+        fact('liability','What limits compensation?',quote,'Check the cap, the time period and any exceptions for the product you use.')
+      } else if (/\b(?:data processing addendum|data processing agreement)\b.{0,80}\b(?:applies|part of|incorporated)\b/i.test(quote)) {
+        fact('contract','When do extra data terms apply?',quote,'Read the separate data terms if this applies to your use.')
+      } else if (/\b(?:data (?:stays|remains) (?:inside|within)|data is (?:stored|hosted) (?:in|within))\b/i.test(quote)) {
+        fact('collection','Where does the data stay?',quote,'Check the storage location for the specific product you use.')
+      } else if (/permission scopes|what an app can access/i.test(quote) && /install screen/i.test(quote)) {
+        fact('collection','What can the app access?',quote,'Check the permissions shown during installation for your app.')
+      } else if (/\b(?:shall not|may not|must not|prohibited from)\b.{0,70}\b(?:resell|redistribute|reverse engineer|sublicen[cs]e)\b/i.test(quote)) {
+        fact('contract','Which uses are restricted?',quote,'Check whether your intended use is covered by an exception.')
+      } else if (/\b(?:may|can|reserve the right to) (?:immediately )?(?:terminate|suspend)\b/i.test(quote)) {
+        fact('access','When could you lose access?',quote,'Look for notice periods and how to retrieve your data.')
+      } else if (/automatically renews|renews automatically|automatic renewal|cancel at least|cancellation deadline/i.test(quote)) {
+        fact('billing','When should you cancel?',quote,'Check the deadline before the next charge.')
+      } else if (/\b(?:binding arbitration|waive.{0,45}class action)\b/i.test(quote)) {
+        fact('disputes','How are disputes handled?',quote,'Look for an opt-out deadline.')
+      } else if (/\b(?:royalty.free|perpetual|irrevocable)\b/i.test(quote) && /licen[cs]e|your content/i.test(quote)) {
+        fact('rights','Can the service reuse your work?',quote,'Check whether the licence continues after account deletion.')
+      }
+    }
+    return facts
+  }
+
   function highlights(text, priorities = [], limit = 3) {
-    const seen = new Set(), result = []
+    const result = practical(text)
+    const seen = new Set(result.map(f=>f.quote))
+    const covered = new Set(result.map(f=>f.id))
     for (const t of find(text, priorities)) {
+      if (covered.has(t.id)) continue
       const quote = t.quotes.find(q => q.length > 18 && !seen.has(q))
       if (!quote) continue
       seen.add(quote)
       result.push({id:t.id, name:t.name, summary:takeaway(t,quote), quote, help:t.help})
-      if (result.length === limit) break
     }
-    return result
+    result.sort((a,b)=>Number(priorities.includes(b.id))-Number(priorities.includes(a.id)))
+    return result.slice(0,limit)
   }
 
   function metadata(text) {

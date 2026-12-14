@@ -34,6 +34,7 @@ function showCookies(banner, priorities) {
 }
 async function run() {
   const [tab] = await api.tabs.query({ currentWindow:true, active:true })
+  $('privacy').onclick = () => openReader('privacy')
   const page = await scan(tab.id)
   if (!page) throw new Error('Unsupported page')
   const {priorities = []} = await api.storage.local.get('priorities')
@@ -42,10 +43,16 @@ async function run() {
   if (page.banner) showCookies(page.banner, priorities)
   if (page.document) {
     const section = el('section')
-    const topics = Policy.find(page.document.text, priorities)
+    const topics = Policy.highlights(page.document.text, priorities,5)
     section.append(el('h1', page.document.title), el('p',topics.length ?
       'Topics to check in the visible text. Expand for evidence.' : 'No matching topics. Read the text before drawing conclusions.'))
-    for (const topic of topics.slice(0,5)) section.append(finding(topic,true))
+    for (const topic of topics) {
+      const item = el('details',null,'finding')
+      const heading = el('summary',topic.name)
+      heading.append(el('span',(topic.scope ? topic.scope+' · ' : '')+topic.summary,'excerpt'))
+      item.append(heading,el('blockquote',topic.quote),el('p',topic.help))
+      section.append(item)
+    }
     section.append(action('Review & compare →', () => openReader('scan=' + tab.id),'secondary'))
     results.append(section)
   }
@@ -92,6 +99,9 @@ async function run() {
       next.scrollIntoView()
     })
     results.querySelectorAll('.choice')[1].after(jump)
+  }
+  if (/^https?:/.test(tab.url)) {
+    results.append(action('Manage summaries for this site',()=>openReader('privacy='+tab.id),'text'))
   }
 }
 run().catch(() => message('This page could not be read. Try a regular website or paste the text below.', true))

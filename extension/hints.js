@@ -2,6 +2,7 @@
 ;(() => {
   const api = globalThis.browser || chrome
   if (globalThis.beforeYouAgree) return
+  const automatic = !globalThis.byaManual
   let host, root, body, timer, previous, dismissed, anchor, active
   let bundle, folded = false, manualSize = false
   const node = (tag, text) => {
@@ -138,7 +139,7 @@
       body.append(node('h2',doc?.title || 'Policy found'))
       const items = doc && Policy.highlights(doc.text)
       if (items?.length) {
-        for (const item of items) evidence(body,item.summary,item.name+' · '+item.quote+'\n'+item.help)
+        for (const item of items) evidence(body,(item.scope ? item.scope+' · ' : '')+item.summary,item.name+' · '+item.quote+'\n'+item.help)
       } else body.append(node('p','No clear highlights. Check the original.'))
       body.append(node('small','Visible wording only. Use the toolbar to compare or save a copy.'))
     }
@@ -168,7 +169,7 @@
       if (!r.value) return output.append(node('p','Couldn’t read this document. Open the link separately.'))
       const items = Policy.highlights(r.value.text)
       if (!items.length) output.append(node('p','No clear matches. Check the original.'))
-      for (const item of items) evidence(output,item.summary,item.name+' · '+item.quote+'\n'+item.help)
+      for (const item of items) evidence(output,(item.scope ? item.scope+' · ' : '')+item.summary,item.name+' · '+item.quote+'\n'+item.help)
     })
     if (docs.length) {
       const id = Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')
@@ -186,6 +187,16 @@
     body.scrollTop = output.offsetTop - body.offsetTop
   }
   api.runtime.onMessage.addListener((msg,sender,reply)=>{
+    if (sender.id === api.runtime.id && msg.checkAccess && automatic) {
+      api.runtime.sendMessage({checkScanner:true}).catch(()=>false).then(allowed=>{
+        if (!allowed) {
+          observer.disconnect()
+          document.removeEventListener('change',schedule,true)
+          clearTimeout(timer)
+          clear()
+        }
+      })
+    }
     if (sender.id === api.runtime.id && bundle && msg.bundle === bundle.id) reply(bundle.docs)
   })
   function check(force=false) {
@@ -215,7 +226,7 @@
     if (changes.some(m=>m.target !== host)) schedule()
   })
   globalThis.beforeYouAgree = () => check(true)
-  if (!globalThis.byaManual) {
+  if (automatic) {
     observer.observe(document.documentElement,{subtree:true,childList:true,attributes:true,characterData:true,
       attributeFilter:['open','hidden','aria-hidden','class','style','href']})
     document.addEventListener('change',schedule,true)

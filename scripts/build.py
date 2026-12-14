@@ -13,7 +13,7 @@ OUT.mkdir(exist_ok=True)
 for browser in ('chrome', 'firefox'):
     manifest = json.loads((SRC / 'manifest.json').read_text(encoding='utf8'))
     if browser == 'firefox':
-        manifest['background'] = {'scripts': ['install.js']}
+        manifest['background'] = {'scripts': ['access.js', 'install.js']}
         manifest['browser_specific_settings'] = {'gecko': {
             'id': 'before-you-agree@rolfe099-sketch.github.io',
             'strict_min_version': '142.0',

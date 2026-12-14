@@ -43,7 +43,7 @@ test('do not invent consequences for unlabeled actions', () => {
   assert.equal(choices[2].button, undefined)
 })
 test('retain multiple topics for the announcement check', () => {
-  const diff = Policy.diff('', 'AI training by third parties.', ['sharing'])
+  const diff = Policy.diff('', 'We share your data with third parties for AI training.', ['sharing'])
   assert.equal(diff.groups[0].pinned, true)
   assert.deepEqual([...diff.groups[0].tags], ['ai','sharing'])
 })

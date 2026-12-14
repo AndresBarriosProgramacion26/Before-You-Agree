@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Before You Agree",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "background": { "service_worker": "install.js" },
   "description": "Review the fine print, understand cookie choices and compare saved policies. Analysis stays on this device.",
   "permissions": ["activeTab", "scripting", "storage"],

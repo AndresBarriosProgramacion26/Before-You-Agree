@@ -6,6 +6,9 @@ Keep the answer short enough to use at a signup screen. Let people open the exac
 
 ## Shipped in the developer preview
 
+- On demand, Selected websites and Everywhere access modes. The Privacy dashboard lists browser grants, scanner state, saved data counts and outgoing request behavior.
+- Practical questions and source jumps for supported agreement language. Filter highlights by recognized product section.
+
 - Toolbar review of likely signup links, selected marketing checkboxes, cookie banners and policy pages. Optional on-page summaries for delayed dialogs, visible notices and policies. One-click review of eligible same-origin agreements.
 - Source jumps, rule-based explanations, excerpts and reading prompts for 15 topics. Starred topics appear first. English UI with some Norwegian matching.
 - Policy Memory with explicit saves, local history, fingerprints, export and deletion. Compare texts with word highlights, check announcement wording and figures, extract version dates and optionally record your own decision.

@@ -93,12 +93,17 @@ async function run() {
   await until(()=>get('decision').textContent.includes('self-reported'),'explicit decision')
   frame.contentWindow.location.hash = 'memory'
   await until(() => get('library').children.length === 2, 'timeline')
+  frame.contentWindow.location.hash = 'privacy'
+  await until(()=>get('mode-demand'),'privacy dashboard')
+  assert(get('inventory').textContent.includes('2 saved copies'),'inventory')
+  get('mode-selected').click()
+  get('site-input').value='https://example.org/secret'
+  get('site-input').dispatchEvent(new Event('input'))
+  assert(get('permissions').textContent.includes('All pages on https://example.org'), 'explain selected access')
+  get('mode-everywhere').click()
+  assert(get('permissions').textContent.includes('Access your data for all websites'), 'missing broad warning')
   frame.contentWindow.location.hash = 'settings'
-  await until(() => get('watch').querySelector('.topic') && !get('hints').disabled,'settings')
-  assert(get('hints').getAttribute('aria-checked') === 'false', 'unexpected hint access')
-  get('hints').click()
-  assert(!get('permission').hidden, 'missing explanation')
-  get('cancel-hints').click()
+  await until(() => get('watch').querySelector('.topic'),'settings')
   get('watch').querySelector('[data-id="security"]').click()
   await until(() => get('priority-status').textContent.includes('saved'), 'preferences')
   await load('welcome.html')
@@ -113,8 +118,17 @@ async function run() {
   assert((await api.storage.local.get('priorities')).priorities.length === 5,'star changes not saved')
   assert(!(await api.scripting.getRegisteredContentScripts()).length,'unexpected access after finish')
   await api.storage.local.clear()
-  await api.scripting.registerContentScripts([{id:'test-inline',matches:['http://127.0.0.1/*'],
-    js:['engine.js','scan.js','agreements.js','hints.js'],allFrames:true}])
+  // The test package already holds loopback access. Exercise the real picker
+  // and script registration without granting any new access to the browser.
+  frame.contentWindow.location.hash = 'privacy'
+  await until(()=>get('mode-selected'),'site access controls')
+  get('mode-selected').click()
+  get('site-input').value=fixture
+  get('site-input').dispatchEvent(new Event('input'))
+  get('permissions').querySelector('.scope-detail button').click()
+  await until(()=>get('permissions').querySelector('.access-state .badge')?.textContent==='Selected websites','selected site registration')
+  const [registered] = await api.scripting.getRegisteredContentScripts()
+  assert(registered.matches.length===1 && registered.matches[0]==='http://127.0.0.1/*' && !registered.allFrames,'invalid scanner scope')
   await api.tabs.update(tab.id,{active:true,url:fixture+'inline.html'})
   const inspect = async func => (await api.scripting.executeScript({target:{tabId:tab.id},func}))[0].result
   await wait(2100)

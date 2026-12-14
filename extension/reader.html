@@ -8,7 +8,7 @@
 <body class="reader">
 <header>
 <div class="wrap"><img src="icons/mark.svg" width="36" alt=""><strong>Before You Agree</strong>
-<nav aria-label="Workspace"><a href="#memory">Policy Memory</a><a href="#paste">Review text</a><a href="#settings">Settings</a></nav>
+<nav aria-label="Workspace"><a href="#memory">Policy Memory</a><a href="#paste">Review text</a><a href="#privacy">Privacy</a><a href="#settings">Settings</a></nav>
 <span class="local" data-icon="lock">On this device</span></div>
 </header>
 <main class="wrap">
@@ -25,6 +25,7 @@
 <form id="manual" class="card">
 <div class="pair"><label>Service or website<input id="service" required maxlength="120" placeholder="example.org"></label>
 <label>Document type<select id="kind"><option>Privacy</option><option>Terms</option><option>Cookies</option><option>Other</option></select></label></div>
+<label>Document title (optional)<input id="document-title" maxlength="150" placeholder="For example, Marketplace app agreement"></label>
 <label>Policy text<textarea id="body" required rows="13" placeholder="Paste the original wording here…"></textarea></label>
 <button class="primary">Review locally →</button>
 </form>
@@ -66,26 +67,28 @@
 <h1>Topic priorities</h1>
 <div id="watch"></div><div id="priority-status" class="sr-only" role="status"></div>
 <h2 class="options-title">Page access &amp; storage</h2>
-<div class="card options">
-  <div class="option" data-icon="bell">
-    <div><h3 id="hint-label">On-page summaries</h3><p id="hint-info">See summaries on signup forms and cookie banners.</p></div>
-    <button type="button" id="hints" role="switch" aria-checked="false" aria-labelledby="hint-label" aria-describedby="hint-info" disabled><span id="hint-value">Off</span><span class="track"></span></button>
-  </div>
-  <div id="permission" hidden>
-    <h3>Allow detection across websites?</h3>
-    <p>On-page summaries need access to HTTP and HTTPS pages. Detection runs on this device. Reviewing linked agreements requests public text from that site. You decide what to save or accept.</p>
-    <div class="row"><button id="cancel-hints" class="text">Keep off</button><button class="secondary" id="grant-hints">Allow website access</button></div>
-  </div>
-  <div class="option" data-icon="clock">
-    <div><h3>Policy Memory</h3><p>Only policies you choose to save stay in this browser profile.</p></div>
-    <button class="text" id="storage-toggle" aria-controls="storage-info" aria-expanded="false">Storage details</button>
-  </div>
-  <p id="storage-info" hidden>Saved copies and priorities have no extra encryption. Removing the extension can erase them. Exported copies are plain JSON. <a href="#memory">Manage copies</a></p>
-</div>
+<div class="card option"><div><h3>Privacy dashboard</h3><p id="access-description">Manage automatic summaries, browser permissions and saved data.</p></div><a class="secondary" href="#privacy">Manage access</a></div>
 <div class="row legal"><a href="welcome.html">Revisit setup</a><a href="fonts/OFL.txt" target="_blank" rel="noopener">IBM Plex Sans license</a><a href="LICENSE.txt" target="_blank" rel="noopener">MPL 2.0</a><a href="https://github.com/rolfe099-sketch/Before-You-Agree" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a><a href="https://github.com/rolfe099-sketch/Before-You-Agree/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy notice ↗</a></div>
 </section>
+<section id="privacy" hidden>
+<h1>Privacy dashboard</h1>
+<p>Choose where summaries appear, check browser permissions and manage saved data.</p>
+<div class="layout">
+<article><h2>Website access</h2><div id="permissions" class="card access-picker"></div></article>
+<aside>
+<div class="card"><h3>Saved in this browser</h3><div id="inventory"></div>
+<p>Copies include text, excerpts and any decision notes. No extra encryption or sync. Exports are plain JSON.</p>
+<a href="#memory">Export or delete copies →</a></div>
+<div class="card"><h3>What leaves your device?</h3>
+<p>Analysis runs locally. We receive no page text, emails or analytics.</p>
+<p>Reviewing links requests up to six documents from the same site without cookies or a referrer. The site sees your IP and the paths requested.</p>
+<p>Opening a link directly is a normal browser visit.</p>
+<small>This describes how the extension works. It keeps no activity or traffic log.</small></div>
+<div class="card"><h3>What the scanner reads</h3><p>It checks headings, links, notices, button labels and marketing checkbox states on the main page. It skips typed input values. A page can display personal details in its text.</p><a href="#settings">Manage priorities →</a></div>
+</aside></div></section>
 </main>
 <script src="icons.js"></script>
+<script src="access.js"></script>
 <script src="preferences.js"></script>
 <script src="engine.js"></script>
 <script src="scan.js"></script>

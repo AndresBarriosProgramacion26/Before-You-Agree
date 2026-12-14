@@ -7,7 +7,7 @@ const decisionLabel = d => ({accepted:'Accepted (self-reported)',declined:'Decli
 function details(doc) {
   return Object.entries(doc.metadata || {}).map(([k,v])=>k+' '+v).join(' · ')
 }
-const pages = ['memory','paste','review','settings','bundle']
+const pages = ['memory','paste','review','settings','bundle','privacy']
 function display(id) {
   for (const name of pages) $(name).hidden = name !== id
   for (const a of document.querySelectorAll('nav a')) {
@@ -168,29 +168,58 @@ function review(doc) {
   const highlights = $('highlights')
   highlights.replaceChildren()
   const intro = el('div',null,'card')
-  intro.append(el('h2',topics.length ? 'At a glance' : 'No topics detected'))
-  if (!topics.length) intro.append(el('p','This can happen with unfamiliar language. Review the source text.'))
-  for (const item of Policy.highlights(doc.text, priorities)) {
-    intro.append(el('strong',item.name),el('p',item.summary),el('small',item.help))
-    intro.append(action('View source wording',()=>{
-      panel('full')
-      const text = doc.text.normalize('NFC')
-      const offsets = []
-      let compact = ''
-      for (const token of text.matchAll(/\s+|\S/g)) {
-        offsets.push(token.index)
-        compact += /\s/.test(token[0]) ? ' ' : token[0]
-      }
-      offsets.push(text.length)
-      const pos = compact.indexOf(item.quote)
-      if (pos < 0) return
-      const start = offsets[pos], end = offsets[pos+item.quote.length]
-      const mark = el('mark',text.slice(start,end))
-      $('raw').replaceChildren(text.slice(0,start),mark,text.slice(end))
-      mark.scrollIntoView({block:'center'})
-    },'text'))
+  const facts = Policy.highlights(doc.text, priorities,12)
+  intro.append(el('h2',facts.length ? 'What this means for you' : 'No specific clauses detected'))
+  if (!facts.length) intro.append(el('p','This can happen with unfamiliar language. Review the source text.'))
+  const scopes = new Map()
+  for (const item of facts) {
+    const scope = item.scope || ''
+    if (!scopes.has(scope)) scopes.set(scope,[])
+    scopes.get(scope).push(item)
+  }
+  const sections = []
+  if (scopes.size>1) {
+    const select = el('select')
+    select.setAttribute('aria-label','Filter highlights by section')
+    select.add(new Option('All sections',''))
+    for (const scope of scopes.keys()) select.add(new Option(scope || 'Other passages',String(select.length)))
+    select.onchange = ()=>{
+      sections.forEach((section,i)=>{section.hidden=!!select.value && Number(select.value)!==i+1})
+    }
+    intro.append(select)
+  }
+  for (const [scope,items] of scopes) {
+    const section = el('div')
+    sections.push(section)
+    intro.append(section)
+    if (scope || scopes.size>1) section.append(el('h3',scope || 'Other passages','scope-title'))
+    for (const item of items) {
+      const block = el('section',null,'insight')
+      const title = el('strong',item.name)
+      if (priorities.includes(item.id)) title.append(el('span','★ Priority','badge'))
+      block.append(title,el('p',item.summary),el('small',item.help))
+      section.append(block)
+      block.append(action('View source wording',()=>{
+        panel('full')
+        const text = doc.text.normalize('NFC')
+        const offsets = []
+        let compact = ''
+        for (const token of text.matchAll(/\s+|\S/g)) {
+          offsets.push(token.index)
+          compact += /\s/.test(token[0]) ? ' ' : token[0]
+        }
+        offsets.push(text.length)
+        const pos = compact.indexOf(item.quote)
+        if (pos < 0) return
+        const start = offsets[pos], end = offsets[pos+item.quote.length]
+        const mark = el('mark',text.slice(start,end))
+        $('raw').replaceChildren(text.slice(0,start),mark,text.slice(end))
+        mark.scrollIntoView({block:'center'})
+      },'text'))
+    }
   }
   highlights.append(intro)
+  if (topics.length) highlights.append(el('h2','Topic matches across the document'))
   for (const t of topics) highlights.append(finding(t))
   $('raw').textContent = doc.text
   $('hash').textContent = 'SHA-256 · ' + doc.hash + (doc.sourceId ? '\nSource fingerprint · '+doc.sourceId : '')
@@ -268,65 +297,39 @@ async function loadBundle(ref,ticket) {
 }
 $('manual').onsubmit = async e => {
   e.preventDefault()
-  const site = $('service').value.trim().toLowerCase()
+  const service = $('service').value.trim()
+  const site = /^https?:\/\//i.test(service) ? SiteAccess.site(service).split('/')[2] : service
   const text = $('body').value.trim()
   const kind = $('kind').value
   if (!site || !text || text.length > Policy.limit) return message('Enter a service and 1–300,000 characters of policy text.',true)
   message('')
-  const title = {Privacy:'Privacy policy',Terms:'Terms and conditions',Cookies:'Cookie policy',Other:'Legal document'}[kind]
+  const title = $('document-title').value.trim() || {Privacy:'Privacy policy',Terms:'Terms and conditions',Cookies:'Cookie policy',Other:'Legal document'}[kind]
   await loadDraft({site, text, kind, title},'Manual paste')
   $('body').value = ''
+  $('document-title').value = ''
   history.replaceState(null,'','#draft')
 }
 
-let hintSettings
-async function refreshHints() {
-  $('hints').disabled = true
-  $('permission').hidden = true
-  try {
-    hintSettings = await hintState()
-    const enabled = hintSettings.access && hintSettings.registered
-    $('hints').setAttribute('aria-checked', String(enabled))
-    $('hint-value').textContent = enabled ? 'On' : 'Off'
-    $('hints').disabled = false
-    $('hint-info').textContent = enabled ?
-      'On-page summaries are on. Turning them off also removes optional website access.' :
-      'Summarize visible signup and cookie notices automatically. Linked documents load only on request.'
-  } catch {
-    message('Could not check website permissions. Toolbar review is still available.',true)
+async function dashboard(tabId) {
+  display('privacy')
+  const parent = $('permissions')
+  parent.replaceChildren(el('p','Checking permissions…'))
+  const data = $('inventory')
+  const notes = snapshots.filter(d=>d.decision || d.choices || d.decisionDate)
+  data.replaceChildren(el('strong',snapshots.length+' saved copies'),
+    el('small',notes.length+' with decision details · '+priorities.length+' starred topics'),
+    el('small','Setup status and topic preferences are also stored here.'))
+  let preset = ''
+  if (tabId) {
+    history.replaceState(null,'','#privacy')
+    try {
+      const url = new URL((await api.tabs.get(Number(tabId))).url)
+      preset = SiteAccess.site(url.origin).slice(0,-2)
+    } catch { /* No tab permission left. Let the user enter a site. */ }
   }
-}
-async function toggleHints(enable) {
-  $('hints').disabled = $('grant-hints').disabled = $('cancel-hints').disabled = true
   try {
-    if (enable) {
-      const granted = await enableHints(hintSettings)
-      message(granted ? 'On-page summaries enabled for new page loads.' : 'Access was declined. Toolbar review still works.')
-    } else {
-      await disableHints()
-      message('On-page summaries disabled. Reload open pages to clear existing cards.')
-    }
-  } catch {
-    message('Check the extension’s website permissions in your browser.',true)
-  } finally {
-    $('grant-hints').disabled = $('cancel-hints').disabled = false
-    await refreshHints()
-    $('hints').focus()
-  }
-}
-$('hints').onclick = () => {
-  if (hintSettings.registered && hintSettings.access) return toggleHints(false)
-  $('permission').hidden = !$('permission').hidden
-  if (!$('permission').hidden) $('cancel-hints').focus()
-}
-$('cancel-hints').onclick = () => {
-  $('permission').hidden = true
-  $('hints').focus()
-}
-$('grant-hints').onclick = () => toggleHints(true)
-$('storage-toggle').onclick = () => {
-  $('storage-info').hidden = !$('storage-info').hidden
-  $('storage-toggle').setAttribute('aria-expanded',String(!$('storage-info').hidden))
+    await accessPicker(parent,preset ? 'selected' : '',preset)
+  } catch { parent.replaceChildren(el('p','Could not check permissions. Check the extension in your browser settings.')) }
 }
 async function settings() {
   priorityPicker($('watch'), priorities, async selection => {
@@ -339,10 +342,15 @@ async function settings() {
       await settings()
     }
   })
-  await refreshHints()
+  const state = await SiteAccess.state()
+  $('access-description').textContent = 'Current access · '+accessNames[state.mode]+'. Manage website permissions and saved data.'
 }
-window.addEventListener('focus', () => {
-  if (!$('settings').hidden && !$('hints').disabled && $('permission').hidden) refreshHints()
+window.addEventListener('focus',async()=>{
+  if (!$('privacy').hidden && !$('permissions').dataset.busy && !$('site-input')?.value) {
+    snapshots = await historyList()
+    priorities = (await api.storage.local.get('priorities')).priorities || []
+    if (!$('privacy').hidden) await dashboard()
+  }
 })
 
 async function route() {
@@ -359,6 +367,7 @@ async function route() {
     snapshots = await historyList()
     priorities = (await api.storage.local.get('priorities')).priorities || []
     if (ticket !== generation) return
+    if (/^privacy(?:=\d+)?$/.test(hash)) return await dashboard(hash.split('=')[1])
     if (hash === 'settings') { display('settings'); return await settings() }
     if (hash === 'paste' || hash === 'draft') { display('paste'); return }
     if (/^bundle=\d+\.\d+\.\d+(-\d+){3}$/.test(hash)) return await loadBundle(hash.slice(7),ticket)

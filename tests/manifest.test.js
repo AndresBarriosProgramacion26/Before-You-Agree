@@ -6,8 +6,9 @@ for (const browser of ['firefox','chrome']) {
     const root = 'build/' + browser + '/'
     const manifest = JSON.parse(fs.readFileSync(root + 'manifest.json'))
     assert.deepEqual(manifest.permissions, ['activeTab','scripting','storage'])
+    assert.deepEqual(manifest.optional_host_permissions,['https://*/*','http://*/*'])
     assert.equal(manifest.host_permissions, undefined)
-    assert.deepEqual(manifest.background, browser === 'firefox' ? {scripts:['install.js']} : {service_worker:'install.js'})
+    assert.deepEqual(manifest.background, browser === 'firefox' ? {scripts:['access.js','install.js']} : {service_worker:'install.js'})
     assert.equal(manifest.content_scripts, undefined)
     assert.match(manifest.content_security_policy.extension_pages,/connect-src 'none'/)
     if (browser === 'firefox') assert.deepEqual(manifest.browser_specific_settings.gecko.data_collection_permissions.required,['none'])

@@ -49,3 +49,21 @@ test('reject foreign hosts, opaque links, credentials and stateful URLs',()=>{
   assert.ok(Agreements.eligible(origin+'/terms',origin))
   for(const url of ['https://user@example.org/terms','https://other.org/terms','javascript:foo','/terms',origin+'/terms?secret=1',origin+'/reset',origin+'/terms#part']) assert.equal(Agreements.eligible(url,origin),false)
 })
+test('software components, commercial partners and code licences are not data or content rights',()=>{
+  const copy = 'Third-party components. Our third-party licenses page lists their source. We are an independent Marketplace Partner. The tool uses the MIT licence.'
+  assert.equal(Policy.find(copy).length,0)
+  assert.equal(Policy.find('We share account data with advertising partners.')[0].id,'sharing')
+})
+test('separate product clauses and cite actionable terms',()=>{
+  const text = 'Cloud apps · Licensing\nPurchase, renewal, billing and refunds are handled by Example under the Example Terms.\nScanner · Conditions\nIf a scan errors, the check passes and notes it.\nOur total liability is limited to the amount paid in the past year.'
+  const facts=Policy.highlights(text)
+  assert.equal(facts[0].scope,'Cloud apps')
+  assert.ok(facts[0].summary.includes('Example handles'))
+  assert.equal(facts[1].scope,'Scanner')
+  assert.equal(facts[2].id,'liability')
+  assert.ok(facts.every(f=>text.includes(f.quote)))
+})
+test('a withdrawn product is not a right to withdraw consent',()=>{
+  assert.equal(Policy.find('A paid tier existed and was withdrawn.').length,0)
+  assert.ok(Policy.find('You can withdraw consent at any time.').some(t=>t.id==='choices'))
+})

@@ -40,7 +40,8 @@ with TemporaryDirectory() as profile, sync_playwright() as engine:
     page.click('#watch .secondary')
     assert page.locator('.topic[aria-pressed=true]').count() == 4
     page.click('#next')
-    page.wait_for_selector('#finish')
+    page.wait_for_selector('#mode-demand')
+    assert page.locator('#mode-demand').get_attribute('aria-pressed')=='true'
     page.screenshot(path=BUILD / 'hints.png')
     page.click('#previous')
     assert page.locator('.topic[aria-pressed=true]').count() == 4
@@ -49,9 +50,22 @@ with TemporaryDirectory() as profile, sync_playwright() as engine:
     page.wait_for_selector('#memory')
     assert not page.evaluate('chrome.permissions.getAll()')['origins']
     page.click('nav a[href="#settings"]')
-    page.wait_for_selector('#hints:enabled')
+    page.wait_for_selector('#access-description')
     assert page.locator('.topic[aria-pressed=true]').count() == 4
     page.screenshot(path=BUILD / 'settings.png', full_page=True)
+    page.click('nav a[href="#privacy"]')
+    page.wait_for_selector('#mode-demand')
+    page.click('#mode-selected')
+    page.fill('#site-input','https://example.org/terms')
+    page.screenshot(path=BUILD / 'privacy.png', full_page=True)
+    for width in [375,320]:
+        page.set_viewport_size({'width':width,'height':800})
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.set_viewport_size({'width':1040,'height':800})
+    page.click('#mode-everywhere')
+    assert not page.evaluate('chrome.permissions.getAll()')['origins']
+    page.click('nav a[href="#settings"]')
+    page.wait_for_selector('#watch .topic')
     page.emulate_media(color_scheme='dark')
     page.screenshot(path=BUILD / 'settings-dark.png', full_page=True)
     for width in [1024, 768, 375, 320]:
