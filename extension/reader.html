@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Policy Memory · Before You Agree</title>
+<link rel="icon" href="icons/mark.svg">
+<link rel="stylesheet" href="style.css">
+<body class="reader">
+<header>
+<div class="wrap"><img src="icons/mark.svg" width="36" alt=""><strong>Before You Agree</strong>
+<nav aria-label="Workspace"><a href="#memory">Policy Memory</a><a href="#paste">Review text</a><a href="#settings">Settings</a></nav>
+<span class="badge">On this device</span></div>
+</header>
+<main class="wrap">
+<div id="status" role="status"></div>
+<section id="memory" hidden>
+<div class="kicker">Your library</div><h1>Policy Memory</h1>
+<p>Keep a copy before you agree. Come back when the wording changes.</p>
+<div class="row"><a class="primary" href="#paste">Review new text</a><button id="export" class="secondary">Export copies</button><button id="clear" class="text">Delete all copies</button></div>
+<div id="library"></div>
+</section>
+<section id="paste" hidden>
+<div class="kicker">Manual review</div><h1>Bring your own text</h1>
+<p>Paste a policy or selected clauses. Leave out personal details and account information.</p>
+<form id="manual" class="card">
+<div class="pair"><label>Service or website<input id="service" required maxlength="120" placeholder="example.org"></label>
+<label>Document type<select id="kind"><option>Privacy</option><option>Terms</option><option>Cookies</option><option>Other</option></select></label></div>
+<label>Policy text<textarea id="body" required rows="13" placeholder="Paste the original wording here…"></textarea></label>
+<button class="primary">Review locally →</button>
+</form>
+</section>
+<section id="review" hidden>
+<div class="kicker" id="source"></div>
+<h1 id="title"></h1>
+<div id="meta"></div>
+<div class="row" id="tools"></div>
+<div class="layout">
+<article>
+<div class="row tabs"><button id="overview">Highlights</button><button id="compare">Changes</button><button id="original">Source text</button></div>
+<div id="highlights"></div>
+<div id="changes" hidden>
+<div class="card">
+<label>Compare this version with<select id="baseline"></select></label>
+<details id="announcement"><summary>Check an update email</summary>
+<p>Paste only the announcement. Email text stays in this tab. Topic overlap cannot establish what was disclosed.</p>
+<textarea id="email" rows="4" maxlength="30000" placeholder="We’re updating our privacy policy…"></textarea>
+</details>
+</div>
+<div id="comparison"></div>
+</div>
+<div id="full" hidden><div class="card"><p id="hash"></p><div id="raw"></div></div></div>
+</article>
+<aside><div class="card dark" id="context"></div><div class="card"><h3>Check the original</h3><p>Local keyword rules can miss context, exceptions and negations. Review the exact words before deciding.</p><a href="#settings">Choose topics to watch →</a></div></aside>
+</div>
+</section>
+<section id="settings" hidden>
+<div class="kicker">Your preferences</div><h1>What matters to you?</h1>
+<p>Topics you watch appear first. A match is a reason to read, not a risk rating.</p>
+<div class="card" id="watch"></div>
+<div class="card"><h2>Automatic hints</h2><p>Show a brief toolbar reminder on likely signup, policy and cookie pages. Optional access to HTTP and HTTPS sites allows local detection after page load. Hints never save content or click anything.</p>
+<button class="secondary" id="hints">Enable hints</button></div>
+<div class="card"><h2>Local storage</h2><p>Saved text and preferences live in this browser profile without extra encryption. Removing the extension can erase them. Exports are plain JSON. No analytics, account or remote AI.</p></div>
+<div class="row"><a href="LICENSE.txt" target="_blank" rel="noopener">MPL 2.0</a><a href="https://github.com/rolfe099-sketch/Before-You-Agree" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a><a href="https://github.com/rolfe099-sketch/Before-You-Agree/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy notice ↗</a></div>
+</section>
+</main>
+<script src="engine.js"></script>
+<script src="scan.js"></script>
+<script src="shared.js"></script>
+<script src="reader.js"></script>
+</body></html>

@@ -1,0 +1,69 @@
+const results = $('results')
+function openReader(hash) {
+  return api.tabs.create({ url: api.runtime.getURL('reader.html') + '#' + hash })
+}
+$('prefs').onclick = () => openReader('settings')
+$('history').onclick = () => openReader('memory')
+$('paste').onclick = () => openReader('paste')
+
+function showCookies(banner, priorities) {
+  const section = el('section')
+  section.append(el('h1', 'Cookie choices'), el('p', 'What this banner says. Your browser activity hasn’t been checked.'))
+  const first = Policy.clauses(banner.text).find(line => line.length > 24 && !banner.buttons.includes(line))
+  if (first && !/accept|reject|decline|godta|avvis/i.test(first)) section.append(el('blockquote',first))
+  for (const choice of Policy.cookies(banner.text, banner.buttons)) {
+    const card = el('div', null, 'choice')
+    card.append(el('strong', choice.button || choice.name))
+    card.append(el('p', choice.evidence[0] || (choice.button ?
+      'The effect of this button is unclear from the visible text.' : 'No matching button detected here.')))
+    section.append(card)
+  }
+  if (banner.buttons.some(t => /accept|godta/i.test(t)) &&
+      !banner.buttons.some(t => /decline|reject|necessary only|only necessary|avvis|kun nødvendige/i.test(t))) {
+    section.append(el('p','No direct decline found. Check whether settings offer more choices.', 'warning'))
+  }
+  const details = el('details', null, 'finding')
+  details.append(el('summary','Read banner text'), el('blockquote',banner.text || 'No text extracted.'))
+  for (const topic of Policy.find(banner.text, priorities)) section.append(finding(topic,true))
+  section.append(details)
+  results.append(section)
+}
+async function run() {
+  const [tab] = await api.tabs.query({ currentWindow:true, active:true })
+  const page = await scan(tab.id)
+  if (!page) throw new Error('Unsupported page')
+  const {priorities = []} = await api.storage.local.get('priorities')
+  message('')
+  $('site').textContent = page.site
+  if (page.banner) showCookies(page.banner, priorities)
+  if (page.document) {
+    const section = el('section')
+    const topics = Policy.find(page.document.text, priorities)
+    section.append(el('h1', page.document.title), el('p',topics.length ?
+      'Topics to check in the visible text. Expand for evidence.' : 'No matching topics. Read the text before drawing conclusions.'))
+    section.append(action('Review & compare →', () => openReader('scan=' + tab.id),'primary'))
+    for (const topic of topics.slice(0,5)) section.append(finding(topic,true))
+    if (topics.length) section.querySelector('details').open = true
+    results.append(section)
+  }
+  if (page.tooLong) results.append(el('p','Document exceeds scan limits. Paste a shorter section for review.', 'warning'))
+  if (page.links.length || page.checkedMarketing) {
+    const section = el('section')
+    section.append(el('h1',page.signup ? 'Before you sign up' : 'Linked policies'))
+    if (page.checkedMarketing) section.append(el('p','A marketing-related box is checked. Review it before continuing.', 'warning'))
+    if (page.links.length) section.append(el('p','Open a link, then use the extension there to review it. Check the destination first.'))
+    for (const link of page.links) {
+      const a = el('a', link.name + ' ↗','choice')
+      a.href = link.url
+      a.target = '_blank'
+      a.rel = 'noopener noreferrer'
+      a.append(el('small', link.host))
+      section.append(a)
+    }
+    results.append(section)
+  }
+  if (!results.childElementCount) {
+    results.append(el('h1','No policy detected'), el('p','Try opening the full terms, or paste the wording to review it locally. Some embedded banners are inaccessible.'))
+  }
+}
+run().catch(() => message('This page could not be read. Try a regular website or paste the text below.', true))

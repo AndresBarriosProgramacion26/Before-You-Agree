@@ -1,0 +1,77 @@
+<p align="center"><img src="extension/icons/128.png" width="76" alt=""></p>
+
+# Before You Agree
+
+**See what you’re agreeing to. Keep the wording. Find out what changed.**
+
+[![Checks](https://github.com/rolfe099-sketch/Before-You-Agree/actions/workflows/check.yml/badge.svg)](https://github.com/rolfe099-sketch/Before-You-Agree/actions/workflows/check.yml)
+[![License MPL 2.0](https://img.shields.io/badge/license-MPL%202.0-146958)](LICENSE)
+[![Privacy notice](https://img.shields.io/badge/privacy-local%20analysis-146958)](PRIVACY.md)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/endoftheend)
+
+[Install](#install-a-development-build) · [Try the demo](docs/TESTING.md) · [Permissions](docs/ARCHITECTURE.md#permissions) · [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Roadmap](docs/ROADMAP.md) · [Contribute](CONTRIBUTING.md)
+
+A desktop Firefox and Chrome extension for privacy policies, cookie notices and terms of service. **0.1.0 is an unsigned developer preview.** There’s no account, tracking, remote AI or browser store release.
+
+## The email says “We’ve updated our policy.” What changed?
+
+Suppose a service says it updated its AI training policy. You saved its previous wording. The new version also changes how long it keeps your data after deletion.
+
+| Previous wording | Updated wording | What the extension finds |
+| --- | --- | --- |
+| We retain account data for **30 days** after deletion. | We retain account data for **365 days** after deletion. | The time period changed. No retention keywords found in the pasted announcement. |
+| No matching clause | We may use public posts to train our AI models. | New AI wording. Related keywords appear in the announcement. |
+
+This is a fictional example you can [try locally](docs/TESTING.md). The extension shows both passages so you can judge their significance.
+
+<details>
+<summary>See the comparison screen from the browser test</summary>
+
+![Policy Memory showing the new retention period and AI training clause in the local demo](docs/comparison.png)
+
+</details>
+
+## How to use it
+
+1. **At signup**, click the toolbar icon. Check the destination of linked policies and look for a warning if a marketing box is selected. Open a policy and click the icon again.
+2. **At a cookie banner**, review the visible accept, decline and settings wording. Missing explanations are flagged. The extension never clicks a choice or verifies whether tracking stopped.
+3. **In a policy**, expand a topic for the source passage. Select **Review & compare** for the full extracted text. Watch topics in Settings to bring them to the top. If detection fails, use **Paste text**.
+4. **Before leaving**, inspect **Source text**, then **Save copy**. A save records the wording you reviewed. It does not record a legal acceptance.
+5. **When terms change**, review the new policy. Policy Memory suggests a previous copy matching the site and document type. Choose another copy if needed. Open **Check an update email** and paste the relevant announcement. The extension has no inbox access.
+
+## Install a development build
+
+You need Git and Python 3.10 or newer. No package installation or API key is required. Downloading and extracting the [repository ZIP](https://github.com/rolfe099-sketch/Before-You-Agree/archive/refs/heads/main.zip) also works.
+
+```sh
+git clone https://github.com/rolfe099-sketch/Before-You-Agree.git
+cd Before-You-Agree
+python scripts/build.py
+```
+
+Use `python3` if that is your Python command. The script writes both unpacked folders and unsigned ZIPs under `build/` and prints the ZIPs’ SHA-256 digests.
+
+| Desktop browser | Load locally |
+| --- | --- |
+| Chrome 120+ | Open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, then select `build/chrome`. |
+| Firefox 142+ | Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and select `build/firefox/manifest.json`. A temporary installation ends on restart. |
+
+Pin the icon for quick access. Use a test profile and fictional documents while evaluating the preview. Store backups separately if needed. Export files are plain JSON and importing them is not yet supported.
+
+## What you can verify
+
+- **Local analysis.** Inspect the [matching rules](extension/engine.js), [page scanner](extension/scan.js), [storage code](extension/reader.js) and [manifest](extension/manifest.json). The browser grants temporary access when you invoke the extension. Optional automatic hints require broader website access.
+- **User-controlled history.** Only an explicit save adds a policy to local storage. You can inspect, export or delete copies. Storage has no extra encryption. [Read the privacy notice](PRIVACY.md).
+- **Reproducible packages.** Review the [build script](scripts/build.py), [automated checks](.github/workflows/check.yml) and [browser test scope](docs/TESTING.md). No independent audit or accuracy certification has been performed.
+
+## Limitations
+
+The summary selects passages using local rules for 15 topics. It can miss an exception, a synonym, collapsed content or an embedded banner. English is the primary language and some Norwegian wording is recognized. Email checks compare topic keywords, so a match does not establish full disclosure. Read the original before making a decision. This tool cannot provide legal advice.
+
+Automatic policy monitoring, inbox integrations, semantic questions and answers, verified opt-out links and consent tracking are on the [roadmap](docs/ROADMAP.md).
+
+## Help make the fine print easier to read
+
+[Report a detection problem](https://github.com/rolfe099-sketch/Before-You-Agree/issues/new/choose) using a fictional example, [contribute a rule](CONTRIBUTING.md) or [buy the maintainer a coffee](https://buymeacoffee.com/endoftheend). Donations are optional and unlock no features.
+
+Licensed under the [Mozilla Public License 2.0](LICENSE).

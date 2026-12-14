@@ -1,0 +1,11 @@
+/build/
+/.local/
+node_modules/
+__pycache__/
+*.log
+.env*
+*.pem
+*.key
+*.xpi
+.DS_Store
+Thumbs.db

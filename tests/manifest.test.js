@@ -1,0 +1,20 @@
+const { test } = require('node:test')
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+for (const browser of ['firefox','chrome']) {
+  test(browser + ' package permissions and files', () => {
+    const root = 'build/' + browser + '/'
+    const manifest = JSON.parse(fs.readFileSync(root + 'manifest.json'))
+    assert.deepEqual(manifest.permissions, ['activeTab','scripting','storage'])
+    assert.equal(manifest.host_permissions, undefined)
+    assert.equal(manifest.background, undefined)
+    assert.equal(manifest.content_scripts, undefined)
+    assert.match(manifest.content_security_policy.extension_pages,/connect-src 'none'/)
+    if (browser === 'firefox') assert.deepEqual(manifest.browser_specific_settings.gecko.data_collection_permissions.required,['none'])
+    for (const file of [...Object.values(manifest.icons),'popup.html','reader.html','hints.js']) assert.ok(fs.existsSync(root+file))
+    for (const page of ['popup.html','reader.html']) {
+      const html = fs.readFileSync(root+page,'utf8')
+      for (const [,script] of html.matchAll(/<script src="([^"]+)"/g)) assert.ok(fs.existsSync(root + script))
+    }
+  })
+}

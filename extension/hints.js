@@ -1,0 +1,28 @@
+// Opt-in only. The host page can see the hint, never saved policies or preferences.
+;(() => {
+  let attempts = 0
+  function check() {
+    const label = scanPage(true)
+    if (!label) {
+      if (++attempts < 4) setTimeout(check, 1800)
+      return
+    }
+    const host = document.createElement('div')
+    host.style.cssText = 'all:initial;position:fixed;top:12px;right:12px;z-index:2147483647'
+    const root = host.attachShadow({mode:'closed'})
+    const box = document.createElement('div')
+    box.style.cssText = 'display:flex;gap:12px;align-items:center;background:#123e3a;color:white;padding:10px 14px;border-radius:12px;font:14px/1.5 system-ui;box-shadow:0 3px 15px #0003;max-width:280px'
+    const copy = document.createElement('span')
+    copy.textContent = label + ' · Open Before You Agree in your toolbar for details.'
+    const dismiss = document.createElement('button')
+    dismiss.textContent = '×'
+    dismiss.setAttribute('aria-label','Dismiss Before You Agree')
+    dismiss.style.cssText = 'color:white;background:none;border:0;font-size:22px;cursor:pointer'
+    dismiss.onclick = () => host.remove()
+    box.append(copy,dismiss)
+    root.append(box)
+    document.documentElement.append(host)
+    setTimeout(() => host.remove(), 10000)
+  }
+  check()
+})()

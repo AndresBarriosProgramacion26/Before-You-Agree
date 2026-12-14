@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Before You Agree",
+  "version": "0.1.0",
+  "description": "Review the fine print, understand cookie choices and compare saved policies. Analysis stays on this device.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "action": {
+    "default_title": "Before You Agree",
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+  }
+}

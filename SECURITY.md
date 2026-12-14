@@ -1,0 +1,21 @@
+# Security and responsible reporting
+
+This is an early developer preview. Fixes target the latest revision on main. There has been no independent security audit.
+
+## Report privately
+
+Use the repository’s [Security tab](https://github.com/rolfe099-sketch/Before-You-Agree/security) and choose **Report a vulnerability** if available. If the option is missing, open a public issue asking the maintainer to enable private reporting. Keep the issue free of vulnerability details, private text and links with tokens.
+
+Use a synthetic example. Include browser and extension versions, required permissions, expected behavior and impact. Never attach a browser profile or Policy Memory export.
+
+## Trust boundaries
+
+- Page content, link labels and pasted documents are untrusted. Render text through DOM text properties. Only user-activated HTTP(S) policy links are offered. Always verify the destination.
+- Keep review and stored history inside extension pages. Page scripts must never receive saved text, cross-site history or personal preferences.
+- Keep all-site access optional. Any new permission or request to an external service needs a public explanation and updated privacy documentation.
+- A digest can compare extracted text. It cannot authenticate a publisher, establish the validity of terms or prove acceptance.
+- The scanner cannot verify full document coverage, tracking behavior, legal compliance or the effect of clicking a button.
+
+## Maintainers
+
+Keep signing credentials, recovery codes and store tokens in a secret manager. Never commit them, even to a private Git repository. Use GitHub private advisories for coordinated fixes. Builds in pull requests require no secrets. Store publication is a separate manual decision.
