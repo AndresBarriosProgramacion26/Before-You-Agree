@@ -17,11 +17,13 @@ Serve only the fictional fixtures on loopback.
 python -m http.server 8000 --bind 127.0.0.1 --directory tests/fixtures
 ```
 
-1. Install a development build using the [README](../README.md). Confirm that welcome opens once and the priority list starts empty. Select **Skip setup** and check that reminders remain off. Open http://127.0.0.1:8000/signup.html and click the extension. Check the cookie choices, marketing warning and single valid policy link. No button should have been clicked for you.
+1. Install a development build using the [README](../README.md). Confirm that welcome opens once and the priority list starts empty. Select **Skip setup** and check that summaries remain off. Open http://127.0.0.1:8000/signup.html and click the extension. Check the cookie choices, marketing warning and single valid policy link. No button should have been clicked for you.
 2. Open the privacy link and invoke the toolbar again. Choose **Review & compare** and inspect **Source text**. It should contain 30 days and exclude the sentinel string from hidden and editable fields. Choose **Save copy**.
-3. Open **Review text**, enter **127.0.0.1:8000**, choose **Privacy** and paste [the update](../tests/fixtures/update.txt). Choose **Review locally**. Expect two additions, one removal, a change from 30 to 365 days and a new AI clause.
+3. Open **Review text**, enter **127.0.0.1:8000**, choose **Privacy** and paste [the update](../tests/fixtures/update.txt). Choose **Review locally**, then **Changes** and pick your earlier copy manually. Expect two additions, one removal, a change from 30 to 365 days and a new AI clause.
 4. In **Check an update email**, paste “We updated our AI training policy.” Look for related AI keywords and no matching retention keywords. Save the update and compare the copies again. The email should be gone.
-5. Star a topic, refresh and check priority. Test disabling hints and revoking permissions. Export, inspect and delete the fictional copies. Remove the export separately.
+5. Star a topic, refresh and check priority. Test disabling summaries and revoking permissions. Export, inspect and delete the fictional copies. Remove the export separately.
+
+6. In Settings enable **On-page summaries**. Visit http://127.0.0.1:8000/inline.html and wait for the registration dialog. Check the age and marketing statements. Select **Review 2 linked agreements**, inspect both sources, then try **Save reviewed copies**. Use **Show cookie banner** to test the same card with different controls. Confirm no signup or cookie selection occurs automatically.
 
 ## Optional browser integration tests
 
@@ -37,10 +39,10 @@ python tests/browser.py firefox
 
 [The offline Chrome test](../tests/welcome.py) loads the unmodified unpacked build in a disposable profile, checks that a single welcome tab appears, selects suggested stars, finishes without optional site access and verifies the saved selection and absence of a second welcome tab after restarting Chrome. It checks the local font and horizontal fit, and captures screenshots of the guide and Settings.
 
-The [integration harness](../tests/browser.py) copies a build into a temporary directory, adds loopback permission and a test-only script to the welcome page, and relies on the production install listener to open that page and start [checks](../tests/browser-check.js) in a disposable profile. It uses Playwright for Chrome for Testing and local Marionette for Firefox. It exercises popup and reader pages inside a test frame against invented content served on localhost. The Chrome run captures the popup and comparison in the build directory. No test host access or startup code is included in the distributed ZIPs.
+The [integration harness](../tests/browser.py) copies a build into a temporary directory, adds loopback permission, a test-only script to the welcome page and an isolated handle to the closed shadow root, and relies on the production install listener to open that page and start [checks](../tests/browser-check.js) in a disposable profile. It uses Playwright for Chrome for Testing and local Marionette for Firefox. It exercises popup and reader pages inside a test frame against invented content served on localhost. Both targets register the scripts for loopback, load a delayed dialog and switch to a cookie banner. Firefox invokes the on-demand entry point in the isolated world. Chrome clicks the actual card, checks the form at 375px, opens the reader, saves the bundle and captures screenshots. The server rejects unexpected subresource requests and credentials on linked reviews. No test host access or startup code is included in the distributed ZIPs.
 
 ## Verification scope
 
-The 0.2.0 preview was exercised on Windows using Firefox 162 and Chrome for Testing 151. The checks cover skipping and completing setup, preserving saved priorities and copies, signup links, banner evidence, excluded inputs, local saving, version comparison, announcement matching and starred preferences. The test-specific permissions bypass normal toolbar activation.
+The 0.3.0 preview was exercised on Windows using Firefox 162 and Chrome for Testing 151. The checks cover skipping and completing setup, preserving saved priorities and copies, signup links, banner evidence, excluded inputs, local saving, version comparison, announcement matching and starred preferences. The test-specific permissions bypass normal toolbar activation.
 
-Still unverified in this harness are native site-access permission dialogs and the live granted-hints flow, live-site coverage, Firefox restart persistence, download behavior, store installation, mobile use and accessibility with assistive technology. No privacy or accuracy certification is implied.
+Still unverified in this harness are native site-access permission dialogs and the live optional permission grant flow, live-site coverage, Firefox restart persistence, download behavior, store installation, mobile use and accessibility with assistive technology. No privacy or accuracy certification is implied.

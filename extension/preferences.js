@@ -65,7 +65,8 @@ function priorityPicker(parent, initial, onChange) {
 const hintConfig = {
   id: 'policy-hints',
   matches: ['https://*/*','http://*/*'],
-  js: ['scan.js','hints.js']
+  allFrames: true,
+  js: ['engine.js','scan.js','agreements.js','hints.js']
 }
 const origins = {origins: hintConfig.matches}
 const registration = {ids: [hintConfig.id]}

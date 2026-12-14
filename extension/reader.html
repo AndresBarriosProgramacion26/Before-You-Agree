@@ -29,11 +29,20 @@
 <button class="primary">Review locally →</button>
 </form>
 </section>
+<section id="bundle" hidden><h1>Linked agreements</h1>
+<p>Public text from the signup page’s links. Check the wording for personal details. Saving records a review only.</p>
+<div id="bundle-list"></div><div class="row"><button class="primary" id="save-all">Save reviewed copies</button></div></section>
 <section id="review" hidden>
 <div class="kicker" id="source"></div>
 <h1 id="title"></h1>
 <div id="meta"></div>
 <div class="row" id="tools"></div>
+<details id="decision" class="card" hidden><summary>Record your decision</summary>
+<p>This optional note records what you tell us. It sends nothing to the site.</p>
+<label>Decision<select id="accepted"><option value="">Reviewed only</option><option value="accepted">I accepted this version</option><option value="declined">I declined this version</option></select></label>
+<label>Decision date (optional)<input id="decision-date" type="date"></label>
+<label>Choices (optional)<input id="choices" maxlength="240" placeholder="For example, opted out of marketing"></label>
+<button id="record" class="secondary">Save decision</button></details>
 <div class="layout">
 <article>
 <div class="row tabs"><button id="overview">Highlights</button><button id="compare">Changes</button><button id="original">Source text</button></div>
@@ -42,7 +51,7 @@
 <div class="card">
 <label>Compare this version with<select id="baseline"></select></label>
 <details id="announcement"><summary>Check an update email</summary>
-<p>Paste only the announcement. Email text stays in this tab. Topic overlap cannot establish what was disclosed.</p>
+<p>Paste only the announcement. Email text stays in this tab. We check wording, topics and figures. Read the email to verify the context.</p>
 <textarea id="email" rows="4" maxlength="30000" placeholder="We’re updating our privacy policy…"></textarea>
 </details>
 </div>
@@ -50,7 +59,7 @@
 </div>
 <div id="full" hidden><div class="card"><p id="hash"></p><div id="raw"></div></div></div>
 </article>
-<aside><div class="card" id="context"></div><div class="card"><h3>Check the original</h3><p>Local keyword rules can miss context, exceptions and negations. Review the exact words before deciding.</p><a href="#settings">Choose priorities →</a></div></aside>
+<aside><div class="card" id="context"></div><div class="card"><h3>Check the original</h3><p>Local rules can miss context, exceptions and negations. Review the exact words before deciding.</p><a href="#settings">Choose priorities →</a></div></aside>
 </div>
 </section>
 <section id="settings" hidden>
@@ -59,12 +68,12 @@
 <h2 class="options-title">Page access &amp; storage</h2>
 <div class="card options">
   <div class="option" data-icon="bell">
-    <div><h3 id="hint-label">Automatic hints</h3><p id="hint-info">Show a reminder when you visit a signup page, policy or cookie banner.</p></div>
+    <div><h3 id="hint-label">On-page summaries</h3><p id="hint-info">See summaries on signup forms and cookie banners.</p></div>
     <button type="button" id="hints" role="switch" aria-checked="false" aria-labelledby="hint-label" aria-describedby="hint-info" disabled><span id="hint-value">Off</span><span class="track"></span></button>
   </div>
   <div id="permission" hidden>
     <h3>Allow detection across websites?</h3>
-    <p>Hints need access to HTTP and HTTPS pages. Detection runs on this device. Hints never save a policy or choose a cookie setting.</p>
+    <p>On-page summaries need access to HTTP and HTTPS pages. Detection runs on this device. Reviewing linked agreements requests public text from that site. You decide what to save or accept.</p>
     <div class="row"><button id="cancel-hints" class="text">Keep off</button><button class="secondary" id="grant-hints">Allow website access</button></div>
   </div>
   <div class="option" data-icon="clock">

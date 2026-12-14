@@ -11,7 +11,15 @@
 
 [Install](#install-a-development-build) · [Try the demo](docs/TESTING.md) · [Permissions](docs/ARCHITECTURE.md#permissions) · [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Roadmap](docs/ROADMAP.md) · [Contribute](CONTRIBUTING.md)
 
-A desktop Firefox and Chrome extension for privacy policies, cookie notices and terms of service. **0.2.0 is an unsigned developer preview.** There’s no account, tracking, remote AI or browser store release.
+A desktop Firefox and Chrome extension for privacy policies, cookie notices and terms of service. **0.3.0 is an unsigned developer preview.** There’s no account, tracking, remote AI or browser store release.
+
+## See the summary where you decide
+
+Enable **On-page summaries** once, then reload an existing tab. A dismissible card appears beside supported signup forms and cookie banners, including dialogs that open after the page loads. Expand the wording to check the source. The site’s buttons remain yours to press.
+
+![A fictional signup page with a local summary of age confirmation, linked agreements and a marketing opt-out](docs/inline.png)
+
+The first card uses visible wording. **Review linked agreements** requests eligible public documents from that same origin, without sending credentials or following redirects. The site sees those requests. The card counts successful reads and flags skipped documents. Check the [combined results](docs/linked.png) before choosing whether to save anything.
 
 ## First install
 
@@ -19,7 +27,7 @@ A short welcome opens once on installation. **Skip setup** lets you go straight 
 
 - All 15 topics are checked on each review. Stars move matching topics to the top. No topics are starred initially.
 - **Star 4 suggested topics** adds AI training, data sharing, retention and deletion, and subscription renewal and cancellation. You can change or clear these priorities at any time.
-- **Finish without hints** keeps reviews on demand. Automatic reminders require explicit permission to read HTTP and HTTPS pages. You can disable them in Settings.
+- **Use toolbar only** keeps reviews on demand. Automatic summaries require explicit permission to read HTTP and HTTPS pages. You can disable them in Settings.
 
 The interface follows your system appearance and bundles IBM Plex Sans locally. Dates use your browser locale. The interface is in English.
 
@@ -47,11 +55,11 @@ This is a fictional example you can [try locally](docs/TESTING.md). The extensio
 
 ## How to use it
 
-1. **At signup**, click the toolbar icon. Check the destination of linked policies and look for a warning if a marketing box is selected. Open a policy and click the icon again.
+1. **At signup**, read the on-page card or open the toolbar. Check for a selected marketing box. Review eligible links together and open the rest separately.
 2. **At a cookie banner**, review the visible accept, decline and settings wording. Missing explanations are flagged. The extension never clicks a choice or verifies whether tracking stopped.
 3. **In a policy**, expand a topic for the source passage. Select **Review & compare** for the full extracted text. Star topics in Settings to bring them to the top. If detection fails, use **Paste text**.
-4. **Before leaving**, inspect **Source text**, then **Save copy**. A save records the wording you reviewed. It does not record a legal acceptance.
-5. **When terms change**, review the new policy. Policy Memory suggests a previous copy matching the site and document type. Choose another copy if needed. Open **Check an update email** and paste the relevant announcement. The extension has no inbox access.
+4. **Before leaving**, inspect **Source text**, then **Save copy**. A save records the wording you reviewed. Use **Edit decision** on a saved copy to record your own acceptance, decline, date or choices. These notes are self-reported.
+5. **When terms change**, review the new policy. Policy Memory suggests a previous copy matching site, type and source path fingerprint. For pasted and older copies, choose the baseline manually under **Changes**. Open **Check an update email** and paste the relevant announcement. The extension has no inbox access.
 
 ## Install a development build
 
@@ -72,19 +80,19 @@ Use `python3` if that is your Python command. The script writes both unpacked fo
 
 Pin the icon for quick access. Use a test profile and fictional documents while evaluating the preview. Store backups separately if needed. Export files are plain JSON and importing them is not yet supported.
 
-**Upgrading from 0.1.0?** Rebuild in the same folder and use Reload on the existing extension in your browser’s extensions page. Keep the existing installation to preserve local copies. Open Settings and choose **Revisit setup** to try the new guide.
+**Upgrading from a previous preview?** Rebuild in the same folder and use Reload on the existing extension in your browser’s extensions page. Keep the existing installation to preserve local copies. Former automatic hints become on-page summaries. Check **Settings → On-page summaries** and refresh open sites.
 
 ## What you can verify
 
-- **Local analysis.** Inspect the [matching rules](extension/engine.js), [page scanner](extension/scan.js), [storage code](extension/reader.js) and [manifest](extension/manifest.json). The browser grants temporary access when you invoke the extension. Optional automatic hints require broader website access.
+- **Local analysis.** Inspect the [matching rules](extension/engine.js), [page scanner](extension/scan.js), [storage code](extension/reader.js) and [manifest](extension/manifest.json). The browser grants temporary access when you invoke the extension. Optional on-page summaries require broader website access.
 - **User-controlled history.** Only an explicit save adds a policy to local storage. You can inspect, export or delete copies. Storage has no extra encryption. [Read the privacy notice](PRIVACY.md).
 - **Reproducible packages.** Review the [build script](scripts/build.py), [automated checks](.github/workflows/check.yml) and [browser test scope](docs/TESTING.md). No independent audit or accuracy certification has been performed.
 
 ## Limitations
 
-The summary selects passages using local rules for 15 topics. It can miss an exception, a synonym, collapsed content or an embedded banner. English is the primary language and some Norwegian wording is recognized. Email checks compare topic keywords, so a match does not establish full disclosure. Read the original before making a decision. This tool cannot provide legal advice.
+Local rules select passages for 15 topics and paraphrase a limited set of common statements. Some findings show only the source wording. It can miss an exception, a synonym, collapsed content or an embedded banner. English is the primary language and some Norwegian wording is recognized. Email checks compare wording, topic keywords and selected figures, so a match does not establish full disclosure. Read the original before making a decision. This tool cannot provide legal advice.
 
-Automatic policy monitoring, inbox integrations, semantic questions and answers, verified opt-out links and consent tracking are on the [roadmap](docs/ROADMAP.md).
+Automatic policy monitoring, inbox integrations, semantic questions and answers, verified opt-out links and verification of actual tracking are on the [roadmap](docs/ROADMAP.md).
 
 ## Help make the fine print easier to read
 

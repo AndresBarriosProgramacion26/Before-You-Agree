@@ -22,11 +22,16 @@ class Handler(SimpleHTTPRequestHandler):
         super().__init__(*args, directory=str(ROOT / 'tests/fixtures'), **kwargs)
 
     def do_GET(self):
+        if self.path.startswith('/must-not-load'):
+            results.put('Unexpected linked document subrequest')
         if self.path.startswith('/result?'):
             results.put(unquote(self.path.split('?', 1)[1]))
             self.send_response(204)
             self.end_headers()
         else:
+            if self.path in ['/membership.html','/policy.html']:
+                if self.headers.get('Referer') or self.headers.get('Cookie'):
+                    results.put('Unexpected linked document credential or referrer')
             super().do_GET()
 
 
@@ -39,6 +44,10 @@ def prepare(tmp, target, url):
     # The production install listener has to open welcome.html for the test to start.
     with (source / 'welcome.html').open('a', encoding='utf8') as page:
         page.write('<script src="boot.js"></script>')
+    # Test-only isolated-world handle. Keep the real shadow root closed to page JS.
+    hints = source / 'hints.js'
+    hints.write_text(hints.read_text(encoding='utf8').replace('root = host.attachShadow',
+                      'root = globalThis.testCard = host.attachShadow'), encoding='utf8')
     query = '?screenshots' if target == 'chrome' else ''
     (source / 'boot.js').write_text(
         'if (window === window.top) location.replace("check.html' + query + '#' + url + '")')
@@ -63,6 +72,42 @@ def chrome(tmp, source):
             if not results.empty():
                 break
             for page in browser.pages:
+                if page.url.startswith('chrome-extension:') and page.title() in ['Inline ready','Bundle ready']:
+                    demo = next(p for p in browser.pages if p.url.endswith('/inline.html'))
+                    first = page.title() == 'Inline ready'
+                    demo.set_viewport_size({'width': 1240, 'height': 830})
+                    demo.wait_for_timeout(200)
+                    demo.screenshot(path=ROOT / ('build/inline.png' if first else 'build/linked.png'))
+                    if first:
+                        demo.set_viewport_size({'width': 375, 'height': 720})
+                        demo.wait_for_timeout(150)
+                        demo.screenshot(path=ROOT / 'build/narrow.png')
+                        assert demo.evaluate("""() => {
+                          const b=document.querySelector('.continue'), r=b.getBoundingClientRect()
+                          return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===b
+                        }""")
+                        demo.set_viewport_size({'width': 1240, 'height': 830})
+                        demo.wait_for_timeout(400)
+                    worker = browser.service_workers[0]
+                    x, y = worker.evaluate("""async first => {
+                      const tab = (await chrome.tabs.query({})).find(t=>t.url?.endsWith('inline.html'))
+                      return (await chrome.scripting.executeScript({target:{tabId:tab.id},args:[first],func:first=>{
+                        const el = first ? globalThis.testCard.querySelector('#review') :
+                          [...globalThis.testCard.querySelectorAll('button')].at(-1)
+                        el.scrollIntoView({block:'center'})
+                        const r = el.getBoundingClientRect()
+                        return [r.x+r.width/2,r.y+r.height/2]
+                      }}))[0].result
+                    }""", first)
+                    demo.mouse.click(x,y)
+                    if not first:
+                        demo.wait_for_timeout(500)
+                        reader = next(p for p in browser.pages if 'reader.html' in p.url)
+                        reader.locator('#save-all').click(timeout=3500)
+                        reader.wait_for_selector('#library .entry',timeout=3500)
+                        reader.close()
+                    page.evaluate("document.title = 'Inline clicked'" if first else "document.title = 'Bundle saved'")
+                    break
                 if not popup and page.url.startswith('chrome-extension:') and page.title() == 'Popup ready':
                     page.frame_locator('iframe').locator('body.popup').screenshot(path=ROOT / 'build/popup.png')
                     page.evaluate("document.title = 'Popup captured'")
@@ -122,7 +167,7 @@ def firefox(tmp, source):
             session = command(1, 'WebDriver:NewSession', {'capabilities': {}})
             print(session['capabilities']['browserVersion'], flush=True)
             print(command(2, 'Addon:Install', {'path': addon, 'temporary': True}), flush=True)
-            for _ in range(160):
+            for _ in range(260):
                 if not results.empty():
                     break
                 time.sleep(.2)

@@ -6,17 +6,17 @@ Keep the answer short enough to use at a signup screen. Let people open the exac
 
 ## Shipped in the developer preview
 
-- Toolbar review of likely signup links, selected marketing checkboxes, cookie banners and policy pages. Optional reminders.
-- Source excerpts and reading prompts for 15 topics. Starred topics appear first. English UI with some Norwegian matching.
-- Policy Memory with explicit saves, local history, fingerprints, export and deletion. Compare two texts and check pasted announcement wording.
-- Skippable welcome, grouped priorities, explicit hint controls, light and dark Cards layouts and locally bundled IBM Plex Sans.
+- Toolbar review of likely signup links, selected marketing checkboxes, cookie banners and policy pages. Optional on-page summaries for delayed dialogs, visible notices and policies. One-click review of eligible same-origin agreements.
+- Source jumps, rule-based explanations, excerpts and reading prompts for 15 topics. Starred topics appear first. English UI with some Norwegian matching.
+- Policy Memory with explicit saves, local history, fingerprints, export and deletion. Compare texts with word highlights, check announcement wording and figures, extract version dates and optionally record your own decision.
+- Skippable welcome, grouped priorities, optional summary controls, light and dark Cards layouts and locally bundled IBM Plex Sans.
 
 ## Next priorities
 
-1. **Better evidence at the decision point.** Test a varied public corpus of policies and consent layouts, including Norwegian services. Report misses, misleading matches and skipped text. Improve extraction of renewal fees, durations, content licences, AI training and opt-outs. Link each excerpt to its original position and surrounding context. Add a concise explanation with exceptions intact.
-2. **Richer Policy Memory.** Separate viewed, manually saved, user-confirmed acceptance and archived evidence. Support version and effective dates, reviewed choices, original source locations with sensitive URL components removed, and encrypted import and export. Compare any dates, highlight changed words and distinguish possible improvements from new obligations.
+1. **Better evidence at the decision point.** Test a varied public corpus of policies and consent layouts, including Norwegian services. Report misses, misleading matches and skipped text. Improve extraction of renewal fees, durations, content licences, AI training and opt-outs. Extend cited explanations and safely handle more linked documents across domains.
+2. **Richer Policy Memory.** Preserve archive provenance, add encrypted import and export, and improve pairing when several clauses in one topic change.
 3. **Useful actions.** Offer a dashboard of pending changes, verified settings links, cancellation routes and opt-outs. Let people express allow, warn and avoid preferences. A topic mention alone cannot establish a conflict. Surface confusing consent flows and bundled choices.
-4. **Update notices.** Add a user-invoked email comparison without mailbox-wide access. Compare specific claims against changed passages. Offer optional monitoring of chosen public URLs with clear request frequency and controls. Identify archive provenance and never assign an unverified historical version to the user.
+4. **Update notices.** Improve matching of paraphrased email claims to changed passages without mailbox access. Offer optional monitoring of chosen public URLs with clear request frequency and controls. Identify archive provenance and never assign an unverified historical version to the user.
 5. **Deeper review.** Explore cited questions and answers, service comparisons, a fully translated interface and on-device language models. Any remote analysis requires a separate public design review and explicit opt-in.
 6. **Consent verification.** Clearly separate banner statements, settings and observed events. Evaluate optional tracking checks independently. A request to an advertising domain is insufficient to conclude a violation. Any automated consent action requires explicit instructions and a way to inspect the result.
 

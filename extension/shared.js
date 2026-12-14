@@ -29,7 +29,7 @@ function finding(topic, compact = false) {
     const symbols = {ai:'tracking', retention:'clock', ads:'tracking', metrics:'metrics', sharing:'privacy', security:'privacy', choices:'sliders'}
     title.prepend(icon(symbols[topic.id] || 'terms'))
     const sample = topic.quotes.find(s => s.length > 20) || topic.quotes[0]
-    title.append(el('span',sample,'excerpt'))
+    title.append(el('span',Policy.takeaway(topic,sample),'excerpt'))
   }
   item.append(title, el('p', topic.help))
   for (const quote of topic.quotes.slice(0, compact ? 2 : 20)) item.append(el('blockquote', quote))

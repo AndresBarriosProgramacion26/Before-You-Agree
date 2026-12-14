@@ -1,0 +1,51 @@
+const {test} = require('node:test')
+const assert = require('node:assert/strict')
+require('../extension/engine.js')
+require('../extension/agreements.js')
+
+const from = 'We do not use your private uploads to train AI models.'
+const to = from.replace('do not ','')
+const change = (a,b)=>Policy.diff(a,b).groups[0]
+test('distinguish restrictions, permissions and qualifications with source wording',()=>{
+  const [rule] = Policy.highlights(from)
+  assert.equal(rule.quote,from)
+  assert.match(rule.summary,/rules out/)
+  assert.match(Policy.highlights(to)[0].summary,/service uses/)
+  assert.match(Policy.highlights(to.replace('We use','We may use'))[0].summary,/may use/)
+  assert.match(Policy.changeSummary(change(from,to)),/restriction removed/)
+  assert.match(Policy.changeSummary(change(to,from)),/New restriction/)
+  const conditional = from.slice(0,-1)+' unless you opt in.'
+  assert.ok(Policy.highlights(conditional)[0].summary.includes(conditional))
+  assert.match(Policy.changeSummary(change(from,conditional)),/exceptions/)
+})
+test('highlight only the changed words and bound long comparisons',()=>{
+  const [old,next] = Policy.words(from,to)
+  assert.equal(old.filter(t=>t[1]).map(t=>t[0]).join('').trim(),'do not')
+  assert.equal(next.map(t=>t[0]).join(''),to)
+  assert.equal(Policy.words('a '.repeat(500),'b '.repeat(500)),null)
+  assert.equal(Policy.diff('These are\nthe terms.','These are the terms.').groups.length,0)
+})
+test('match notice dates and amounts without treating renewal as retention',()=>{
+  assert.deepEqual(Policy.metadata('Version 1.2\nEffective date: 2026-12-14\nPublished on March 4, 2025'),{version:'1.2',effective:'2026-12-14',published:'March 4, 2025'})
+  assert.equal(Policy.find('Cancel 30 days before renewal.')[0].id,'billing')
+  assert.match(Policy.changeSummary(change('We charge $10.','We charge $20.')),/Amount changed/)
+})
+test('distinguish topic mentions, matching figures and literal wording',()=>{
+  const group = change('We retain data for 30 days.','We retain data for 365 days.')
+  assert.match(Policy.announcement(group,'Our retention policy changed.'),/no matching 365 days/)
+  assert.match(Policy.announcement(group,'We retain backups for 365 days.'),/figures/)
+  assert.match(Policy.announcement(group,'We retain data for 365 days.'),/New wording/)
+  assert.match(Policy.announcement(group,'We retain data for 1365 days.'),/no matching/)
+})
+test('necessary-only labels never become broad acceptance',()=>{
+  for (const text of ['Accept necessary cookies only','Accept only essential cookies','Do not accept']) {
+    const choices = Policy.cookies('',[text])
+    assert.equal(choices[0].button,undefined)
+    assert.equal(choices[1].button,text)
+  }
+})
+test('reject foreign hosts, opaque links, credentials and stateful URLs',()=>{
+  const origin = 'https://example.org'
+  assert.ok(Agreements.eligible(origin+'/terms',origin))
+  for(const url of ['https://user@example.org/terms','https://other.org/terms','javascript:foo','/terms',origin+'/terms?secret=1',origin+'/reset',origin+'/terms#part']) assert.equal(Agreements.eligible(url,origin),false)
+})

@@ -7,13 +7,13 @@ globalThis.Policy = (() => {
     ['sharing', 'Data sharing', 'Check who receives your information and whether money or other benefits change hands.',
       /third[- ]part|shar(?:e|ing) (?:your |personal |information|data)|sell (?:your |personal )|data broker|partners?|tredjepart|deler (?:dine|opplysninger)|selger/i],
     ['retention', 'Retention & deletion', 'Check when the clock starts and whether backups or legal exceptions extend the deadline.',
-      /retain|retention|delet|eras(?:e|ure)|ke(?:ep|pt) (?:your|personal|data)|\d+ (?:days?|years?|months?|dager|måneder|år)|slett|oppbevar|lagres/i],
+      /retain|retention|delet|eras(?:e|ure)|ke(?:ep|pt) (?:your|personal|data)|slett|oppbevar|lagres/i],
     ['billing', 'Renewal & cancellation', 'Check the next charge, cancellation deadline and refund conditions.',
-      /renew|subscription|refund|cancell?|free trial|recurring|forny|abonnement|angrerett|refusjon|prøveperiode|oppsig/i],
+      /renew|charge[ds]?\b|subscription|refund|cancell?|free trial|recurring|forny|abonnement|angrerett|refusjon|prøveperiode|oppsig/i],
     ['rights', 'Content rights', 'Keeping ownership can still let the service reuse or sublicense your work.',
       /licen[cs]e|royalty|perpetual|ownership|intellectual property|rights? to (?:use|modify)|lisens|opphavsrett|eierskap/i],
     ['ads', 'Ads & profiling', 'Look for profiling across sites and separate choices for personalized ads.',
-      /advertis|\bads\b|profiling|cross[- ]site|targeting|markedsføring|annonser|reklame|profilering/i],
+      /marketing|advertis|\bads\b|profiling|cross[- ]site|targeting|markedsføring|annonser|reklame|profilering/i],
     ['location', 'Location', 'Check whether they use an approximate area or precise coordinates.',
       /location|\bgps\b|posisjon|lokasjon/i],
     ['disputes', 'Disputes', 'Look for limits on where and how you can bring a claim, including deadlines to opt out.',
@@ -60,6 +60,9 @@ globalThis.Policy = (() => {
 
   function diff(before, after, priorities = []) {
     const a = clauses(before), b = clauses(after)
+    if (before.replace(/\s+/g,' ').trim() === after.replace(/\s+/g,' ').trim()) {
+      return {added:[], removed:[], groups:[]}
+    }
     const removed = subtract(a, b), added = subtract(b, a)
     const groups = new Map()
     for (const [side, lines] of [['before', removed], ['after', added]]) {
@@ -80,32 +83,133 @@ globalThis.Policy = (() => {
 
   function cookies(text, buttons) {
     const lines = clauses(text)
-    return [
-      ['Accept', /accept|allow all|godta|tillat/i, /accept|allow all|godta|tillat/i],
-      ['Decline', /reject|decline|necessary only|only necessary|avvis|kun nødvendige/i,
-        /reject|decline|necessary only|only necessary|avvis|kun nødvendige/i],
-      ['Settings', /settings|manage|options|customi[sz]e|preferenc|innstillinger|tilpass|valg/i,
-        /manage|settings|options|customi[sz]e|preferenc|innstillinger|tilpass|valg/i]
-    ].map(([name, label, explanation]) => ({
-      name, button: buttons.find(b => label.test(b)),
-      evidence: lines.filter(s => !buttons.includes(s) && explanation.test(s) && s.length > 20)
+    const necessary = /(?:necessary|essential|required)(?: cookies)? only|only (?:strictly )?(?:necessary|essential|required)|kun nødvendige/i
+    const decline = /reject|decline|avvis|do not accept|refuse|deny all/i
+    const accept = /\baccept\b|allow all|godta|tillat/i
+    const settings = /settings|manage|options|customi[sz]e|preferenc|innstillinger|tilpass|valg/i
+    function choice(s) {
+      if (decline.test(s) || necessary.test(s)) return 'Decline'
+      if (settings.test(s)) return 'Settings'
+      if (accept.test(s)) return 'Accept'
+    }
+    return ['Accept','Decline','Settings'].map(name => ({
+      name, button: buttons.find(b => choice(b) === name),
+      evidence: lines.filter(s => !buttons.includes(s) && choice(s) === name && s.length > 20 &&
+        !(accept.test(s) && decline.test(s) && !/do not accept/i.test(s)))
     }))
   }
 
+  // Restrict paraphrases to short, unambiguous constructions. All other
+  // findings retain the complete sentence, including exceptions and qualifiers.
+  function takeaway(topic, quote) {
+    const s = quote.trim()
+    const conditional = /\b(unless|except|only if|provided that|subject to|however|but|where required|if|until)\b/i
+    if (conditional.test(s)) return 'Check the condition · ' + s
+    const training = /^we (do not |may |will |never |will not )?(?:use (your (?:private |public )?(?:uploads|content|posts|data)) to train (?:our )?AI models|train (?:our )?AI models on (your (?:private |public )?(?:uploads|content|posts|data)))\.?$/i.exec(s)
+    if (topic.id === 'ai' && training) {
+      const verb = /not|never/i.test(training[1]) ? 'rules out using' :
+        /may/i.test(training[1]) ? 'may use' : /will/i.test(training[1]) ? 'will use' : 'uses'
+      return 'The service ' + verb + ' ' + (training[2] || training[3]) + ' for AI training.'
+    }
+    const keep = /^we (?:retain|keep) ([\w ]{1,60}) for (\d+ (?:days?|months?|years?)) after ([\w ]{1,50})\.?$/i.exec(s)
+    if (topic.id === 'retention' && keep) return 'After ' + keep[3] + ', the service keeps ' + keep[1] + ' for ' + keep[2] + '.'
+    if (topic.id === 'billing' && /^your (?:trial|subscription) (?:automatically renews|renews automatically)/i.test(s)) return 'Check when to cancel · ' + s
+    if (topic.id === 'sharing' && /^we (?:do not|never) sell (?:your )?personal (?:data|information)(?: to advertisers)?\.?$/i.test(s)) {
+      return s + ' Check separately for other sharing.'
+    }
+    return s
+  }
+
+  function highlights(text, priorities = [], limit = 3) {
+    const seen = new Set(), result = []
+    for (const t of find(text, priorities)) {
+      const quote = t.quotes.find(q => q.length > 18 && !seen.has(q))
+      if (!quote) continue
+      seen.add(quote)
+      result.push({id:t.id, name:t.name, summary:takeaway(t,quote), quote, help:t.help})
+      if (result.length === limit) break
+    }
+    return result
+  }
+
+  function metadata(text) {
+    const date = /^(?:\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{4}|[a-z]{3,9} \d{1,2},? \d{4}|\d{1,2} [a-z]{3,9} \d{4})\b/i
+    const data = {}
+    for (const line of clauses(text.slice(0,5000))) {
+      const m = /^(effective(?: date| from| on)?|published(?: on)?|last updated|version)\s*[:–-]?\s+(.+)/i.exec(line)
+      if (!m) continue
+      const key = m[1].toLowerCase().split(' ')[0]
+      const value = key === 'version' ? m[2].match(/^v?\d+(?:\.\d+){0,4}/i)?.[0] : m[2].match(date)?.[0]
+      if (value) data[key === 'last' ? 'updated' : key] ??= value
+    }
+    return data
+  }
+
+  // Token LCS is bounded so that pathological clauses fall back to full quotes.
+  function words(left,right) {
+    const split = s => s.match(/\s+|[\p{L}\p{N}]+|[^\s]/gu) || []
+    const a = split(left), b = split(right)
+    if (!a.length || !b.length || a.length * b.length > 90000 || Math.max(a.length,b.length)>1200) return null
+    const grid = Array.from({length:a.length+1},()=>new Uint16Array(b.length+1))
+    for (let i=a.length-1; i>=0; i--) for (let j=b.length-1; j>=0; j--) {
+      grid[i][j] = a[i] === b[j] ? 1+grid[i+1][j+1] : Math.max(grid[i+1][j],grid[i][j+1])
+    }
+    const removed=[], added=[]
+    let i=0,j=0
+    while (i<a.length || j<b.length) {
+      if (a[i] === b[j]) {
+        removed.push([a[i++],false])
+        added.push([b[j++],false])
+      } else if (j===b.length || i<a.length && grid[i+1][j] >= grid[i][j+1]) removed.push([a[i++],true])
+      else added.push([b[j++],true])
+    }
+    return [removed,added]
+  }
+
+  function announcement(group, email) {
+    const normalize = s => s.toLowerCase().replace(/\s+/g,' ').trim()
+    const lines = clauses(email)
+    const exact = new Set(lines.map(normalize))
+    if (group.after.length && group.after.every(s => exact.has(normalize(s)))) return 'New wording also appears in the email.'
+    const topics = topicsForGroup(group)
+    const related = lines.filter(s => topics.some(t => t.pattern.test(s)))
+    if (!related.length) return 'No matching keywords in the email for ' + group.name + '.'
+    const amounts = /\b\d+(?:[.,]\d+)?\s*(?:days?|hours?|weeks?|months?|years?|USD|EUR|NOK)\b|[$€£]\d+(?:[.,]\d+)?/gi
+    const values = group.after.join(' ').match(amounts) || []
+    const found = new Set((related.join(' ').match(amounts)||[]).map(normalize))
+    const missing = values.filter(v => !found.has(normalize(v)))
+    if (missing.length) return 'Related topic, but no matching ' + missing.slice(0,3).join(', ') + ' in the related email text.'
+    return values.length ? 'Topic and figures appear in the email. Check the conditions.' :
+      'Related topic only. Check whether the email explains the change.'
+  }
+
+  function topicsForGroup(group) {
+    return topics.filter(t => group.tags.has(t.id))
+  }
+
   function changeSummary(group) {
-    if (!group.before.length) return 'New wording'
-    if (!group.after.length) return 'Removed wording'
+    if (!group.before.length) return group.after.some(s => /^we may (?:use|sell|share|train|collect)\b/i.test(s)) ? 'New wording about a possible use or permission' : 'New wording'
+    if (!group.after.length) return group.before.some(s => /^we (do not|never|will not) /i.test(s)) ? 'Possible protection removed · check for replacement wording' : 'Removed wording'
     if (group.before.length === 1 && group.after.length === 1) {
       const periods = /\b\d+\s+(?:hours?|days?|weeks?|months?|years?|timer|dager|uker|måneder|år)(?!\p{L})/giu
       const [a,b] = [group.before[0], group.after[0]]
+      const neg = /^we (?:do not |never |will not )(?=use |train |sell |share |collect |retain )/i
+      const positive = s => s.replace(/^we (?:may |will )?/i,'')
+      if (neg.test(a) && a.replace(neg,'') === positive(b) && /^we /i.test(b)) return 'Previous restriction removed · check the new permission'
+      if (neg.test(b) && b.replace(neg,'') === positive(a) && /^we /i.test(a)) return 'New restriction on this practice'
+      const money = /[$€£]\s?\d+(?:[.,]\d+)?|\b\d+(?:[.,]\d+)?\s?(?:USD|EUR|NOK)\b/gi
+      if (a.match(money)?.length === 1 && b.match(money)?.length === 1 && a.replace(money,'#') === b.replace(money,'#')) {
+        return 'Amount changed from ' + a.match(money)[0] + ' to ' + b.match(money)[0]
+      }
       const left = a.match(periods), right = b.match(periods)
       if (left?.length === 1 && right?.length === 1 &&
           a.replace(periods, '#') === b.replace(periods, '#')) {
         return 'Time period changed from ' + left[0] + ' to ' + right[0]
       }
     }
+    if ([...group.before,...group.after].some(s => /\b(unless|except|subject to|only if|provided that)\b/i.test(s))) return 'Check changes to conditions or exceptions'
     return 'Wording changed'
   }
 
-  return { topics, clauses, find, diff, cookies, changeSummary, limit: 300000 }
+  return { topics, clauses, find, diff, cookies, changeSummary, takeaway, highlights, metadata, words, announcement, limit: 300000 }
 })()

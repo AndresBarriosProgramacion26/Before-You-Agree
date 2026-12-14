@@ -56,16 +56,25 @@ async function run() {
   assert(get('raw').textContent.includes('30 days after deletion'), 'inline formatting')
   assert(!get('raw').textContent.includes('never-include'), 'hidden or editable text')
   assert(Object.keys(await api.storage.local.get(null)).length === 1,'unrequested save')
+  get('highlights').querySelector('button').click()
+  assert(get('raw').querySelector('mark')?.textContent.includes('30 days') || get('raw').querySelector('mark')?.textContent.includes('sell'), 'source jump')
   get('save').click()
   await until(() => !get('save'), 'save copy')
   const records = Object.values(await api.storage.local.get(null)).filter(r => r.text)
   assert(records.length === 1 && !JSON.stringify(records).includes('never-include'), 'metadata leak')
+  await load('reader.html#scan='+tab.id)
+  await until(()=>get('baseline')?.value===records[0].id,'match same source')
   frame.contentWindow.location.hash = 'paste'
   await until(() => !get('paste').hidden, 'paste')
   get('service').value = records[0].site
   get('body').value = records[0].text.replace('30 days','365 days') + '\nWe may use public posts to train our AI models.'
   get('manual').requestSubmit()
-  await until(() => !get('changes').hidden,'automatic comparison')
+  await until(() => get('save'), 'pasted draft')
+  assert(!get('baseline').value,'unrelated source matched')
+  get('compare').click()
+  get('baseline').value = records[0].id
+  get('baseline').dispatchEvent(new Event('change'))
+  assert(get('comparison').querySelector('ins').textContent === '365','word changes')
   get('announcement').open = true
   get('email').value = 'We updated our AI training policy.'
   get('email').dispatchEvent(new Event('change'))
@@ -78,6 +87,10 @@ async function run() {
   get('save').click()
   await until(() => !get('save'), 'save second copy')
   assert(!JSON.stringify(await api.storage.local.get(null)).includes('We updated our'), 'email persisted')
+  get('accepted').value='accepted'
+  get('choices').value='No marketing'
+  get('record').click()
+  await until(()=>get('decision').textContent.includes('self-reported'),'explicit decision')
   frame.contentWindow.location.hash = 'memory'
   await until(() => get('library').children.length === 2, 'timeline')
   frame.contentWindow.location.hash = 'settings'
@@ -99,6 +112,41 @@ async function run() {
   await until(() => get('library')?.children.length === 2, 'saved history after setup')
   assert((await api.storage.local.get('priorities')).priorities.length === 5,'star changes not saved')
   assert(!(await api.scripting.getRegisteredContentScripts()).length,'unexpected access after finish')
+  await api.storage.local.clear()
+  await api.scripting.registerContentScripts([{id:'test-inline',matches:['http://127.0.0.1/*'],
+    js:['engine.js','scan.js','agreements.js','hints.js'],allFrames:true}])
+  await api.tabs.update(tab.id,{active:true,url:fixture+'inline.html'})
+  const inspect = async func => (await api.scripting.executeScript({target:{tabId:tab.id},func}))[0].result
+  await wait(2100)
+  assert(await inspect(()=>performance.getEntriesByType('resource').every(r=>!r.name.endsWith('/membership.html')&&!r.name.endsWith('/policy.html'))),'unrequested policy fetch')
+  const notice = await inspect(()=>globalThis.testCard?.querySelector('article')?.textContent)
+  assert(notice?.includes('confirms you’re an adult') && notice.includes('opt out at any time') &&
+    notice.includes('Review 2 linked agreements'), 'automatic signup: '+notice)
+  assert(!Object.keys(await api.storage.local.get(null)).length,'automatic storage')
+  if (location.search === '?screenshots') {
+    document.title = 'Inline ready'
+    await until(()=>document.title==='Inline clicked','inline click')
+  } else await inspect(()=>globalThis.beforeYouAgree())
+  await wait(650)
+  const read = await inspect(()=>globalThis.testCard.querySelector('article').textContent)
+  assert(read.includes('2 of 2 documents read') && read.includes('rules out using') && read.includes('30 days'), 'linked summary: '+read)
+  assert(!Object.keys(await api.storage.local.get(null)).length,'unrequested bundle save')
+  if (location.search === '?screenshots') {
+    document.title = 'Bundle ready'
+    await until(()=>document.title==='Bundle saved','bundle handoff')
+    const copies = Object.values(await api.storage.local.get(null))
+    assert(copies.length===2 && copies.every(d=>d.sourceId && !d.path && !d.text.includes('never-include') && d.excerpts.length && !d.decision),'bundle storage')
+  }
+  await inspect(()=>document.querySelector('#banner').click())
+  await wait(950)
+  const banner = await inspect(()=>globalThis.testCard.querySelector('article').textContent)
+  assert(banner.includes('only necessary cookies remain') && !banner.includes('Before you continue'),'dynamic cookie')
+  await inspect(()=>document.querySelector('#cookies button').click())
+  await wait(850)
+  assert(!await inspect(()=>globalThis.testCard.host.isConnected),'stale card')
+  await api.tabs.update(tab.id,{url:fixture+'policy.html'})
+  await wait(1200)
+  assert(await inspect(()=>globalThis.testCard?.querySelector('article').textContent.includes('30 days')), 'automatic policy')
   await api.storage.local.clear()
 }
 run().then(() => location.replace(fixture+'result?PASS')).catch(error =>

@@ -1,21 +1,21 @@
-# Privacy notice for Before You Agree 0.2.0
+# Privacy notice for Before You Agree 0.3.0
 
 The extension has no accounts, analytics, remote models, advertising SDKs or developer-operated backend. It does not send your policies, email text, watch list or history to the project. It does not read the browser cookie jar or access an email account.
 
 ## Installation
 
-The welcome guide opens inside the extension on first install. A local yes/no flag keeps it from reopening, including after upgrades. No website access is required to skip it or choose priorities. The guide stores priority changes only when you finish. Settings saves changes immediately. Hints remain optional, require a separate browser permission, and can be disabled in Settings. The interface font is packaged locally.
+The welcome guide opens inside the extension on first install. A local yes/no flag keeps it from reopening, including after upgrades. No website access is required to skip it or choose priorities. The guide stores priority changes only when you finish. Settings saves changes immediately. On-page summaries remain optional, require a separate browser permission, and can be disabled in Settings. The interface font is packaged locally.
 
 ## When data is read
 
 - Open the toolbar popup to inspect the active web page. The scanner looks at headings, visible text, legal links, banner controls and signs of a registration form. It checks whether a marketing-related checkbox is selected. It does not read typed input values. A review tab reads the source tab again, so check the result before saving.
-- Opening a linked policy is a normal visit to that website. Its operator can see the visit. We never follow a policy link in the background.
-- If you enable hints, the extension requests access to HTTP and HTTPS pages. A small script looks for likely agreements on new page loads. A site may detect the reminder. The hint does not include your saved data or choices. Disable it in Settings to unregister the script and request removal of the host permissions. Reload existing tabs to clear active scripts.
+- Opening a linked policy is a normal visit to that website. Its operator can see the visit. **Review linked agreements** requests up to six eligible documents on the same origin. Requests omit credentials and referrers and refuse redirects. The site can still see your IP address and the requested paths. These public responses may differ from signed-in text. The extension keeps them in the page’s isolated script memory for the current review. Dismiss the card and close any review tabs to discard them.
+- If you enable on-page summaries, the extension requests access to HTTP and HTTPS pages. On permitted pages and frames, a script checks for notices on load and when page content changes. It summarizes visible signup, policy and cookie wording locally. No links load automatically. A site may detect or interfere with the card. It contains no saved history or preferences. An existing opt-in for automatic hints enables these cards after upgrading. Disable it in Settings to unregister the script and request removal of the host permissions. Reload existing tabs to clear active scripts.
 - Pasted policy text and announcement excerpts are processed in the review tab. The email field is never added to an extension storage record. Avoid pasting identifying information. Browser features such as form restoration and clipboard history are outside this extension’s control.
 
 ## What stays on your device
 
-**Save copy** writes the extracted or pasted text, displayed title, hostname or manual service label, type, capture method, save time, random identifier and SHA-256 digest to extension-local storage. The scanner does not save the page URL path, query parameters, selected form values, or your email comparison. Visible policy text or titles can still contain personal information. Inspect Source text first.
+**Save copy** or **Save reviewed copies** writes the extracted or pasted text, displayed title, hostname or manual service label, type, capture method, capture and save times, matched excerpts, detected dates or version, random identifier and SHA-256 digest to extension-local storage. For page and link reviews a second SHA-256 fingerprint includes the host, type and path to help pair versions. A guessed path can be checked against this digest. Optional decision notes, dates and choices are stored and exported with the saved copy. The scanner does not save the raw URL path, query parameters, selected form values, or your email comparison. Visible policy text or titles can still contain personal information. Inspect Source text first.
 
 Settings save topic identifiers and the browser remembers granted permissions. No extension sync is used. Storage is in your browser profile without additional encryption. Anyone with access to that profile or an exported file may be able to read the contents. Copies stay until removed, browser storage is cleared, or the extension is uninstalled. Quotas apply. Temporary Firefox installs are unsuitable for durable records.
 

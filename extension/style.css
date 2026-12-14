@@ -191,3 +191,11 @@ textarea { resize:vertical }
   .welcome #skip { font-size:13px }
   .welcome .lead { font-size:15px }
 }
+#decision { margin-block: 14px }
+#decision summary, #bundle summary { cursor:pointer; font-weight:600 }
+#bundle .secondary { margin-top: 16px }
+.bundle-text { white-space:pre-wrap; overflow-wrap:anywhere; max-height:40vh; overflow:auto }
+ins, del, mark { border-radius:3px; padding:1px 2px; font-weight:600 }
+ins { background:#b3efd0; color:#073823 }
+del { background:#ffcece; color:#701b19 }
+mark { background:#ffed9f; color:#352600 }

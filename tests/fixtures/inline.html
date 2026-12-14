@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Fieldnotes · Try on-page summaries</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{background:#edf1f6;font:16px/1.55 system-ui;color:#172337;margin:0;text-align:center}
+main{padding:8vh 16px}
+section{background:white;border-radius:20px;width:min(420px,calc(100vw - 80px));padding:24px;margin:40px auto;box-shadow:0 5px 24px #10295214}
+button,input{font:inherit;padding:10px 15px;border:1px solid #acb5c4;border-radius:10px;background:white;cursor:pointer}
+input,.continue{display:block;width:100%;box-sizing:border-box;margin:10px 0}
+.continue{background:#142d46;color:white}p{color:#516177}section p{font-size:14px}a{color:#174c93}
+#cookies{position:fixed;bottom:16px;left:16px;text-align:left;margin:0;max-width:calc(100vw - 82px)}
+</style>
+<main>
+<strong>Fieldnotes / Extension demo</strong>
+<p>These examples use fictional terms. No account is created.</p>
+<button id="signup">Show registration</button> <button id="banner">Show cookie banner</button>
+<section role="dialog" id="registration" hidden>
+<h2>Register/Sign in</h2>
+<input type="email" placeholder="Email" aria-label="Email" autocomplete="off">
+<button class="continue">Continue</button>
+<small>Location · Norway</small>
+<p>By continuing, you confirm that you are an adult and have read and accepted our <a href="membership.html">Free Membership Agreement</a> and <a href="policy.html">Privacy Policy</a>. Your information may be used for marketing purposes, but you can opt out at any time.</p>
+<button>Close</button>
+</section>
+<section id="cookies" role="dialog" hidden>
+<h2>Cookie choices</h2>
+<p>Accept all allows analytics and personalized advertising.</p>
+<p>If you reject all, only necessary cookies remain.</p>
+<button>Accept all</button> <button>Accept necessary cookies only</button>
+</section>
+</main>
+<script>
+const signup = document.querySelector('#registration')
+const cookies = document.querySelector('#cookies')
+function showRegistration(){signup.hidden=false;cookies.hidden=true}
+document.querySelector('#signup').onclick = showRegistration
+document.querySelector('#banner').onclick = ()=>{signup.hidden=true;cookies.hidden=false}
+document.querySelectorAll('section button').forEach(b=>b.onclick=()=>{b.closest('section').hidden=true})
+setTimeout(showRegistration,650)
+</script></html>

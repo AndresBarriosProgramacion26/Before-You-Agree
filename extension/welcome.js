@@ -23,9 +23,9 @@ async function access() {
   hints = await hintState().catch(() => null)
   const enabled = hints?.access && hints.registered
   $('enable').hidden = enabled || !hints
-  $('finish').textContent = enabled ? 'Finish with current hints' : hints ? 'Finish without hints' : 'Finish setup'
+  $('finish').textContent = enabled ? 'Keep summaries on' : hints ? 'Use toolbar only' : 'Finish setup'
   showStep(2)
-  if (!hints) message('Could not check website access. Finish now and manage hints in Settings.',true)
+  if (!hints) message('Could not check website access. Finish now and manage summaries in Settings.',true)
 }
 
 async function finish(requestAccess) {
@@ -37,13 +37,13 @@ async function finish(requestAccess) {
     if (requestAccess) {
       try {
         if (!await enableHints(hints)) {
-          message('Access was declined. Finish without hints to keep using the toolbar.')
+          message('Access was declined. Use toolbar only to keep using the toolbar.')
           return
         }
         $('enable').hidden = true
-        $('finish').textContent = 'Finish with current hints'
+        $('finish').textContent = 'Keep summaries on'
       } catch {
-        message('Could not enable hints. You can finish now and try again in Settings.',true)
+        message('Could not enable summaries. You can finish now and try again in Settings.',true)
         return
       }
     }

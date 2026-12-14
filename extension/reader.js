@@ -1,8 +1,13 @@
 let current, snapshots = [], priorities = [], generation = 0
 const key = doc => 'snapshot:' + doc.id
-const label = doc => doc.site + ' · ' + doc.kind + ' · ' + dateLabel(doc.time) + ' · ' + doc.hash.slice(0,6)
-const same = (a,b) => a.site === b.site && a.kind === b.kind
-const pages = ['memory','paste','review','settings']
+const label = doc => doc.site + ' · ' + doc.title + ' · ' + dateLabel(doc.time) + ' · ' + doc.hash.slice(0,6)
+const same = (a,b) => a.site === b.site && a.kind === b.kind &&
+  !!a.sourceId && a.sourceId === b.sourceId
+const decisionLabel = d => ({accepted:'Accepted (self-reported)',declined:'Declined (self-reported)'})[d.decision] || 'Reviewed only'
+function details(doc) {
+  return Object.entries(doc.metadata || {}).map(([k,v])=>k+' '+v).join(' · ')
+}
+const pages = ['memory','paste','review','settings','bundle']
 function display(id) {
   for (const name of pages) $(name).hidden = name !== id
   for (const a of document.querySelectorAll('nav a')) {
@@ -25,7 +30,7 @@ function library() {
     const row = el('div', null, 'entry')
     const link = el('a', doc.site + ' · ' + doc.title)
     link.href = '#saved=' + doc.id
-    link.append(el('small', dateLabel(doc.time) + ' · ' + doc.origin + ' · ' + doc.hash.slice(0,10)))
+    link.append(el('small', dateLabel(doc.time) + ' · ' + doc.origin + ' · ' + decisionLabel(doc) + ' · ' + (details(doc) || doc.hash.slice(0,10))))
     row.append(link, action('Remove',async () => {
       if (!confirm('Delete this saved copy?')) return
       await api.storage.local.remove(key(doc))
@@ -41,7 +46,7 @@ $('clear').onclick = async () => {
 }
 $('export').onclick = () => {
   const a = el('a')
-  a.href = URL.createObjectURL(new Blob([JSON.stringify({version:1, snapshots},null,2)], {type:'application/json'}))
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({version:2, snapshots},null,2)], {type:'application/json'}))
   a.download = 'policy-memory.json'
   a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 30000)
@@ -52,11 +57,13 @@ async function save() {
   try {
     const stored = await historyList()
     const latest = stored.find(s => same(doc,s))
-    if (latest?.hash === doc.hash && latest.origin === doc.origin) {
-      message('The latest copy already contains this text.')
+    if (latest?.hash === doc.hash) {
+      history.replaceState(null,'','#saved=' + latest.id)
+      review(latest)
+      message('Showing the latest saved copy with this wording.')
       return
     }
-    const record = {...doc, id:crypto.randomUUID(), time:Date.now()}
+    const record = {...doc, id:crypto.randomUUID(), savedAt:Date.now()}
     await api.storage.local.set({[key(record)]: record})
     if (doc === current) {
       snapshots = [record,...stored]
@@ -96,35 +103,41 @@ function compare() {
     target.append(el('p','Save a previous version first. You can paste older wording from an archive and label the service yourself.'))
     return
   }
-  if (!same(base,current)) target.append(el('p','Different services or document types. Verify that these versions belong together.','warning'))
+  if (!same(base,current)) target.append(el('p','Source match unconfirmed. Check that these copies belong together.','warning'))
   if (base.time > current.time) target.append(el('p','The comparison copy was saved later than the version on the right.','warning'))
   const result = Policy.diff(base.text, current.text, priorities)
   const email = $('email').value.trim()
   if (!result.groups.length) {
-    target.append(el('h2',current.hash === base.hash ? 'Identical text' : 'No changed clauses'),
+    target.append(el('h2',current.hash === base.hash ? 'Identical text' : 'Formatting or order changed'),
       el('p','Order and spacing alone are ignored. Check the full text for changes in context.'))
     return
   }
   target.append(el('h2', result.added.length + ' added · ' + result.removed.length + ' removed'),
     el('p','Grouped by topic. A rewrite can show up on both sides. Check whether each change matters to you.'))
-  const emailTopics = new Set(Policy.find(email).map(t => t.id))
+
   for (const group of result.groups) {
     const card = el('section', null,'card')
     const heading = el('h3',group.name)
     if (group.pinned) heading.append(el('span','★ Priority','badge'))
     card.append(heading)
     card.append(el('p', Policy.changeSummary(group), 'change-label'))
-    if (email && group.tags.size) {
-      const names = Policy.topics.filter(t => group.tags.has(t.id) && !emailTopics.has(t.id)).map(t => t.name)
-      card.append(el('p', names.length ? 'No matching keywords in the email for ' + names.join(', ') + '.' :
-        'Related keywords appear in the email. Check the details.', names.length ? 'warning' : 'note'))
+    if (email) {
+      const note = Policy.announcement(group,email)
+      card.append(el('p',note, note.startsWith('No matching') || note.includes('but no') ? 'warning' : 'note'))
     }
+    const tokens = group.before.length === 1 && group.after.length === 1 ?
+      Policy.words(group.before[0],group.after[0]) : null
     const pair = el('div',null,'pair')
     for (const [title, lines, cls] of [['Comparison copy',group.before,'minus'],['This version',group.after,'plus']]) {
       const side = el('div',null,cls)
       side.append(el('strong',title))
       if (!lines.length) side.append(el('p','No matching changed text.'))
-      else side.append(el('p',lines.join('\n\n')))
+      else if (tokens) {
+        const p = el('p')
+        const old = cls === 'minus'
+        for (const [value,changed] of tokens[old ? 0 : 1]) p.append(changed ? el(old?'del':'ins',value) : value)
+        side.append(p)
+      } else side.append(el('p',lines.join('\n\n')))
       pair.append(side)
     }
     card.append(pair)
@@ -138,7 +151,13 @@ function review(doc) {
   $('source').textContent = doc.site + ' / ' + doc.origin
   $('title').textContent = doc.title
   $('meta').textContent = doc.text.split(/\s+/).length.toLocaleString() + ' words · ' +
-    (doc.id ? 'Saved ' : 'Reviewed ') + dateLabel(doc.time)
+    'Captured ' + dateLabel(doc.time) + (details(doc) ? ' · '+details(doc) : '')
+  $('decision').hidden = !doc.id
+  $('decision').open = false
+  $('decision').querySelector('summary').textContent = decisionLabel(doc) + (doc.decisionDate ? ' · '+doc.decisionDate : '') + ' · Edit decision'
+  $('accepted').value = doc.decision || ''
+  $('decision-date').value = doc.decisionDate || ''
+  $('choices').value = doc.choices || ''
   $('tools').replaceChildren()
   if (!doc.id) {
     const button = action('Save copy', save, 'primary')
@@ -151,18 +170,30 @@ function review(doc) {
   const intro = el('div',null,'card')
   intro.append(el('h2',topics.length ? 'At a glance' : 'No topics detected'))
   if (!topics.length) intro.append(el('p','This can happen with unfamiliar language. Review the source text.'))
-  const seen = new Set()
-  for (const topic of topics) {
-    const quote = topic.quotes.find(s => s.length > 20 && !seen.has(s))
-    if (!quote) continue
-    seen.add(quote)
-    intro.append(el('strong',topic.name),el('p',quote))
-    if (seen.size === 3) break
+  for (const item of Policy.highlights(doc.text, priorities)) {
+    intro.append(el('strong',item.name),el('p',item.summary),el('small',item.help))
+    intro.append(action('View source wording',()=>{
+      panel('full')
+      const text = doc.text.normalize('NFC')
+      const offsets = []
+      let compact = ''
+      for (const token of text.matchAll(/\s+|\S/g)) {
+        offsets.push(token.index)
+        compact += /\s/.test(token[0]) ? ' ' : token[0]
+      }
+      offsets.push(text.length)
+      const pos = compact.indexOf(item.quote)
+      if (pos < 0) return
+      const start = offsets[pos], end = offsets[pos+item.quote.length]
+      const mark = el('mark',text.slice(start,end))
+      $('raw').replaceChildren(text.slice(0,start),mark,text.slice(end))
+      mark.scrollIntoView({block:'center'})
+    },'text'))
   }
   highlights.append(intro)
   for (const t of topics) highlights.append(finding(t))
   $('raw').textContent = doc.text
-  $('hash').textContent = 'SHA-256 · ' + doc.hash
+  $('hash').textContent = 'SHA-256 · ' + doc.hash + (doc.sourceId ? '\nSource fingerprint · '+doc.sourceId : '')
   $('email').value = ''
   $('announcement').open = false
   const others = snapshots.filter(d => d.id !== doc.id)
@@ -177,10 +208,63 @@ function review(doc) {
   panel(earlier && earlier.hash !== doc.hash ? 'changes' : 'highlights')
 }
 
+$('record').onclick = async ()=>{
+  const doc = current
+  if (!doc?.id) return
+  const updated = {...doc,decision:$('accepted').value,decisionDate:$('decision-date').value,
+    choices:$('choices').value.trim(),recordedAt:Date.now()}
+  try {
+    if (!(await api.storage.local.get(key(doc)))[key(doc)]) return message('This copy was removed.',true)
+    await api.storage.local.set({[key(doc)]:updated})
+    if (current === doc) {
+      review(updated)
+      message('Decision updated on this device.')
+    }
+  } catch { message('Could not save this decision.',true) }
+}
+async function prepare(doc, origin) {
+  const {site,kind,title,text,path} = doc
+  const sourceId = path ? await digest(JSON.stringify([site,kind,path])) : null
+  const metadata = Policy.metadata(text)
+  const excerpts = Policy.highlights(text,priorities,15).map(({id,quote})=>({id,quote}))
+  return {site,kind,title,text,origin,time:Date.now(),hash:await digest(text),sourceId,metadata,excerpts}
+}
 async function loadDraft(doc, origin) {
   const ticket = ++generation
-  const hash = await digest(doc.text)
-  if (ticket === generation) review({...doc,origin,time:Date.now(),hash})
+  const draft = await prepare(doc,origin)
+  if (ticket === generation) review(draft)
+}
+async function loadBundle(ref,ticket) {
+  const [tab,frame,bundle] = ref.split('.')
+  const response = await api.tabs.sendMessage(Number(tab),{bundle},{frameId:Number(frame)})
+  if (!response?.length) throw new Error('Unavailable')
+  const docs = await Promise.all(response.map(d=>prepare(d,'Linked agreement')))
+  if (ticket !== generation) return
+  display('bundle')
+  history.replaceState(null,'','#draft')
+  const list = $('bundle-list')
+  list.replaceChildren()
+  for (const doc of docs) {
+    const card = el('section',null,'card')
+    card.append(el('h2',doc.title),el('small',doc.site+' · '+doc.kind+' · '+dateLabel(doc.time)))
+    for (const item of Policy.highlights(doc.text,priorities)) card.append(el('strong',item.name),el('p',item.summary))
+    const source = el('details')
+    source.append(el('summary','Source text'),el('p',doc.text,'bundle-text'))
+    card.append(source,action('Review & compare individually',()=>review(doc),'secondary'))
+    list.append(card)
+  }
+  const saveAll = $('save-all')
+  saveAll.disabled = false
+  saveAll.onclick = async()=>{
+    saveAll.disabled = true
+    try {
+      const stored = await historyList()
+      const records = docs.filter(d=>stored.find(other=>same(d,other))?.hash !== d.hash)
+        .map(d=>({...d,id:crypto.randomUUID(),savedAt:Date.now()}))
+      if (records.length) await api.storage.local.set(Object.fromEntries(records.map(d=>[key(d),d])))
+      if (generation === ticket) location.hash = 'memory'
+    } catch { message('Could not save copies. Check storage space.',true);saveAll.disabled=false }
+  }
 }
 $('manual').onsubmit = async e => {
   e.preventDefault()
@@ -206,8 +290,8 @@ async function refreshHints() {
     $('hint-value').textContent = enabled ? 'On' : 'Off'
     $('hints').disabled = false
     $('hint-info').textContent = enabled ?
-      'Reminders are on. Turning them off also removes optional website access.' :
-      'Show a reminder when you visit a signup page, policy or cookie banner.'
+      'On-page summaries are on. Turning them off also removes optional website access.' :
+      'Summarize visible signup and cookie notices automatically. Linked documents load only on request.'
   } catch {
     message('Could not check website permissions. Toolbar review is still available.',true)
   }
@@ -217,10 +301,10 @@ async function toggleHints(enable) {
   try {
     if (enable) {
       const granted = await enableHints(hintSettings)
-      message(granted ? 'Hints enabled for new page loads.' : 'Access was declined. Toolbar review still works.')
+      message(granted ? 'On-page summaries enabled for new page loads.' : 'Access was declined. Toolbar review still works.')
     } else {
       await disableHints()
-      message('Hints disabled. Reload any open pages to clear existing reminders.')
+      message('On-page summaries disabled. Reload open pages to clear existing cards.')
     }
   } catch {
     message('Check the extension’s website permissions in your browser.',true)
@@ -267,7 +351,9 @@ async function route() {
   current = null
   $('email').value = ''
   $('body').value = ''
-  for (const id of ['raw','highlights','comparison','tools','context','source','title','meta','hash','baseline','library']) $(id).replaceChildren()
+  $('choices').value = ''
+  $('save-all').onclick = null
+  for (const id of ['bundle-list','raw','highlights','comparison','tools','context','source','title','meta','hash','baseline','library']) $(id).replaceChildren()
   message('')
   try {
     snapshots = await historyList()
@@ -275,6 +361,7 @@ async function route() {
     if (ticket !== generation) return
     if (hash === 'settings') { display('settings'); return await settings() }
     if (hash === 'paste' || hash === 'draft') { display('paste'); return }
+    if (/^bundle=\d+\.\d+\.\d+(-\d+){3}$/.test(hash)) return await loadBundle(hash.slice(7),ticket)
     if (hash.startsWith('saved=')) {
       const doc = snapshots.find(d => d.id === hash.slice(6))
       if (doc) return review(doc)

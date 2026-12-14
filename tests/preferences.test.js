@@ -13,7 +13,8 @@ test('only fresh installation opens the local welcome page', async () => {
   let dispatch
   const tabs = []
   const storage = {priorities:['ai']}
-  const browser = {runtime: {
+  const browser = {scripting:{getRegisteredContentScripts:async()=>[]},runtime: {
+    onMessage:{addListener:()=>{}},
     onInstalled:{addListener: fn => { dispatch = fn }},
     getURL: url => 'local/' + url
   },tabs:{create:tab => tabs.push(tab)},storage:{local:{
@@ -48,7 +49,7 @@ function mockHints(granted, fail = false) {
     scripting: {
       registerContentScripts: async scripts => {
         calls.push('register')
-        assert.deepEqual(Array.from(scripts[0].js), ['scan.js','hints.js'])
+        assert.deepEqual(Array.from(scripts[0].js), ['engine.js','scan.js','agreements.js','hints.js'])
         if (fail) throw new Error('could not register')
       },
       getRegisteredContentScripts: async () => fail ? [] : [{}],
@@ -75,4 +76,20 @@ test('registration failure returns newly granted access only',async () => {
     await assert.rejects(hints.enableHints({access}),/could not register/)
     assert.equal(hints.calls.includes('remove'),!access)
   }
+})
+test('upgrade refreshes existing opt-ins only',async()=>{
+  let dispatch, updates = [], registrations = []
+  const chrome = {
+    runtime:{onInstalled:{addListener:f=>{dispatch=f}},onMessage:{addListener:()=>{}}},
+    storage:{local:{get:async()=>({welcomeShown:true})}},
+    scripting:{getRegisteredContentScripts:async()=>registrations,
+      updateContentScripts:async list=>updates.push(...list)}
+  }
+  script('install.js',{chrome})
+  await dispatch({reason:'update'})
+  assert.equal(updates.length,0)
+  registrations = [{id:'policy-hints'}]
+  await dispatch({reason:'update'})
+  assert.equal(updates[0].allFrames,true)
+  assert.deepEqual(Array.from(updates[0].js),['engine.js','scan.js','agreements.js','hints.js'])
 })

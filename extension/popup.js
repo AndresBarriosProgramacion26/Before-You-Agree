@@ -21,8 +21,7 @@ function showCookies(banner, priorities) {
     card.append(summary,el('blockquote', choice.evidence.join('\n') || banner.text || 'No text extracted.'))
     section.append(card)
   }
-  if (banner.buttons.some(t => /accept|godta/i.test(t)) &&
-      !banner.buttons.some(t => /decline|reject|necessary only|only necessary|avvis|kun nødvendige/i.test(t))) {
+  if (choices[0].button && !choices[1].button) {
     section.append(el('p','No direct decline found. Check whether settings offer more choices.', 'warning'))
   }
   const details = el('details', null, 'finding')
@@ -51,11 +50,28 @@ async function run() {
     results.append(section)
   }
   if (page.tooLong) results.append(el('p','Document exceeds scan limits. Paste a shorter section for review.', 'warning'))
-  if (page.links.length || page.checkedMarketing) {
+  if (page.notice || page.links.length || page.checkedMarketing) {
     const section = el('section')
     section.append(el('h1',page.signup ? 'Before you sign up' : 'Linked policies'))
-    if (page.checkedMarketing) section.append(el('p','A marketing-related box is checked. Review it before continuing.', 'warning'))
-    if (page.links.length) section.append(el('p','Open a link, then use the extension there to review it. Check the destination first.'))
+    for (const line of Agreements.signup(page)) section.append(el('p',line))
+    const eligible = page.links.filter(l=>Agreements.eligible(l.url,tab.url && new URL(tab.url).origin))
+    if (page.signup && eligible.length) {
+      section.append(el('p','Review requests public text from this site. Other links must be opened separately.'))
+      section.append(action('Review linked agreements on page',async()=>{
+        try {
+          const target = {tabId:tab.id}
+          await api.scripting.executeScript({target,func:()=>{ globalThis.byaManual = true }})
+          await api.scripting.executeScript({target,files:['engine.js','scan.js','agreements.js','hints.js']})
+          const [result] = await api.scripting.executeScript({target,args:[tab.url,page.links],func:(url,links)=>{
+            if (location.href !== url || JSON.stringify(scanPage('inline')?.links)!==JSON.stringify(links)) return false
+            globalThis.beforeYouAgree()
+            return true
+          }})
+          if (!result.result) throw new Error()
+          window.close()
+        } catch { message('Page changed or blocked. Open a link separately.',true) }
+      }, 'primary'))
+    }
     for (const link of page.links) {
       const a = el('a', link.name + ' ↗','choice')
       a.href = link.url
