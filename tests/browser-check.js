@@ -75,6 +75,9 @@ async function run() {
   get('baseline').dispatchEvent(new Event('change'))
   assert(get('comparison').querySelector('ins').textContent === '365','word changes')
   get('announcement').open = true
+  get('email').value = 'We retain backups for 365 days after deletion.'
+  get('email').dispatchEvent(new Event('change'))
+  assert([...get('comparison').querySelectorAll('.warning')].some(p=>p.textContent.includes('different data')), 'ambiguous announcement')
   get('email').value = 'We updated our AI training policy.'
   get('email').dispatchEvent(new Event('change'))
   assert(get('comparison').textContent.includes('No matching keywords in the email for Retention'), 'announcement')
@@ -92,6 +95,16 @@ async function run() {
   await until(()=>get('decision').textContent.includes('self-reported'),'explicit decision')
   frame.contentWindow.location.hash = 'memory'
   await until(() => get('library').children.length === 2, 'timeline')
+  frame.contentWindow.location.hash = 'paste'
+  await until(() => !get('paste').hidden, 'second paste')
+  get('service').value = 'example.org'
+  const renewal = 'Your subscription renews automatically. You must cancel at least 48 hours before renewal.'
+  get('body').value = renewal+'\nWe do not use your uploads to train AI models. However, our partners may use your uploads for AI training.'
+  get('manual').requestSubmit()
+  await until(() => get('highlights').querySelector('.insight p')?.textContent===renewal,'deadline in first highlight')
+  assert([...get('highlights').querySelectorAll('.insight p')].some(p=>p.textContent.includes('However, our partners')), 'partner caveat')
+  get('highlights').querySelector('.insight button').click()
+  assert(get('raw').querySelector('mark')?.textContent===renewal, 'source includes cancellation deadline')
   frame.contentWindow.location.hash = 'privacy'
   await until(()=>get('mode-demand'),'privacy dashboard')
   assert(get('inventory').textContent.includes('2 saved copies'),'inventory')

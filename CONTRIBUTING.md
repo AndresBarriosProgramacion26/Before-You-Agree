@@ -4,6 +4,8 @@
 
 Good first contributions include a short fictional banner that breaks detection, a Norwegian phrase we miss or a clearer explanation for a confusing clause.
 
+Try a [known failure](docs/ACCURACY.md), [test a user task](docs/RESEARCH.md) or browse [starter issues](https://github.com/rolfe099-sketch/Before-You-Agree/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). For rule changes, include a case that should match and a similar one that should stay silent. Report the changed results using the [benchmark instructions](docs/TESTING.md).
+
 1. Fork the repository and create a branch.
 2. Read [Architecture](docs/ARCHITECTURE.md) and [Privacy](PRIVACY.md).
 3. Add a failing test or reproducible fictional page. Include a counterexample such as a negation, a new exception or an unrelated checkout form.

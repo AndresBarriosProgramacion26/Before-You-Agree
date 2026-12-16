@@ -1,4 +1,4 @@
-# Privacy notice for Before You Agree 0.5.0
+# Privacy notice for Before You Agree 0.5.0 and the 0.6.0 development build
 
 For privacy questions contact [privacy@eriksenlabs.com](mailto:privacy@eriksenlabs.com). Emailing Eriksen Labs shares your address and message with us. Avoid including identifying information or agreements.
 

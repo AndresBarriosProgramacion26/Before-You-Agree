@@ -34,6 +34,17 @@ globalThis.Policy = (() => {
       /effective (?:date|from|on)|update (?:these|this|our)|change (?:these|this|our)|trer i kraft|endrer (?:disse|våre)/i]
   ].map(([id, name, help, pattern]) => ({ id, name, help, pattern }))
 
+  // A partner's own use is relevant even if the text never says "share".
+  // Quote the actor's words without inferring that a transfer took place.
+  const partnerUse = /\b(?:partners|affiliates|advertisers)\s+(?:(?:may|can|will|also|independently|not|do)\s+){0,4}(?:use|process)\s+(?:your |those |personal |account )?(?:data|information|uploads|content)\b|partnere (?:kan |vil )?(?:bruke|behandle) (?:dine |person)?opplysninger|partnere (?:kan |vil )?bruke opplysningene dine/i
+  const backupPeriod = /\b(?:keep|store|retain)\b.{0,60}\b(?:backups?|logs?|records?|messages?)\b.{0,35}\bfor\b|\b(?:backups?|logs?|records?) (?:are |is )?(?:kept|stored) for\b/i
+  const deadline = /\bcancel(?:lation)?\b.{0,65}\b(?:before|deadline|hours?|days?|weeks?)\b|\bsi opp\b.{0,55}\b(?:før|senest|innen)\b/iu
+  const extraPatterns = {sharing:partnerUse,retention:backupPeriod,billing:deadline}
+  for (const topic of topics) {
+    const extra = extraPatterns[topic.id]
+    if (extra) topic.pattern = new RegExp(topic.pattern.source+'|'+extra.source,'iu')
+  }
+
   function clauses(text) {
     return text.normalize('NFC').split(/\n+|(?<=[.!?])\s+(?=[A-ZÆØÅ“"0-9])/u)
       .map(s => s.trim().replace(/\s+/g, ' ')).filter(Boolean)
@@ -77,8 +88,35 @@ globalThis.Policy = (() => {
         for (const match of matches) group.tags.add(match.id)
       }
     }
-    return { added, removed, groups: [...groups.values()].sort((a, b) =>
+    return { added, removed, groups: [...groups.values()].flatMap(pairPeriods).sort((a, b) =>
       Number(b.pinned) - Number(a.pinned) || Number(a.id === 'other') - Number(b.id === 'other')) }
+  }
+
+  const periods = /\b\d+\s+(?:hours?|days?|weeks?|months?|years?|timer|dager|uker|måneder|år)(?!\p{L})/giu
+  // Split a topic only when every clause has one unique, unchanged frame.
+  // Partial matches, duplicate frames and multi-period sentences stay grouped.
+  function pairPeriods(group) {
+    if (group.before.length < 2 || group.before.length !== group.after.length) return [group]
+    function index(lines) {
+      const byFrame = new Map()
+      for (const line of lines) {
+        if (line.match(periods)?.length !== 1) return null
+        const frame = line.replace(periods,'#')
+        if (byFrame.has(frame)) return null
+        byFrame.set(frame,line)
+      }
+      return byFrame
+    }
+    const left = index(group.before), right = index(group.after)
+    if (!left || !right) return [group]
+    const pairs = []
+    for (const [frame,before] of left) {
+      const after = right.get(frame)
+      if (!after) return [group]
+      const tags = new Set(topics.filter(t=>t.pattern.test(before)||t.pattern.test(after)).map(t=>t.id))
+      pairs.push({...group,before:[before],after:[after],tags})
+    }
+    return pairs
   }
 
   function cookies(text, buttons) {
@@ -163,7 +201,7 @@ globalThis.Policy = (() => {
         fact('contract',byaText('whichUsesAreRestricted'),quote,byaText('checkWhetherYourIntendedUseIs'))
       } else if (/\b(?:may|can|reserve the right to) (?:immediately )?(?:terminate|suspend)\b/i.test(quote)) {
         fact('access',byaText('whenCouldYouLoseAccess'),quote,byaText('lookForNoticePeriodsAndHow'))
-      } else if (/automatically renews|renews automatically|automatic renewal|cancel at least|cancellation deadline/i.test(quote)) {
+      } else if (/automatically renews|renews automatically|automatic renewal|cancel at least|cancellation deadline|fornyes automatisk/i.test(quote) || deadline.test(quote)) {
         fact('billing',byaText('whenShouldYouCancel'),quote,byaText('checkTheDeadlineBeforeTheNext'))
       } else if (/\b(?:binding arbitration|waive.{0,45}class action)\b/i.test(quote)) {
         fact('disputes',byaText('howAreDisputesHandled'),quote,byaText('lookForAnOptoutDeadline'))
@@ -172,6 +210,27 @@ globalThis.Policy = (() => {
       }
     }
     return facts
+  }
+
+  // Keep linked sentences together in the first view and in its source jump.
+  // Use the literal passage when a rule for one sentence could hide a caveat.
+  function withContext(item, lines, positions) {
+    const pos = positions.get(item.quote)
+    if (pos == null) return item
+    let end = pos
+    while (end < pos+2 && end+1 < lines.length) {
+      const next = lines[end+1]
+      const qualifier = /^(?:however\b|unless\b|except\b|but\b|only if\b|this (?:does not apply|excludes|includes)\b|provided that\b|men\b|med mindre\b|unntatt\b|dette gjelder ikke\b)/i.test(next)
+      const actor = /^(?:(?:our|third.party|advertising|other) )?(?:partners|affiliates|advertisers)\b|^(?:våre )?partnere\b/i.test(next)
+      const related = (item.id==='billing' && deadline.test(next)) ||
+        (item.id==='retention' && backupPeriod.test(next)) ||
+        (['ai','sharing','collection'].includes(item.id) && actor && (partnerUse.test(next) || topics[0].pattern.test(next)))
+      if (!related && !qualifier) break
+      end++
+    }
+    if (end === pos) return item
+    const quote = lines.slice(pos,end+1).join(' ')
+    return {...item,quote,summary:quote}
   }
 
   function highlights(text, priorities = [], limit = 3) {
@@ -186,7 +245,10 @@ globalThis.Policy = (() => {
       result.push({id:t.id, name:t.name, summary:takeaway(t,quote), quote, help:t.help})
     }
     result.sort((a,b)=>Number(priorities.includes(b.id))-Number(priorities.includes(a.id)))
-    return result.slice(0,limit)
+    const lines = clauses(text)
+    const positions = new Map()
+    for (const [index,line] of lines.entries()) if (!positions.has(line)) positions.set(line,index)
+    return result.slice(0,limit).map(item=>withContext(item,lines,positions))
   }
 
   function metadata(text) {
@@ -234,7 +296,7 @@ globalThis.Policy = (() => {
       result.missing = true
       return byaText('emailMissing',group.name)
     }
-    const amounts = /\b\d+(?:[.,]\d+)?\s*(?:days?|hours?|weeks?|months?|years?|USD|EUR|NOK)\b|[$€£]\d+(?:[.,]\d+)?/gi
+    const amounts = /\b\d+(?:[.,]\d+)?\s*(?:days?|hours?|weeks?|months?|years?|timer|dager|uker|måneder|år|USD|EUR|NOK)(?!\p{L})|[$€£]\d+(?:[.,]\d+)?/giu
     const values = group.after.join(' ').match(amounts) || []
     const found = new Set((related.join(' ').match(amounts)||[]).map(normalize))
     const missing = values.filter(v => !found.has(normalize(v)))
@@ -242,6 +304,8 @@ globalThis.Policy = (() => {
       result.missing = true
       return byaText('emailFigures',missing.slice(0,3).join(', '))
     }
+    // Overlap alone cannot establish the same subject, scope or condition.
+    if (values.length) result.missing = true
     return values.length ? byaText('topicAndFiguresAppearInThe') :
       byaText('relatedTopicOnlyCheckWhetherThe')
   }
@@ -254,9 +318,8 @@ globalThis.Policy = (() => {
     if (!group.before.length) return group.after.some(s => /^we may (?:use|sell|share|train|collect)\b/i.test(s)) ? byaText('newWordingAboutAPossibleUse') : byaText('newWording')
     if (!group.after.length) return group.before.some(s => /^we (do not|never|will not) /i.test(s)) ? byaText('possibleProtectionRemovedCheckForReplacement') : byaText('removedWording')
     if (group.before.length === 1 && group.after.length === 1) {
-      const periods = /\b\d+\s+(?:hours?|days?|weeks?|months?|years?|timer|dager|uker|måneder|år)(?!\p{L})/giu
       const [a,b] = [group.before[0], group.after[0]]
-      const neg = /^we (?:do not |never |will not )(?=use |train |sell |share |collect |retain )/i
+      const neg = /^we (?:do not |never |will not |will never )(?=use |train |sell |share |collect |retain )/i
       const positive = s => s.replace(/^we (?:may |will )?/i,'')
       if (neg.test(a) && a.replace(neg,'') === positive(b) && /^we /i.test(b)) return byaText('removedRestriction')
       if (neg.test(b) && b.replace(neg,'') === positive(a) && /^we /i.test(a)) return byaText('newRestriction')

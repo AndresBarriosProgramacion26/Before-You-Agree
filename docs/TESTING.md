@@ -5,6 +5,7 @@ From a checkout with Python 3.10+ and Node.js 24, run:
 ```sh
 python scripts/build.py
 node --test tests/*.test.js
+node tests/accuracy/run.js --check
 python scripts/locales.py
 python -m unittest discover -s tests -p "test_*.py"
 ```
@@ -51,6 +52,8 @@ The [integration harness](../tests/browser.py) copies a build into a temporary d
 The Checks workflow validates message catalogs, syntax, unit tests, packaged permissions and repeatable builds. Pull requests also get a file and permission summary plus separate Chrome screenshots for base and proposed code. These are prompts for human review. Treat artifacts from a fork as untrusted. Do not install fork builds in a real profile. Workflows run with read-only repository permissions and no deployment secrets.
 
 ## Verification scope
+
+The [synthetic report](ACCURACY.md) checks what appears in the first highlights, exact quotation, topic detection, numerical comparisons, announcement caveats and cookie labels. Add a case with its expected result in [cases.js](../tests/accuracy/cases.js). Run `node tests/accuracy/run.js --write` to refresh the table. A change to the known failures needs an explanation even if the total is unchanged. The Firefox job uses a disposable Windows profile with the same isolated loopback harness as the local test. Chrome PR jobs also exercise setup using the unpacked build.
 
 The 0.5.0 preview was exercised on Windows using Firefox 162 and Chrome for Testing 151. The checks cover skipping and completing setup, preserving saved priorities and copies, signup links, banner evidence, excluded inputs, local saving, version comparison, announcement matching and starred preferences. The test-specific permissions bypass normal toolbar activation.
 
