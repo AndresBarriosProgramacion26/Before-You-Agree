@@ -53,6 +53,10 @@ The site is a hostname with optional port or a user-supplied label. The origin f
 
 ## Comparing versions
 
+The 0.6 development engine includes up to two adjacent clauses in a quoted highlight when it recognizes a qualifying phrase, a related partner use, backup period or cancellation deadline. Source navigation uses normalized whitespace and the first text match. Repeated wording across sections and exceptions farther away can still be missed.
+
+For multiple duration edits within a topic, the engine pairs lines only when every line has one duration and a unique identical text frame on both sides after replacing that duration. Otherwise the whole group remains together. A matching number in an announcement without the same sentence gets an explicit uncertainty warning.
+
 Automatic selection looks for the most recent earlier save with the same site, type and SHA-256 fingerprint of site, type and pathname. Query and fragment variants can still collide. Pasted and legacy copies require manual comparison. Check the comparison selector and source texts. The selector supports different origins, later captures and changed service names.
 
 A multiset difference counts each normalized clause. Moving a clause usually does not change the counts. New punctuation and paragraph boundaries may look like edits. Edited clauses can appear as both removed and added. Each changed clause goes under its first starred topic or first matching rule, with an other-wording fallback. Adjacent columns do not imply one-to-one semantic pairing. A numeric period summary requires just one period per side and otherwise identical wording.

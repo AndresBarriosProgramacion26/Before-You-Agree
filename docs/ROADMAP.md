@@ -4,7 +4,9 @@
 
 Keep the answer short enough to use at a signup screen. Let people open the exact wording behind every finding. A visit, an explicit decision and a verified historical version are different forms of evidence.
 
-## Shipped in the developer preview
+See the [dated decisions and version targets](DECISIONS.md), [release notes](../CHANGELOG.md) and [open accuracy cases](ACCURACY.md). The first priority is preserving context in the summary users see before agreeing.
+
+## Included in the developer preview
 
 - Browser-native English and Norwegian Bokmål catalogs, a browser-based translation guide, progress and contribution checks.
 

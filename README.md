@@ -11,7 +11,11 @@
 
 [Install](#install-a-development-build) · [Try the demo](docs/TESTING.md) · [Permissions](docs/ARCHITECTURE.md#permissions) · [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Roadmap](docs/ROADMAP.md) · [Contribute](CONTRIBUTING.md)
 
-A desktop Firefox and Chrome extension for privacy policies, cookie notices and terms of service. **0.5.0 is an unsigned release candidate.** There’s no account, tracking, remote AI or browser store release.
+A desktop Firefox and Chrome extension for privacy policies, cookie notices and terms of service. No account, tracking or remote AI.
+
+**Store status checked December 16, 2026.** Version 0.5.0 was submitted to Firefox Add-ons and the Chrome Web Store on December 14. Both reviews are pending confirmation. We’ll add installation links as publication is verified for each browser. The 0.6.0 development build below is separate from the submitted version.
+
+[Release notes](CHANGELOG.md) · [Accuracy checks and known misses](docs/ACCURACY.md) · [Help test the extension](docs/RESEARCH.md) · [Decision log](docs/DECISIONS.md)
 
 ## See the summary where you decide
 

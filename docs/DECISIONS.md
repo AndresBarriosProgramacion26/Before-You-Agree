@@ -1,0 +1,26 @@
+# Decision log
+
+Decisions guide development. A version target records intent. [Release notes](../CHANGELOG.md) record what was built and what the stores have confirmed. Add a dated entry when changing a decision and link the earlier entry.
+
+## 2026-12-16 · Release evidence
+
+The 0.5.0 packages from [d39161e](https://github.com/rolfe099-sketch/Before-You-Agree/tree/d39161ed0b6fa750f9cfb3a8f07839715c571eaa) were submitted on December 14. Listing pages appeared before approval was confirmed. The Firefox dashboard still displayed Awaiting Review on December 16. The maintainer reported Chrome was still under review.
+
+Track each store separately. Record the exact version, date and evidence for a status change. Before adding an install badge, verify publication in the developer dashboard or a store notice and confirm availability in a clean, supported browser. Preserve the submission revision. A local build or visible listing alone is insufficient. Coordinate the launch announcement after both releases are verified.
+
+## 2026-12-16 · Accuracy and trust first
+
+Keep the consumer extension free, open source under MPL 2.0 and usable without an account. Keep analysis and saved copies local, permissions optional, and the decision to accept or decline with the user. Do not add advertising, telemetry, remote analysis or automatic consent to finance development.
+
+- **0.6 direction.** Measure the behavior people actually see. Start with 200–300 public synthetic cases and report errors. Cover separate actors, negation, conditions, deadlines, fees, retention, English and Bokmål. Keep the source accessible. Prefer quoting uncertain passages over a reassuring paraphrase. Run browser checks for Firefox and Chrome. Invite contributors through small reproducible issues and a public tester call.
+- **0.7 direction.** Improve Policy Memory. Match changes by subject, preserve original wording and provenance, and flag weak matches to update notices. Distinguish a saved copy from proof of acceptance. Explore encrypted import and export before introducing sync.
+- **0.8 direction.** Design optional monitoring of individually selected public URLs. Explain frequency, site-visible requests and revocation before enabling it. Separate editorial changes from changes that warrant attention. Leave monitoring off until a permission and privacy review.
+- **1.0 direction.** Seek independent security review and publish scope, findings and follow-up. Document real-world failures, keyboard and screen reader tests, clean installation results and contributor responsibilities. Store approval and synthetic results do not replace this work.
+
+These targets carry no promised release dates. Additional matching rules must preserve counterexamples. Publish failures alongside improvements. A public development benchmark cannot measure accuracy on unseen policies.
+
+## 2026-12-16 · Sustainable funding
+
+Voluntary support remains optional. Keep individual summaries, evidence, saved history and comparisons free. Evaluate an independent paid service for teams reviewing vendor changes. Start with interviews and a manually prepared comparison of public documents. Look for a named buyer, a recurring review task and a willingness to pay for a pilot before building hosted infrastructure. Keep extension data out of that experiment.
+
+No pricing, private repository, hosted service, outreach campaign or transfer of user information has been approved by this roadmap. Revisit the decision after [testing demand](RESEARCH.md).

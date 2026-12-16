@@ -812,7 +812,7 @@
     "description": "Shown in engine.js."
   },
   "topicAndFiguresAppearInThe": {
-    "message": "Topic and figures appear in the email. Check the conditions.",
+    "message": "Similar figures appear in the email. They may refer to different data or conditions. Check both passages.",
     "description": "Shown in engine.js."
   },
   "relatedTopicOnlyCheckWhetherThe": {

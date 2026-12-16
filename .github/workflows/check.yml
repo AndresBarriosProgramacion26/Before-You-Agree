@@ -18,6 +18,8 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_*.py'
       - name: Build unsigned packages
         run: python3 scripts/build.py
+      - name: Compare synthetic cases with the published report
+        run: node tests/accuracy/run.js --check >> "$GITHUB_STEP_SUMMARY"
       - name: Syntax and tests
         run: |
           for file in extension/*.js; do node --check "$file"; done
@@ -29,6 +31,17 @@ jobs:
           sha256sum -c /tmp/packages.sha256
       - name: Summarize successful checks
         run: echo "Both packages built twice with identical hashes. Locale validation, syntax and automated tests passed." >> "$GITHUB_STEP_SUMMARY"
+
+  firefox:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python scripts/build.py
+      - name: Exercise a temporary add-on in a disposable Firefox profile
+        run: python tests/browser.py firefox
 
   contribution:
     if: github.event_name == 'pull_request'
