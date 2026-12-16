@@ -63,6 +63,12 @@ for (const [topic,examples] of Object.entries({
   billing:['Your plan rolls over every month.','Payments recur every four weeks.']
 })) for (const text of examples) add('plain wording',text,text,{topic,contains:[text]})
 
+for (const text of [
+  'We charge $10 per month.', 'You will be charged 15 EUR.',
+  'We may charge your credit card.', 'An additional charge applies.',
+  'The replacement is available at no extra charge.', 'A late charge of $5 applies.'
+]) add('billing wording',text,text,{topic:'billing',contains:[text]})
+
 for (const [topic,examples] of Object.entries({
   ai:['Vi bruker ikke innholdet ditt til å trene KI-modeller.','Vi bruker innholdet ditt til modelltrening.','Vi bruker kunstig intelligens til å behandle tekst.'],
   retention:['Vi oppbevarer data i 30 dager.','Sikkerhetskopier lagres i ett år.','Vi sletter alle opplysninger etter tre måneder.'],
@@ -75,7 +81,7 @@ for (const text of [
   'Our partners build furniture.','Third-party components.','We are an independent Marketplace Partner.',
   'Our partners may use our kitchen.','The train arrives at noon.','The company sells office equipment.',
   'You may keep the printed manual.','Our office is open on Sundays.','The tool uses the MIT licence.',
-  'The battery needs a charge.','Our shop has a new location.','Delete the empty rows in the table.',
+  'The battery needs a charge.','The device charges overnight.','The cells hold an electric charge.','Our shop has a new location.','Delete the empty rows in the table.',
   'Our new font supports Nordic characters.','We model the price of wheat.','You may use the word partner.',
   'Terms and conditions.','This plan includes a desk.','We thank all participants.',
   'Backup singers take the stage.','Our team will meet for lunch.'
