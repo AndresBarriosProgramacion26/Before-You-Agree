@@ -9,7 +9,7 @@ globalThis.Policy = (() => {
     ['retention', byaText('retentionDeletion'), byaText('checkWhenTheClockStartsAnd'),
       /retain|retention|delet|eras(?:e|ure)|ke(?:ep|pt) (?:your|personal|data)|slett|oppbevar|lagres/i],
     ['billing', byaText('renewalCancellation'), byaText('checkTheNextChargeCancellationDeadline'),
-      /renew|charge[ds]?\b|subscription|refund|cancell?|free trial|recurring|forny|abonnement|angrerett|refusjon|prøveperiode|oppsig/i],
+      /renew|subscription|refund|cancell?|free trial|recurring|forny|abonnement|angrerett|refusjon|prøveperiode|oppsig/i],
     ['rights', byaText('contentRights'), byaText('keepingOwnershipCanStillLetThe'),
       /(?:your|user|uploaded) (?:work|content|post|file|photo).{0,60}licen[cs]e|licen[cs]e.{0,70}(?:your|user) (?:work|content|post|file|photo)|royalty|perpetual|ownership|intellectual property|rights? to (?:use|modify)|lisens|opphavsrett|eierskap/i],
     ['ads', byaText('adsProfiling'), byaText('lookForProfilingAcrossSitesAnd'),
@@ -39,10 +39,12 @@ globalThis.Policy = (() => {
   const partnerUse = /\b(?:partners|affiliates|advertisers)\s+(?:(?:may|can|will|also|independently|not|do)\s+){0,4}(?:use|process)\s+(?:your |those |personal |account )?(?:data|information|uploads|content)\b|partnere (?:kan |vil )?(?:bruke|behandle) (?:dine |person)?opplysninger|partnere (?:kan |vil )?bruke opplysningene dine/i
   const backupPeriod = /\b(?:keep|store|retain)\b.{0,60}\b(?:backups?|logs?|records?|messages?)\b.{0,35}\bfor\b|\b(?:backups?|logs?|records?) (?:are |is )?(?:kept|stored) for\b/i
   const deadline = /\bcancel(?:lation)?\b.{0,65}\b(?:before|deadline|hours?|days?|weeks?)\b|\bsi opp\b.{0,55}\b(?:før|senest|innen)\b/iu
-  const extraPatterns = {sharing:partnerUse,retention:backupPeriod,billing:deadline}
+  // A charge can also mean stored electricity. Look for a payment cue.
+  const paymentCharge = /\bcharg(?:e[ds]?)\s+(?:\p{Sc}\s*\d|(?:USD|EUR|NOK|GBP|CAD|AUD|COP)\s*\d|\d+(?:[.,]\d+)?\s*(?:USD|EUR|NOK|GBP|CAD|AUD|COP|dollars?|euros?)\b|(?:your|the|a)\s+(?:(?:credit|debit|payment)\s+card|card|account)\b)|\b(?:additional|extra|late|service|no)\s+charge\b|\bcharges?\s+appl(?:y|ies)\b/iu
+  const extraPatterns = {sharing:[partnerUse],retention:[backupPeriod],billing:[deadline,paymentCharge]}
   for (const topic of topics) {
     const extra = extraPatterns[topic.id]
-    if (extra) topic.pattern = new RegExp(topic.pattern.source+'|'+extra.source,'iu')
+    if (extra) topic.pattern = new RegExp([topic.pattern, ...extra].map(pattern => pattern.source).join('|'),'iu')
   }
 
   function clauses(text) {
