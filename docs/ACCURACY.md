@@ -15,17 +15,17 @@ English and Bokmål inputs, English interface. These are correlated, developer-a
 | two changes | 18 | 18 |
 | price | 12 | 12 |
 | plain wording | 7 | 10 |
+| billing wording | 6 | 6 |
 | Bokmål | 15 | 15 |
-| unrelated | 17 | 20 |
+| unrelated | 20 | 22 |
 | cookies | 10 | 10 |
-| **Total** | **247** | **253** |
+| **Total** | **256** | **261** |
 
 ## Known failures
 
 - plain wording/Your photos help improve our language models.
 - plain wording/Your plan rolls over every month.
 - plain wording/Payments recur every four weeks.
-- unrelated/The battery needs a charge.
 - unrelated/Our shop has a new location.
 - unrelated/Delete the empty rows in the table.
 
