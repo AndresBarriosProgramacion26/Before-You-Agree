@@ -39,10 +39,39 @@ globalThis.Policy = (() => {
   const partnerUse = /\b(?:partners|affiliates|advertisers)\s+(?:(?:may|can|will|also|independently|not|do)\s+){0,4}(?:use|process)\s+(?:your |those |personal |account )?(?:data|information|uploads|content)\b|partnere (?:kan |vil )?(?:bruke|behandle) (?:dine |person)?opplysninger|partnere (?:kan |vil )?bruke opplysningene dine/i
   const backupPeriod = /\b(?:keep|store|retain)\b.{0,60}\b(?:backups?|logs?|records?|messages?)\b.{0,35}\bfor\b|\b(?:backups?|logs?|records?) (?:are |is )?(?:kept|stored) for\b/i
   const deadline = /\bcancel(?:lation)?\b.{0,65}\b(?:before|deadline|hours?|days?|weeks?)\b|\bsi opp\b.{0,55}\b(?:før|senest|innen)\b/iu
-  const extraPatterns = {sharing:partnerUse,retention:backupPeriod,billing:deadline}
+  const lastingRights = /(?:beholder|har fortsatt) (?:disse |alle )?rettighetene|rettighetene.{0,45}etter (?:slett|opphør)|(?:retain|keep)s? (?:all |the |these |your )?(?:ownership|content|licen[cs]e) rights?\b/i
+  const safeguard = /(?:technical|organizational|organisational|security) (?:and (?:organi[sz]ational|technical) )?(?:measures|safeguards)|(?:keep|keeping) (?:your |personal )?(?:data|information) (?:safe|secure)/i
+  const extraPatterns = {
+    ai:/\b(?:improv\w*|train\w*|develop\w*)\b.{0,60}\blanguage models?\b/i,
+    sharing:[partnerUse, /\bthird part(?:y|ies)\b.{0,55}\b(?:data|information)\b.{0,65}\bshare it\b|\bshare your payment credentials?\b/i],
+    retention:backupPeriod, rights:lastingRights, security:safeguard,
+    billing:[deadline, /\b(?:plan|subscription|trial) rolls? over (?:every|each|automatically)|\bpayments? recur(?:s|ring)?\b/i]
+  }
   for (const topic of topics) {
     const extra = extraPatterns[topic.id]
-    if (extra) topic.pattern = new RegExp(topic.pattern.source+'|'+extra.source,'iu')
+    if (extra) topic.pattern = new RegExp([topic.pattern].concat(extra).map(p=>p.source).join('|'),'iu')
+  }
+
+  // Keep the same sense of each term in highlights, full results and comparisons.
+  function matchesTopic(topic, line) {
+    if (!topic.pattern.test(line)) return false
+    switch (topic.id) {
+      case 'retention':
+        if (lastingRights.test(line) && !/\b(?:records|logs|personal data|personopplysninger)\b/i.test(line)) return false
+        if (safeguard.test(line) && !/retain|delet|eras|for \d+/i.test(line)) return false
+        return !/\bdelete (?:the |these |all |empty |selected ){0,3}(?:rows?|columns?|cells?)\b/i.test(line) || /personal data|records|account/i.test(line)
+      case 'disputes':
+        return !/representatives?.{0,80}jurisdictions?/i.test(line) || /court|dispute|arbitrat/i.test(line)
+      case 'billing':
+        return !/\b(?:battery|batteries|charger|electric vehicle)\b/i.test(line) || /fee|cost|pay|subscription|refund/i.test(line)
+      case 'location':
+        return !/\b(?:store|office|shop|branch|retail) (?:\w+ ){0,4}locations?\b/i.test(line) || /gps|your location/i.test(line)
+      case 'sharing':
+        if (/\b(?:goods|items|products) sold\b/i.test(line) && !/personal data|personal information|identifiers/i.test(line)) return false
+        return !/selger|tredjepart/i.test(line) || /deler|opplysning|data|informasjon|personvern|tilgang|cookies/i.test(line)
+      default:
+        return true
+    }
   }
 
   function clauses(text) {
@@ -54,7 +83,7 @@ globalThis.Policy = (() => {
     const lines = clauses(text)
     return topics.map(topic => ({
       ...topic, pinned: priorities.includes(topic.id),
-      quotes: lines.filter(line => topic.pattern.test(line))
+      quotes: lines.filter(line => matchesTopic(topic,line))
     })).filter(t => t.quotes.length).sort((a, b) => Number(b.pinned) - Number(a.pinned))
   }
 
@@ -78,7 +107,7 @@ globalThis.Policy = (() => {
     const groups = new Map()
     for (const [side, lines] of [['before', removed], ['after', added]]) {
       for (const line of lines) {
-        const matches = topics.filter(t => t.pattern.test(line))
+        const matches = topics.filter(t => matchesTopic(t,line))
         const topic = matches.find(t => priorities.includes(t.id)) || matches[0]
         const id = topic?.id || 'other'
         if (!groups.has(id)) groups.set(id, { id, name: topic?.name || byaText('otherWording'),
@@ -113,7 +142,7 @@ globalThis.Policy = (() => {
     for (const [frame,before] of left) {
       const after = right.get(frame)
       if (!after) return [group]
-      const tags = new Set(topics.filter(t=>t.pattern.test(before)||t.pattern.test(after)).map(t=>t.id))
+      const tags = new Set(topics.filter(t=>matchesTopic(t,before)||matchesTopic(t,after)).map(t=>t.id))
       pairs.push({...group,before:[before],after:[after],tags})
     }
     return pairs
@@ -193,7 +222,7 @@ globalThis.Policy = (() => {
         fact('liability',byaText('whatLimitsCompensation'),quote,byaText('checkTheCapTheTimePeriod'))
       } else if (/\b(?:data processing addendum|data processing agreement)\b.{0,80}\b(?:applies|part of|incorporated)\b/i.test(quote)) {
         fact('contract',byaText('whenDoExtraDataTermsApply'),quote,byaText('readTheSeparateDataTermsIf'))
-      } else if (/\b(?:data (?:stays|remains) (?:inside|within)|data is (?:stored|hosted) (?:in|within))\b/i.test(quote)) {
+      } else if (/\b(?:data (?:stays|remains) (?:inside|within)|data is (?:stored|hosted) (?:in|within))\b/i.test(quote) && !/in (?:a |the |your )?(?:user group|account|file|database)\b/i.test(quote)) {
         fact('collection',byaText('whereDoesTheDataStay'),quote,byaText('checkTheStorageLocationForThe'))
       } else if (/permission scopes|what an app can access/i.test(quote) && /install screen/i.test(quote)) {
         fact('collection',byaText('whatCanTheAppAccess'),quote,byaText('checkThePermissionsShownDuringInstallation'))
@@ -201,7 +230,7 @@ globalThis.Policy = (() => {
         fact('contract',byaText('whichUsesAreRestricted'),quote,byaText('checkWhetherYourIntendedUseIs'))
       } else if (/\b(?:may|can|reserve the right to) (?:immediately )?(?:terminate|suspend)\b/i.test(quote)) {
         fact('access',byaText('whenCouldYouLoseAccess'),quote,byaText('lookForNoticePeriodsAndHow'))
-      } else if (/automatically renews|renews automatically|automatic renewal|cancel at least|cancellation deadline|fornyes automatisk/i.test(quote) || deadline.test(quote)) {
+      } else if (/automatically (?:renews?\b|bill you)|renews? automatically|automatic renewal|cancel at least|cancellation deadline|fornyes automatisk/i.test(quote) || deadline.test(quote)) {
         fact('billing',byaText('whenShouldYouCancel'),quote,byaText('checkTheDeadlineBeforeTheNext'))
       } else if (/\b(?:binding arbitration|waive.{0,45}class action)\b/i.test(quote)) {
         fact('disputes',byaText('howAreDisputesHandled'),quote,byaText('lookForAnOptoutDeadline'))
@@ -233,18 +262,55 @@ globalThis.Policy = (() => {
     return {...item,quote,summary:quote}
   }
 
+  // Favor concrete consequences over topic order. These cues order excerpts,
+  // never infer permission, safety or whether a statement is affirmative.
+  const evidence = {
+    sharing:/\b(?:sell(?:ing)?|sold|refuse to share|share anonymous|disclose your|share your|share personal)\b|deler (?:dine|person)|selger (?:aldri |ikke )?data/i,
+    ai:/\btrain(?:ing)?\b|language models?|trene|modelltrening/i,
+    retention:/\b(?:within|for|after|up to) \d+ (?:hours?|days?|months?|years?)\b|as long as (?:necessary|needed)|(?:delete|retain).{0,80}(?:obligations|legal claims)|(?:\d+|to|tre|seks|tolv) (?:dager|timer|år|måneder)/i,
+    rights:lastingRights,
+    billing:/renew|recur|rolls? over|forny|before.{0,30}charge/i,
+    choices:/withdraw (?:your )?consent|opt.out of|trekke tilbake samtykke/i,
+    ads:/(?:personalized|targeted) (?:ads|advertis)|profilering/i,
+    location:/\b(?:live|precise|exact|real.time) location\b/i,
+    security:safeguard
+  }
+
+  function relevance(id, quote) {
+    if (quote.length <= 18 || /[?:]$/.test(quote)) return 0
+    const sentence = /[.!]["”)]?$/.test(quote)
+    const action = /\b(?:we|you|our partners|vi|du|may|will|must|shall|can|never|ikke|kan|må)\b/i.test(quote)
+    if (!sentence && (!action || /^(?:how|what|why|where|when|who|more ways|hvordan|hvilke|hvor|hvem)\b/i.test(quote))) return 0
+    if (/\b(?:this|our) (?:overall )?(?:privacy )?(?:policy|notice|statement)\b.{0,70}\b(?:explains|describes|sets out|covers)\b/i.test(quote)) return 1
+    if (id==='sharing' && /\b(?:sell(?:ing)?|sold|refuse to share|do not share|never share|selger ikke)\b/i.test(quote) &&
+        /\b(?:we|our partners|will|never|not|don.t|vi)\b/i.test(quote)) return 4
+    if (id==='retention' && /(?:keep|retain|store).{0,70}as long as (?:necessary|needed)/i.test(quote)) return 4
+    if (evidence[id]?.test(quote)) return 3
+    return sentence && action ? 2 : 1
+  }
+
   function highlights(text, priorities = [], limit = 3) {
-    const result = practical(text)
-    const seen = new Set(result.map(f=>f.quote))
-    const covered = new Set(result.map(f=>f.id))
+    const facts = practical(text)
+    const candidates = []
     for (const t of find(text, priorities)) {
-      if (covered.has(t.id)) continue
-      const quote = t.quotes.find(q => q.length > 18 && !seen.has(q))
-      if (!quote) continue
+      if (facts.some(f=>f.id===t.id)) continue
+      for (const quote of t.quotes) {
+        const rank = relevance(t.id,quote)
+        if (rank) candidates.push({t,quote,rank})
+      }
+    }
+    const result = [...facts]
+    const seen = new Set(facts.map(f=>f.quote))
+    const covered = new Set(facts.map(f=>f.id))
+    const pinned = id => Number(priorities.includes(id))
+    candidates.sort((a,b)=>pinned(b.t.id)-pinned(a.t.id) || b.rank-a.rank)
+    for (const {t,quote} of candidates) {
+      if (covered.has(t.id) || seen.has(quote)) continue
       seen.add(quote)
+      covered.add(t.id)
       result.push({id:t.id, name:t.name, summary:takeaway(t,quote), quote, help:t.help})
     }
-    result.sort((a,b)=>Number(priorities.includes(b.id))-Number(priorities.includes(a.id)))
+    result.sort((a,b)=>pinned(b.id)-pinned(a.id))
     const lines = clauses(text)
     const positions = new Map()
     for (const [index,line] of lines.entries()) if (!positions.has(line)) positions.set(line,index)
@@ -291,7 +357,7 @@ globalThis.Policy = (() => {
     const exact = new Set(lines.map(normalize))
     if (group.after.length && group.after.every(s => exact.has(normalize(s)))) return byaText('newWordingAlsoAppearsInThe')
     const topics = topicsForGroup(group)
-    const related = lines.filter(s => topics.some(t => t.pattern.test(s)))
+    const related = lines.filter(s => topics.some(t => matchesTopic(t,s)))
     if (!related.length) {
       result.missing = true
       return byaText('emailMissing',group.name)

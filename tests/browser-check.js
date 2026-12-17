@@ -48,6 +48,15 @@ async function run() {
   document.title = 'Popup ready'
   if (location.search === '?screenshots') await until(() => document.title === 'Popup captured','popup screenshot')
   document.title = 'Reading policy'
+  for (const [file,expected] of [['embedded-article','90 days'], ['navigation-article','10 days']]) {
+    await api.tabs.update(tab.id, {url:fixture+file+'.html'})
+    await wait(600)
+    await load('reader.html#scan='+tab.id)
+    await until(() => get('raw')?.textContent.includes(expected), file+' policy body')
+    assert(!get('raw').textContent.includes('never-include'), file+' unrelated text')
+    if (file==='embedded-article') assert(get('raw').textContent.includes('Device IDs Analytics providers'), 'table boundaries')
+    await load('about:blank')
+  }
   await api.tabs.update(tab.id, {url:fixture+'policy.html?secret=never-include'})
   await wait(600)
   await load('reader.html#scan='+tab.id)

@@ -9,10 +9,31 @@ globalThis.scanPage = function scanPage(probe = false) {
   const label = el => el.querySelector('textarea,select,[contenteditable],[role="textbox"]') ? '' : el.innerText?.trim().replace(/\s+/g, ' ').slice(0, 150) || ''
   const site = location.host
   // The reader fingerprints paths before saving. Query strings never identify snapshots.
-  const main = document.querySelector('main article,main,[role="main"],article') || document.body
+  // An article can be a navigation card or a contact box inside the policy.
+  // Prefer an explicit main landmark, then the article containing the title.
+  const chromeSelector = 'nav,footer,aside,form,[role="navigation"],[role="complementary"]'
+  const inContent = el => !el.closest(chromeSelector) && visible(el)
+  const landmark = Array.from(document.querySelectorAll('main,[role="main"]')).find(inContent)
+  const main = landmark || document.body
   if (!main) return null
-  const heading = [...main.querySelectorAll('h1,h2')].slice(0, 5)
-    .find(el => visible(el) && legal.test(label(el)))
+  const heading = [...main.querySelectorAll('h1,h2')].slice(0, 20)
+    .find(el => inContent(el) && legal.test(label(el)))
+  function policyRoot() {
+    if (landmark) return landmark
+    if (heading) return heading.closest('article') || main
+    const article = [...main.querySelectorAll('article')].find(inContent)
+    if (!article) return main
+    // Title-only documents sometimes put the text around embedded articles.
+    // Widen only to a common container with substantial sibling paragraphs.
+    for (let parent = article.parentElement; parent; parent = parent.parentElement) {
+      let count = 0
+      for (const child of parent.children) {
+        if (child.matches('p') && inContent(child) && child.innerText.length >= 80 && ++count === 2) return parent
+      }
+      if (parent === main) break
+    }
+    return article
+  }
   const inputs = [...document.querySelectorAll('input[type="password"],input[autocomplete="new-password"],input[type="email"],input[autocomplete="email"],input[name*="email" i],input[placeholder*="email" i],input[autocomplete="username"]')]
     .filter(e => e.getClientRects().length && getComputedStyle(e).visibility === 'visible' && !e.closest('[hidden],[aria-hidden="true"]'))
   const modalSelector = 'dialog,[role="dialog"],[aria-modal="true"],[class*="modal" i],[class*="login-dialog" i],[class*="signup-dialog" i]'
@@ -59,12 +80,13 @@ globalThis.scanPage = function scanPage(probe = false) {
     while ((node = walker.nextNode())) {
       if (++n > 30000 || size > 300000) return null
       const el = node.parentElement
-      if (!el || skip?.contains(el) || el.closest(excluded + ',form,nav,footer,aside') && article) continue
+      if (!el || skip?.contains(el) || article && el.closest(chromeSelector)) continue
       if (el.closest(excluded) || getComputedStyle(el).visibility !== 'visible') continue
       range.selectNodeContents(node)
       if (!range.getClientRects().length) continue
       const block = el.closest('p,div,li,section,h1,h2,h3,h4,h5,h6,tr,blockquote,dt,dd')
       if (block !== prev || node.previousSibling?.nodeName === 'BR') parts.push('\n')
+      else if (el.matches('td,th') && !node.previousSibling) parts.push(' ')
       prev = block
       const value = node.nodeValue.replace(/\s+/g, ' ')
       parts.push(value)
@@ -89,7 +111,7 @@ globalThis.scanPage = function scanPage(probe = false) {
       }
     }
   }
-  const text = policy && probe !== 'inline' ? read(main, banner, true) : ''
+  const text = policy && probe !== 'inline' ? read(policyRoot(), banner, true) : ''
   const title = heading ? label(heading) : document.title.slice(0, 150)
   const kind = /privacy|personvern/i.test(title) ? 'Privacy' : /cookie|informasjonskapsler/i.test(title) ? 'Cookies' : 'Terms'
   return {

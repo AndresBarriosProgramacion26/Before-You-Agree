@@ -43,7 +43,7 @@ const report = [
   '| Family | Passed | Cases |','| --- | ---: | ---: |',
   ...[...rows].map(([key,[passed,total]])=>'| '+key+' | '+passed+' | '+total+' |'),
   '| **Total** | **'+(cases.length-failures.length)+'** | **'+cases.length+'** |','',
-  '## Known failures','',...failures.map(id=>'- '+id),'',
+  '## Known failures','',...(failures.length ? failures.map(id=>'- '+id) : ['No outstanding failures in this synthetic set. See the [public policy study](PUBLIC-POLICIES.md) for real-world limitations.']),'',
   '## Method','',
   'Run **node tests/accuracy/run.js** from the repository root. Add --write to update this report. The required test job checks the report and the individual [known failures](../tests/accuracy/known-failures.json). Diagnose changes case by case. Remove resolved failures and add a regression test. Explain any new exception in review.','',
   'Highlights must include the expected detail in the same finding and quote text from the input. Unrelated examples should produce no matches. Cookie cases check one button label at a time. Comparison cases check the set of change labels. Notice cases distinguish exact wording from a number attached to another record type. See the unit tests for source pairing and ambiguous wording.','',
