@@ -40,8 +40,14 @@ globalThis.Policy = (() => {
   const backupPeriod = /\b(?:keep|store|retain)\b.{0,60}\b(?:backups?|logs?|records?|messages?)\b.{0,35}\bfor\b|\b(?:backups?|logs?|records?) (?:are |is )?(?:kept|stored) for\b/i
   const deadline = /\bcancel(?:lation)?\b.{0,65}\b(?:before|deadline|hours?|days?|weeks?)\b|\bsi opp\b.{0,55}\b(?:før|senest|innen)\b/iu
   // A charge can also mean stored electricity. Look for a payment cue.
-  const paymentCharge = /\bcharg(?:e[ds]?)\s+(?:\p{Sc}\s*\d|(?:USD|EUR|NOK|GBP|CAD|AUD|COP)\s*\d|\d+(?:[.,]\d+)?\s*(?:USD|EUR|NOK|GBP|CAD|AUD|COP|dollars?|euros?)\b|(?:your|the|a)\s+(?:(?:credit|debit|payment)\s+card|card|account)\b)|\b(?:additional|extra|late|service|no)\s+charge\b|\bcharges?\s+appl(?:y|ies)\b/iu
-  const extraPatterns = {sharing:[partnerUse],retention:[backupPeriod],billing:[deadline,paymentCharge]}
+  const paymentCharge = [
+    /\bcharge[ds]?\s+(?:you\s+)?(?:\p{Sc}\s*\d|(?:USD|EUR|NOK|GBP|CAD|AUD|COP)\s*\d|\d+(?:[.,]\d+)?\s*(?:USD|EUR|NOK|GBP|CAD|AUD|COP|dollars?|euros?)\b|(?:your|the|a)\s+(?:(?:credit|debit|payment)\s+card|card|account)\b)/iu,
+    /\bcharge[ds]?\s+(?:(?:you|a|an)\s+){0,2}\d+(?:[.,]\d+)?\s*%\s+(?:processing\s+)?fees?\b/iu,
+    /\b(?:your|the|a)\s+(?:(?:credit|debit|payment)\s+)?card\s+(?:(?:will|may|can)\s+(?:not\s+)?be|is|was)\s+charged\b/iu,
+    /\byou\s+(?:will|may)\s+(?:not\s+)?be\s+charged\s+(?:unless|if|when)\s+you\s+(?:upgrade|subscribe|purchase|pay)\b/iu,
+    /\b(?:additional|extra|late|service|no)\s+charge\b|\bcharges?\s+(?:(?:may|can|will)\s+)?appl(?:y|ies)\b/iu,
+  ]
+  const extraPatterns = {sharing:[partnerUse],retention:[backupPeriod],billing:[deadline,...paymentCharge]}
   for (const topic of topics) {
     const extra = extraPatterns[topic.id]
     if (extra) topic.pattern = new RegExp([topic.pattern, ...extra].map(pattern => pattern.source).join('|'),'iu')
