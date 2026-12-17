@@ -9,15 +9,17 @@
 [![Privacy notice](https://img.shields.io/badge/privacy-local%20analysis-146958)](PRIVACY.md)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/endoftheend)
 
-[Install](#install-a-development-build) · [Try the demo](docs/TESTING.md) · [Permissions](docs/ARCHITECTURE.md#permissions) · [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Roadmap](docs/ROADMAP.md) · [Contribute](CONTRIBUTING.md)
+[Development build](#install-a-development-build) · [Try the demo](docs/TESTING.md) · [Permissions](docs/ARCHITECTURE.md#permissions) · [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Roadmap](docs/ROADMAP.md) · [Contribute](CONTRIBUTING.md)
 
 A desktop Firefox and Chrome extension for privacy policies, cookie notices and terms of service. No account, tracking or remote AI.
 
-**Store status checked December 16, 2026.** Version 0.5.0 was submitted to Firefox Add-ons and the Chrome Web Store on December 14. Both reviews are pending confirmation. We’ll add installation links as publication is verified for each browser. The 0.6.0 development build below is separate from the submitted version.
+**Install 0.5.0** from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/before-you-agree-eriksen-labs/) or the [Chrome Web Store](https://chromewebstore.google.com/detail/before-you-agree/cladbppeohoogdcaongdncmeogofbgfj). Both listings were checked on December 17, 2026. The 0.6.0 development build includes changes that have yet to reach the stores.
 
-[Release notes](CHANGELOG.md) · [Accuracy checks and known misses](docs/ACCURACY.md) · [Help test the extension](docs/RESEARCH.md) · [Decision log](docs/DECISIONS.md)
+[Release notes](CHANGELOG.md) · [Synthetic checks](docs/ACCURACY.md) · [Public policy results](docs/POLICY-COMPARISON.md) · [Help test the extension](docs/RESEARCH.md) · [Decision log](docs/DECISIONS.md)
 
 ## See the summary where you decide
+
+Our [acceptance criterion](docs/TESTING.md#summary-acceptance-criterion) asks whether the first view tells you what you would agree to, what else you can do and what remains unknown. Please [report a miss](docs/RESEARCH.md) if a summary only repeats the page.
 
 Choose **Privacy → Selected websites** to enable a site, then reload its tab. A dismissible card appears beside supported signup forms and cookie banners, including dialogs that open after the page loads. Expand the wording to check the source. The site’s buttons remain yours to press.
 
@@ -69,7 +71,7 @@ This is a fictional example you can [try locally](docs/TESTING.md). The extensio
 
 1. **At signup**, read the on-page card or open the toolbar. Check for a selected marketing box. Review eligible links together and open the rest separately.
 2. **At a cookie banner**, review the visible accept, decline and settings wording. Missing explanations are flagged. The extension never clicks a choice or verifies whether tracking stopped.
-3. **In a policy**, check the decision questions and use **View source wording** to inspect each clause. Where separate product sections are detected you can filter the highlights. Select **Review & compare** for the full extracted text. Star topics in Settings to bring them to the top. If detection fails, use **Paste text**.
+3. **In a policy**, look for [plain-language summaries](docs/PLAIN-LANGUAGE.md) marked **In short**. A blue note explains a term alongside the original wording. Use **View source wording** to inspect the passage. Select **Review & compare** for the full extracted text. Star topics in Settings to bring them to the top. If detection fails, use **Paste text**.
 4. **Before leaving**, inspect **Source text**, then **Save copy**. A save records the wording you reviewed. Use **Edit decision** on a saved copy to record your own acceptance, decline, date or choices. These notes are self-reported.
 5. **When terms change**, review the new policy. Policy Memory suggests a previous copy matching site, type and source path fingerprint. For pasted and older copies, choose the baseline manually under **Changes**. Open **Check an update email** and paste the relevant announcement. The extension has no inbox access.
 

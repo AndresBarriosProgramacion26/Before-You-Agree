@@ -9,25 +9,24 @@ $('paste').onclick = () => openReader('paste')
 function showCookies(banner, priorities) {
   const section = el('section')
   section.append(el('h1', byaText('cookieChoices')), el('p', byaText('whatTheBannerSaysTrackingNot')))
-  const first = Policy.clauses(banner.text).find(line => line.length > 24 && !banner.buttons.includes(line))
-  if (first && !/accept|reject|decline|godta|avvis/i.test(first)) section.append(el('blockquote',first))
-  const choices = Policy.cookies(banner.text, banner.buttons)
+  const {choices,purpose} = Policy.cookieSummary(banner)
+  if (purpose) section.append(el('blockquote',purpose))
   for (const choice of choices.slice(0,2)) {
     const card = el('details', null, 'choice')
     const summary = el('summary')
     summary.append(icon(choice.name === 'Accept' ? 'metrics' : 'cookie'),el('strong', choice.button || byaText(choice.name.toLowerCase())))
-    summary.append(el('span', choice.evidence[0] || (choice.button ?
+    summary.append(el('span', choice.plain || choice.evidence[0] || (choice.button ?
       byaText('theEffectOfThisButtonIs') : byaText('noMatchingButtonDetectedHere')), 'excerpt'))
     card.append(summary,el('blockquote', choice.evidence.join('\n') || banner.text || byaText('noTextExtracted')))
     section.append(card)
   }
   if (choices[0].button && !choices[1].button) {
-    section.append(el('p',byaText('noDirectDeclineFoundCheckWhether'), 'warning'))
+    section.append(el('p',byaText('cookieNoReject'), 'warning'))
   }
   const details = el('details', null, 'finding')
   details.append(el('summary',byaText('readBannerText')), el('blockquote',banner.text || byaText('noTextExtracted')))
   const settings = choices[2]
-  if (settings.button) details.append(el('p',settings.button + ' · ' + (settings.evidence[0] || byaText('checkThisControlForMoreChoices'))))
+  if (settings.button) section.append(el('p',settings.button + ' · ' + (settings.evidence[0] || byaText('cookieSettingsGuide'))))
   section.append(details)
   for (const topic of Policy.find(banner.text, priorities)) section.append(finding(topic,true))
   results.append(section)
@@ -40,27 +39,30 @@ async function run() {
   const {priorities = []} = await api.storage.local.get('priorities')
   message('')
   $('site').textContent = page.site
-  if (page.banner) showCookies(page.banner, priorities)
+  if (page.banner && !page.policyDialog) showCookies(page.banner, priorities)
   if (page.document) {
     const section = el('section')
-    const topics = Policy.highlights(page.document.text, priorities,5)
+    const topics = (page.policyDialog ? Policy.dialogHighlights : Policy.highlights)(page.document.text, priorities,5)
     section.append(el('h1', page.document.title), el('p',topics.length ?
       byaText('topicsToCheckInTheVisible') : byaText('noMatchingTopicsReadTheText')))
     for (const topic of topics) {
       const item = el('details',null,'finding')
       const heading = el('summary',topic.name)
-      heading.append(el('span',(topic.scope ? topic.scope+' · ' : '')+topic.summary,'excerpt'))
+      heading.append(highlightText(topic,true))
       item.append(heading,el('blockquote',topic.quote),el('p',topic.help))
       section.append(item)
     }
+    if (page.policyDialog) section.append(el('p',byaText('visitorScope')))
     section.append(action(byaText('reviewCompare'), () => openReader('scan=' + tab.id),'secondary'))
     results.append(section)
   }
+  if (page.banner && page.policyDialog) showCookies(page.banner, priorities)
   if (page.tooLong) results.append(el('p',byaText('documentExceedsScanLimitsPasteA'), 'warning'))
   if (page.notice || page.links.length || page.checkedMarketing) {
     const section = el('section')
     section.append(el('h1',page.signup ? byaText('beforeYouSignUp') : byaText('linkedPolicies')))
     for (const line of Agreements.signup(page)) section.append(el('p',line))
+    if (page.signup && page.links.length) section.append(el('p',byaText('linkedDocumentsHaventBeenRead')))
     const eligible = page.links.filter(l=>Agreements.eligible(l.url,tab.url && new URL(tab.url).origin))
     if (page.signup && eligible.length) {
       section.append(el('p',byaText('reviewRequestsPublicTextFromThis')))
@@ -68,7 +70,7 @@ async function run() {
         try {
           const target = {tabId:tab.id}
           await api.scripting.executeScript({target,func:()=>{ globalThis.byaManual = true }})
-          await api.scripting.executeScript({target,files:['i18n.js','engine.js','scan.js','agreements.js','hints.js']})
+          await api.scripting.executeScript({target,files:['i18n.js','plain.js','engine.js','scan.js','agreements.js','hints.js']})
           const [result] = await api.scripting.executeScript({target,args:[tab.url,page.links],func:(url,links)=>{
             if (location.href !== url || JSON.stringify(scanPage('inline')?.links)!==JSON.stringify(links)) return false
             globalThis.beforeYouAgree()
@@ -98,7 +100,9 @@ async function run() {
       next.focus({preventScroll:true})
       next.scrollIntoView()
     })
-    results.querySelectorAll('.choice')[1].after(jump)
+    const first = results.querySelector('section')
+    if (page.policyDialog) first.querySelector('h1').after(jump)
+    else first.querySelectorAll('.choice')[1].after(jump)
   }
   if (/^https?:/.test(tab.url)) {
     results.append(action(byaText('manageSummariesForThisSite'),()=>openReader('privacy='+tab.id),'text'))

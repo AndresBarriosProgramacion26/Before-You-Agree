@@ -10,7 +10,8 @@ Try a [known failure](docs/ACCURACY.md), [test a user task](docs/RESEARCH.md) or
 2. Read [Architecture](docs/ARCHITECTURE.md) and [Privacy](PRIVACY.md).
 3. Add a failing test or reproducible fictional page. Include a counterexample such as a negation, a new exception or an unrelated checkout form.
 4. Make the smallest change that handles the case. Preserve original words and qualifiers. Do not turn a missing match into reassurance.
-5. Run the [checks](docs/TESTING.md) and describe browser coverage in your pull request.
+5. For summary changes, apply the [summary acceptance criterion](docs/TESTING.md#summary-acceptance-criterion). A person must understand the effect, their options and any uncertainty before expanding the source. Copying the original wording alone fails.
+6. Run the [checks](docs/TESTING.md) and describe browser coverage in your pull request.
 
 Use English in code and shared documentation. Translation-only PRs can edit a single catalog and use the browser guide instead of the code steps above. Include an English explanation for language-specific examples. Keep runtime code dependency-free where practical. Explain the need for new dependencies, site permissions and network access before adding them.
 

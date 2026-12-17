@@ -65,6 +65,8 @@ Bounded token comparison highlights edits for one-to-one clause pairs. Local rul
 
 ## Practical highlights
 
+The [plain-language module](../extension/plain.js) runs locally after ranking and context selection. The browser pages and injected cards load it before the engine. It can replace the display summary for a complete recognized clause or attach a term explanation. The original quote, source offset and topic stay unchanged. Joined passages retain their full wording. Storage and comparisons use the original text. [Examples and limitations](PLAIN-LANGUAGE.md) explain the distinction.
+
 The reader groups questions by recognized section headings. It can flag additional agreements, billing, uptime, data processing, licence restrictions and liability. Some findings paraphrase narrow patterns. Others retain the sentence with a question and a suggested check. Source jumps locate normalized text in the draft. The section filter applies to highlights only. Topic matches, comparisons and saved copies cover the whole supplied document. No linked agreement is presumed to have been reviewed.
 
 ## Changing the rules

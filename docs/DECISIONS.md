@@ -24,3 +24,33 @@ These targets carry no promised release dates. Additional matching rules must pr
 Voluntary support remains optional. Keep individual summaries, evidence, saved history and comparisons free. Evaluate an independent paid service for teams reviewing vendor changes. Start with interviews and a manually prepared comparison of public documents. Look for a named buyer, a recurring review task and a willingness to pay for a pilot before building hosted infrastructure. Keep extension data out of that experiment.
 
 No pricing, private repository, hosted service, outreach campaign or transfer of user information has been approved by this roadmap. Revisit the decision after [testing demand](RESEARCH.md).
+
+## 2026-12-17 · Public policy checks
+
+Keep [live policy checks](PUBLIC-POLICIES.md) opt-in. Record inaccessible pages, partial extraction, topic matches and highlight positions separately. Publish the URLs, short target phrases and results. Keep raw captures out of Git. Run deterministic tests in CI and keep the live study separate from the synthetic benchmark. Select new examples for future evaluations to limit tuning to familiar policies.
+
+## 2026-12-17 · Selecting excerpts
+
+Prefer the policy’s main content over embedded articles. Rank explicit decisions, limits and exceptions ahead of introductory descriptions. Keep user priorities first and retain detailed matches. The [paired comparison](POLICY-COMPARISON.md) exposed a regression when a payment record deadline displaced a no-logging commitment. Preserve the initial failure and the corrected replay separately. Once a sample informs a fix, treat it as development data. Keep marketplace submissions unchanged.
+
+## 2026-12-17 · Context in highlights
+
+Keep directly related actor names, conditions, deadlines and exceptions in source order. When joining passages, display the literal wording with separate localized labels. Keep the labels out of saved evidence and source jumps. Preserve the scope of cookie choices and leave consent to the user. Record [context checks](POLICY-COMPARISON.md#keeping-related-statements-together) separately from ranking results.
+
+## 2026-12-17 · Plain-language explanations
+
+Use local, translated templates for [recognized clauses](PLAIN-LANGUAGE.md). Preserve the actor, degree of permission, time limit and triggering event. When the text supports a term definition alone, show it beside the original statement. Keep linked evidence together, make source wording accessible and measure coverage separately from accuracy. No remote model or new permissions.
+
+## 2026-12-17 · Cookie decisions and policy dialogs
+
+The Condelica report reproduced in isolated Firefox profiles on the public home page with the 0.5.0 and 0.6.0 development scripts. Both repeated a reference to the privacy notice and skipped the optional purposes. The provider’s policy dialog appeared above the banner while the card stayed on the cookie choices.
+
+Lead with the decision supported by visible wording. Keep the site’s button names. Show a supported dialog’s own text first when it opens and restore the banner summary on close. Separate the provider’s visitor examples from client records and from verified activity. A tool named in a policy does not establish that it runs on a particular site. Never operate the site or fetch a policy automatically. Keep the [fictional regression](../tests/fixtures/consent.html) in both browser suites.
+
+## 2026-12-17 · Public listings
+
+Update to [release evidence](#2026-12-16--release-evidence). The maintainer confirmed both stores were live. [Mozilla’s catalog](https://addons.mozilla.org/api/v5/addons/addon/before-you-agree-eriksen-labs/) returned public status for 0.5.0. The [Chrome listing](https://chromewebstore.google.com/detail/before-you-agree/cladbppeohoogdcaongdncmeogofbgfj) displayed version 0.5.0 and Add to Chrome. Link both listings directly. This records the check date. The exact approval times and a fresh signed installation on each browser remain unverified. Keep 0.6.0 in development.
+
+## 2026-12-17 · Summary acceptance criterion
+
+Apply the [three questions](TESTING.md#summary-acceptance-criterion) to signups, cookies, policy highlights and changes. A summary must explain the practical effect, available alternatives or next step, and limits of the evidence. Repeating the source alone fails. Preserve the original for verification. When the answer is missing, make that clear and track the gap. The [cookie dialog failure](#2026-12-17--cookie-decisions-and-policy-dialogs) is a regression case. Browser checks cover specific examples and human review remains necessary.

@@ -4,7 +4,7 @@ globalThis.SiteAccess = (() => {
   const api = globalThis.browser || globalThis.chrome
   const all = ['https://*/*','http://*/*']
   const id = 'policy-hints'
-  const files = ['i18n.js','engine.js','scan.js','agreements.js','hints.js']
+  const files = ['i18n.js','plain.js','engine.js','scan.js','agreements.js','hints.js']
   function site(value) {
     const raw = value.trim()
     if (!raw || /[\s*\\@]/.test(raw) || /^[a-z][\w+.-]*:\/\//i.test(raw) && !/^https?:\/\//i.test(raw)) return ''

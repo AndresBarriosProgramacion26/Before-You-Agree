@@ -197,7 +197,7 @@ function review(doc) {
       const block = el('section',null,'insight')
       const title = el('strong',item.name)
       if (priorities.includes(item.id)) title.append(el('span',byaText('priority'),'badge'))
-      block.append(title,el('p',item.summary),el('small',item.help))
+      block.append(title,highlightText(item),el('small',item.help))
       section.append(block)
       block.append(action(byaText('viewSourceWording'),()=>{
         panel('full')
@@ -209,7 +209,8 @@ function review(doc) {
           compact += /\s/.test(token[0]) ? ' ' : token[0]
         }
         offsets.push(text.length)
-        const pos = compact.indexOf(item.quote)
+        const expected = item.sourceOffset + compact.length - compact.trimStart().length
+        const pos = compact.startsWith(item.quote,expected) ? expected : compact.indexOf(item.quote)
         if (pos < 0) return
         const start = offsets[pos], end = offsets[pos+item.quote.length]
         const mark = el('mark',text.slice(start,end))
@@ -276,7 +277,7 @@ async function loadBundle(ref,ticket) {
   for (const doc of docs) {
     const card = el('section',null,'card')
     card.append(el('h2',doc.title),el('small',doc.site+' · '+kindName(doc.kind)+' · '+dateLabel(doc.time)))
-    for (const item of Policy.highlights(doc.text,priorities)) card.append(el('strong',item.name),el('p',item.summary))
+    for (const item of Policy.highlights(doc.text,priorities)) card.append(el('strong',item.name),highlightText(item))
     const source = el('details')
     source.append(el('summary',byaText('sourceText')),el('p',doc.text,'bundle-text'))
     card.append(source,action(byaText('reviewCompareIndividually'),()=>review(doc),'secondary'))
