@@ -1241,6 +1241,45 @@
   "plainFramework": {
     "message": "Du kan ha mulighet til å få klagen avgjort av en voldgiftsdommer. Data Privacy Framework stiller vilkår, og avgjørelsen er bindende."
   },
+  "cookieExperienceTraffic": {
+    "message": "Tillater valgfrie informasjonskapsler for å måle trafikk og forbedre brukeropplevelsen. Nødvendige informasjonskapsler kommer i tillegg."
+  },
+  "cookieTraffic": {
+    "message": "Tillater valgfrie informasjonskapsler for å måle trafikk."
+  },
+  "cookieSettingsGuide": {
+    "message": "Se om du kan velge bare nødvendige informasjonskapsler her."
+  },
+  "cookieNoReject": {
+    "message": "Fant ingen knapp for å avvise direkte."
+  },
+  "visitorExamples": {
+    "message": "Erklæringen nevner blant annet disse opplysningene om besøkende – $1."
+  },
+  "visitorScope": {
+    "message": "Dette står i erklæringen. Det viser ikke hvilke verktøy som kjører her eller hva samtykket aktiverer."
+  },
+  "visitorIp": {
+    "message": "IP-adresse"
+  },
+  "visitorDevice": {
+    "message": "enhetsinformasjon"
+  },
+  "visitorPages": {
+    "message": "viste sider"
+  },
+  "visitorClicks": {
+    "message": "klikk"
+  },
+  "visitorScrolls": {
+    "message": "rulling"
+  },
+  "visitorForms": {
+    "message": "innsending av skjemaer"
+  },
+  "policyTools": {
+    "message": "Erklæringen nevner $1."
+  },
   "linkedContext": {
     "message": "Sammenheng"
   },

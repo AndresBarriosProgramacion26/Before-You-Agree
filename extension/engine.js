@@ -161,7 +161,7 @@ globalThis.Policy = (() => {
       if (settings.test(s)) return 'Settings'
       if (accept.test(s)) return 'Accept'
     }
-    return ['Accept','Decline','Settings'].map(name => {
+    const choices = ['Accept','Decline','Settings'].map(name => {
       const evidence = []
       for (const [i,line] of lines.entries()) {
         if (buttons.includes(line) || choice(line)!==name || line.length<=20) continue
@@ -177,6 +177,31 @@ globalThis.Policy = (() => {
       const plain = button && evidence.length===1 ? PlainLanguage.cookie(name,button,evidence[0]) : undefined
       return {name, button, evidence, plain}
     })
+    // An "accept all" sentence can just point back to the policy. Look at
+    // the consent sentence before it, without assigning it to other buttons.
+    const yes = choices[0]
+    if (/^(?:accept all|godta alle)$/i.test(yes.button) && !yes.plain) {
+      const explanation = PlainLanguage.optionalCookies(lines.filter(s=>!buttons.includes(s)),yes.evidence)
+      if (explanation) {
+        yes.plain = explanation.summary
+        yes.evidence.unshift(explanation.source)
+      }
+    }
+    return choices
+  }
+
+  function cookieSummary({text,buttons}) {
+    const choices = cookies(text,buttons)
+    const all = clauses(text)
+    const lines = all.filter(s=>s.length>22 && !buttons.includes(s) &&
+      !choices.some(c=>c.evidence.some(q=>q.includes(s))))
+    const purpose = lines.find(s=>/with (?:your )?consent|med (?:ditt )?samtykke|optional cookies|valgfrie informasjonskapsler/i.test(s)) ||
+      lines.find(s=>/analytics|analysere|analy[sz]e traffic|advertising|markedsføring|personaliz|statistikk/i.test(s)) || lines[0]
+    if (!purpose || choices[0].plain && choices[0].evidence.length>1) return {choices}
+    const next = all[all.indexOf(purpose)+1]
+    const linked = next && !buttons.includes(next) && !choices.some(c=>c.evidence.includes(next)) &&
+      (contrast.test(next) || qualification.test(next))
+    return {choices,purpose:linked ? purpose+' '+next : purpose}
   }
 
   // Restrict paraphrases to short, unambiguous constructions. All other
@@ -383,6 +408,44 @@ globalThis.Policy = (() => {
     return result.slice(0,limit).map(item=>PlainLanguage.present(withContext(item,lines,offsets)))
   }
 
+  // Keep visitor examples attached to their heading. A provider's separate
+  // client records don't describe what a shop visitor supplies.
+  function dialogHighlights(text, priorities = [], limit = 3) {
+    const lines = clauses(text)
+    const i = lines.findIndex(s=>/^(?:website )?visitor data(?: \(collected by our clients['’] websites\))?:$/i.test(s))
+    if (i<0) return highlights(text, priorities, limit)
+    // A detached "we delete it" can refer to an unrelated service or
+    // request. Don't imply that "it" refers to the visitor data above.
+    const items = highlights(text, priorities, limit+3).filter(item=>
+      item.parts || !/\b(?:it|them|this information|these data)\b/i.test(item.quote)).slice(0,limit)
+    const [heading,technical,usage] = lines.slice(i,i+3)
+    const info = /^technical information: ([a-z ,]+)\.?$/i.exec(technical)
+    const activity = /^usage data: how visitors interact \(([a-z ,]+)\)\.?$/i.exec(usage)
+    if (!info || !activity) return items
+    const labels = new Map([
+      ['ip address','visitorIp'],['device info','visitorDevice'],['device information','visitorDevice'],
+      ['pages viewed','visitorPages'],['clicks','visitorClicks'],['scrolls','visitorScrolls'],['form submissions','visitorForms']
+    ])
+    const values = [info[1],activity[1]].flatMap(s=>s.toLowerCase().split(/, */))
+    const examples = values.filter(v=>labels.has(v)).map(v=>byaText(labels.get(v)))
+    if (!examples.length || values.some(v=>/\b(?:not|except|never|excluding|unless|only|without)\b/i.test(v))) return items
+    const visitor = {id:'collection',name:byaText('informationCollected'),plain:true,
+      summary:byaText('visitorExamples',examples.join(', ')),quote:[heading,technical,usage].join('\n'),help:byaText('visitorScope')}
+    const result = [visitor]
+    const tracking = lines[i+3]
+    if (/^data collected by tracking: (?:cookies, web beacons, etc\., )?including data from:$/i.test(tracking)) {
+      const tools = []
+      for (const name of lines.slice(i+4,i+16)) {
+        if (!/^[A-Z][\w.-]*(?: [A-Z][\w.-]*){0,4}$/.test(name) || name.length>70) break
+        tools.push(name)
+        if (tools.length===3) break
+      }
+      if (tools.length) result.push({id:'metrics',name:byaText('analytics'),plain:true,
+        summary:byaText('policyTools',tools.join(', ')),quote:[tracking,...tools].join('\n'),help:byaText('visitorScope')})
+    }
+    return [...result,...items.filter(item=>!result.some(r=>r.id===item.id))].slice(0,limit)
+  }
+
   function metadata(text) {
     const date = /^(?:\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{4}|[a-z]{3,9} \d{1,2},? \d{4}|\d{1,2} [a-z]{3,9} \d{4})\b/i
     const data = {}
@@ -469,5 +532,5 @@ globalThis.Policy = (() => {
     return byaText('wordingChanged')
   }
 
-  return { topics, clauses, find, diff, cookies, changeSummary, takeaway, highlights, metadata, words, announcement, limit: 300000 }
+  return { topics, clauses, find, diff, cookies, cookieSummary, changeSummary, takeaway, highlights, dialogHighlights, metadata, words, announcement, limit: 300000 }
 })()

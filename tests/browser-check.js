@@ -202,6 +202,33 @@ async function run() {
   await inspect(()=>document.querySelector('#cookies button').click())
   await wait(850)
   assert(!await inspect(()=>globalThis.testCard.host.isConnected),'stale card')
+  await api.tabs.update(tab.id,{url:fixture+'consent.html'})
+  await wait(1250)
+  const visibleCard = () => inspect(()=>globalThis.testCard?.querySelector('article')?.innerText)
+  const decision = await visibleCard()
+  assert(decision?.includes('Godta alle · Allows optional cookies to measure site traffic') &&
+    decision.includes('Innstillinger · Look here') && decision.includes('No direct reject') &&
+    !decision.includes('Privacy Policy for') && !decision.includes('Innstillinger Godta alle'), 'consent before click: '+decision)
+  assert(await inspect(()=>document.querySelector('#policy').hidden &&
+    !document.querySelector('[data-clicked]') && !performance.getEntriesByType('resource').some(e=>/fetch|xmlhttprequest/.test(e.initiatorType))), 'automatic interaction')
+  await inspect(()=>document.querySelector('#open').click())
+  await wait(850)
+  assert((await visibleCard()).startsWith('Privacy Policy for Fieldnotes'), 'banner masked policy')
+  await wait(1250)
+  const expanded = await visibleCard()
+  assert(expanded.includes('IP address') && expanded.includes('form submissions') &&
+    expanded.includes('Sample Pixel') && expanded.includes('Godta alle') &&
+    !/Business address|advertisers|30 days|never-include/.test(expanded), 'visitor context: '+expanded)
+  await load('popup.html')
+  await until(()=>get('results')?.querySelector('.choice'), 'combined popup')
+  assert(get('results').querySelector('h1').textContent==='Privacy Policy for Fieldnotes' &&
+    get('results').textContent.includes('form submissions') &&
+    get('results').querySelector('.choice summary').textContent.includes('measure site traffic'), 'popup context')
+  const doc = await inspect(()=>scanPage().document)
+  assert(doc.text.includes('Business address') && !/Unrelated catalog|Godta alle|advertisers|never-include/.test(doc.text),'policy isolation')
+  await inspect(()=>document.querySelector('#close').click())
+  await wait(850)
+  assert(await visibleCard()===decision, 'cookie decision after policy closed')
   await api.tabs.update(tab.id,{url:fixture+'policy.html'})
   await wait(1200)
   assert(await inspect(()=>globalThis.testCard?.querySelector('article').textContent.includes('30 days')), 'automatic policy')

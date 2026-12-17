@@ -83,7 +83,7 @@
       'article{max-height: min(58vh,500px);overflow:auto;padding:0 16px 15px;overscroll-behavior:contain}h2{font-size:18px;line-height:1.25;margin:14px 0 9px;letter-spacing:-.4px}',
       'p,details{margin:8px 0}small{display:block;font-size:12px;color:#526378;margin:8px 0 3px}summary{color:#1958ad;cursor:pointer;font-weight:600}',
       'button{cursor:pointer;color:#fff;background:#195bc4;padding:9px 11px;border-radius:10px;border:0;font-size:13px;line-height:1.4;font-family:inherit;font-weight:600}button:disabled{opacity:.7}button:hover{filter:brightness(.92)}header button{background:none;color:inherit;padding:3px;font-size:12px}header button:last-child{font-size:20px;line-height:1}button:focus-visible,summary:focus-visible{outline:2px solid #113a73;outline-offset:2px}',
-      'details p{white-space:pre-line}hr{border:0;border-top:1px solid #dce3ef;margin:14px 0}'
+      'details p{white-space:pre-line}summary>small:first-child{display:inline-block;margin:0 6px 0 0}hr{border:0;border-top:1px solid #dce3ef;margin:14px 0}'
     ].join('')))
     const section = node('section','')
     section.setAttribute('aria-label','Before You Agree')
@@ -100,19 +100,28 @@
     const dialog = anchor?.closest('dialog:modal')
     ;(dialog || document.documentElement).append(host)
     resize.observe(host)
+    if (page.policyDialog || page.policy && !page.banner) {
+      const doc = page.policyDialog ? page.document : scanPage()?.document
+      body.append(node('h2',doc?.title || byaText('policyFound')))
+      const items = doc && (page.policyDialog ? Policy.dialogHighlights(doc.text) : Policy.highlights(doc.text))
+      if (items?.length) {
+        for (const item of items) showHighlight(body,item)
+      } else body.append(node('p',byaText('noClearHighlightsCheckTheOriginal')))
+      body.append(node('small',byaText(page.policyDialog ? 'visitorScope' : 'visibleWordingOnlyUseTheToolbar')))
+      if (page.banner) body.append(node('hr',''))
+    }
     if (page.banner) {
-      const {text,buttons} = page.banner
+      const {text} = page.banner
       body.append(node('h2',byaText('cookieChoices')))
-      const choices = Policy.cookies(text,buttons)
-      const purpose = Policy.clauses(text).find(s => s.length > 22 && !buttons.includes(s) && !choices.some(c=>c.evidence.some(q=>q.includes(s))))
+      const {choices,purpose} = Policy.cookieSummary(page.banner)
       if (purpose) body.append(node('p',purpose))
       for (const c of choices) {
         if (!c.button) continue
         const p = node('p','')
-        p.append(node('b',c.button+' · '), c.plain || c.evidence[0] || (c.name === 'Settings' ? byaText('checkForIndividualControls') : byaText('effectUnclearFromThisBanner')))
+        p.append(node('b',c.button+' · '), c.plain || c.evidence[0] || (c.name === 'Settings' ? byaText('cookieSettingsGuide') : byaText('effectUnclearFromThisBanner')))
         body.append(p)
       }
-      if (!choices[1].button) body.append(node('p',byaText('noDirectDeclineDetectedCheckThe')))
+      if (!choices[1].button) body.append(node('p',byaText('cookieNoReject')))
       body.append(node('small',byaText('bannerWordingOnlyTrackingIsntVerified')))
       evidence(body,byaText('bannerText'),text)
     }
@@ -134,14 +143,6 @@
           body.append(review)
         }
       }
-    } else if (page.policy && !page.banner) {
-      const doc = scanPage()?.document
-      body.append(node('h2',doc?.title || byaText('policyFound')))
-      const items = doc && Policy.highlights(doc.text)
-      if (items?.length) {
-        for (const item of items) showHighlight(body,item)
-      } else body.append(node('p',byaText('noClearHighlightsCheckTheOriginal')))
-      body.append(node('small',byaText('visibleWordingOnlyUseTheToolbar')))
     }
     fold(false)
   }
@@ -157,7 +158,7 @@
     const details = node('details','')
     const summary = node('summary',prefix)
     if (item.explanation) summary.append(node('small',item.explanation))
-    if (item.plain) summary.append(node('small',byaText('plainLabel')))
+    if (item.plain) summary.append(node('small',byaText('plainLabel')),' ')
     if (!item.parts) summary.append(item.summary)
     for (const part of item.parts || []) {
       if (part.label) summary.append(node('small',byaText(part.label)))
@@ -225,7 +226,7 @@
       clear()
       return
     }
-    const key = JSON.stringify([page.banner,page.notice,page.links,page.checkedMarketing,page.policy,page.policyIdentity])
+    const key = JSON.stringify([page.banner,page.notice,page.links,page.checkedMarketing,page.policy,page.policyIdentity,page.document?.text])
     if (!force && key === dismissed) return
     if (!force && key === previous && host?.isConnected && page.anchor === anchor) {
       place()

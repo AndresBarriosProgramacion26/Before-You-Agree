@@ -40,3 +40,13 @@ Keep directly related actor names, conditions, deadlines and exceptions in sourc
 ## 2026-12-17 · Plain-language explanations
 
 Use local, translated templates for [recognized clauses](PLAIN-LANGUAGE.md). Preserve the actor, degree of permission, time limit and triggering event. When the text supports a term definition alone, show it beside the original statement. Keep linked evidence together, make source wording accessible and measure coverage separately from accuracy. No remote model or new permissions.
+
+## 2026-12-17 · Cookie decisions and policy dialogs
+
+The Condelica report reproduced in isolated Firefox profiles on the public home page with the 0.5.0 and 0.6.0 development scripts. Both repeated a reference to the privacy notice and skipped the optional purposes. The provider’s policy dialog appeared above the banner while the card stayed on the cookie choices.
+
+Lead with the decision supported by visible wording. Keep the site’s button names. Show a supported dialog’s own text first when it opens and restore the banner summary on close. Separate the provider’s visitor examples from client records and from verified activity. A tool named in a policy does not establish that it runs on a particular site. Never operate the site or fetch a policy automatically. Keep the [fictional regression](../tests/fixtures/consent.html) in both browser suites.
+
+## 2026-12-17 · Public listings
+
+Update to [release evidence](#2026-12-16--release-evidence). The maintainer confirmed both stores were live. [Mozilla’s catalog](https://addons.mozilla.org/api/v5/addons/addon/before-you-agree-eriksen-labs/) returned public status for 0.5.0. The [Chrome listing](https://chromewebstore.google.com/detail/before-you-agree/cladbppeohoogdcaongdncmeogofbgfj) displayed version 0.5.0 and Add to Chrome. Link both listings directly. This records the check date. The exact approval times and a fresh signed installation on each browser remain unverified. Keep 0.6.0 in development.

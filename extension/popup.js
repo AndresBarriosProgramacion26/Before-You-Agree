@@ -9,9 +9,8 @@ $('paste').onclick = () => openReader('paste')
 function showCookies(banner, priorities) {
   const section = el('section')
   section.append(el('h1', byaText('cookieChoices')), el('p', byaText('whatTheBannerSaysTrackingNot')))
-  const first = Policy.clauses(banner.text).find(line => line.length > 24 && !banner.buttons.includes(line))
-  if (first && !/accept|reject|decline|godta|avvis/i.test(first)) section.append(el('blockquote',first))
-  const choices = Policy.cookies(banner.text, banner.buttons)
+  const {choices,purpose} = Policy.cookieSummary(banner)
+  if (purpose) section.append(el('blockquote',purpose))
   for (const choice of choices.slice(0,2)) {
     const card = el('details', null, 'choice')
     const summary = el('summary')
@@ -22,12 +21,12 @@ function showCookies(banner, priorities) {
     section.append(card)
   }
   if (choices[0].button && !choices[1].button) {
-    section.append(el('p',byaText('noDirectDeclineFoundCheckWhether'), 'warning'))
+    section.append(el('p',byaText('cookieNoReject'), 'warning'))
   }
   const details = el('details', null, 'finding')
   details.append(el('summary',byaText('readBannerText')), el('blockquote',banner.text || byaText('noTextExtracted')))
   const settings = choices[2]
-  if (settings.button) details.append(el('p',settings.button + ' · ' + (settings.evidence[0] || byaText('checkThisControlForMoreChoices'))))
+  if (settings.button) section.append(el('p',settings.button + ' · ' + (settings.evidence[0] || byaText('cookieSettingsGuide'))))
   section.append(details)
   for (const topic of Policy.find(banner.text, priorities)) section.append(finding(topic,true))
   results.append(section)
@@ -40,10 +39,10 @@ async function run() {
   const {priorities = []} = await api.storage.local.get('priorities')
   message('')
   $('site').textContent = page.site
-  if (page.banner) showCookies(page.banner, priorities)
+  if (page.banner && !page.policyDialog) showCookies(page.banner, priorities)
   if (page.document) {
     const section = el('section')
-    const topics = Policy.highlights(page.document.text, priorities,5)
+    const topics = (page.policyDialog ? Policy.dialogHighlights : Policy.highlights)(page.document.text, priorities,5)
     section.append(el('h1', page.document.title), el('p',topics.length ?
       byaText('topicsToCheckInTheVisible') : byaText('noMatchingTopicsReadTheText')))
     for (const topic of topics) {
@@ -53,9 +52,11 @@ async function run() {
       item.append(heading,el('blockquote',topic.quote),el('p',topic.help))
       section.append(item)
     }
+    if (page.policyDialog) section.append(el('p',byaText('visitorScope')))
     section.append(action(byaText('reviewCompare'), () => openReader('scan=' + tab.id),'secondary'))
     results.append(section)
   }
+  if (page.banner && page.policyDialog) showCookies(page.banner, priorities)
   if (page.tooLong) results.append(el('p',byaText('documentExceedsScanLimitsPasteA'), 'warning'))
   if (page.notice || page.links.length || page.checkedMarketing) {
     const section = el('section')

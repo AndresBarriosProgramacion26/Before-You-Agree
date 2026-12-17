@@ -28,8 +28,9 @@ python -m http.server 8000 --bind 127.0.0.1 --directory tests/fixtures
 
 6. In **Privacy → Selected websites**, enter `http://127.0.0.1:8000`. Check that the scope is HTTP on this host, including other ports. Request access. Visit http://127.0.0.1:8000/inline.html and wait for the registration dialog. Check the age and marketing statements. Select **Review 2 linked agreements**, inspect both sources, then try **Save reviewed copies**. Use **Show cookie banner** to test the same card with different controls. Confirm no signup or cookie selection occurs automatically.
 
-7. Revoke the grant and reload. Automatic cards should stop. Open the toolbar to review the current page. Preview Everywhere without approving it. Check that the current access badge still says On demand.
-8. Paste fictional licence text with separate headings such as “Cloud app · Billing” and “Free scanner · Liability”. Check the section filter and source jumps. Third-party component headings alone should never yield data sharing.
+7. Open http://127.0.0.1:8000/consent.html with the same grant. Before clicking anything, check that **Godta alle** explains optional traffic measurement and site improvements. **Innstillinger** should suggest checking for necessary-only controls. Open **Personvernerklæring**. The dialog should lead the card, then update as visitor examples load. Check the original wording and the toolbar popup. Close the dialog and confirm the cookie explanation returns.
+8. Revoke the grant and reload. Automatic cards should stop. Open the toolbar to review the current page. Preview Everywhere without approving it. Check that the current access badge still says On demand.
+9. Paste fictional licence text with separate headings such as “Cloud app · Billing” and “Free scanner · Liability”. Check the section filter and source jumps. Third-party component headings alone should never yield data sharing.
 
 ## Optional browser integration tests
 

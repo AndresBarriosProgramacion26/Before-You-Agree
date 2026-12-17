@@ -9,11 +9,11 @@
 [![Privacy notice](https://img.shields.io/badge/privacy-local%20analysis-146958)](PRIVACY.md)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/endoftheend)
 
-[Install](#install-a-development-build) · [Try the demo](docs/TESTING.md) · [Permissions](docs/ARCHITECTURE.md#permissions) · [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Roadmap](docs/ROADMAP.md) · [Contribute](CONTRIBUTING.md)
+[Development build](#install-a-development-build) · [Try the demo](docs/TESTING.md) · [Permissions](docs/ARCHITECTURE.md#permissions) · [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Roadmap](docs/ROADMAP.md) · [Contribute](CONTRIBUTING.md)
 
 A desktop Firefox and Chrome extension for privacy policies, cookie notices and terms of service. No account, tracking or remote AI.
 
-**Store status checked December 16, 2026.** Version 0.5.0 was submitted to Firefox Add-ons and the Chrome Web Store on December 14. Both reviews are pending confirmation. We’ll add installation links as publication is verified for each browser. The 0.6.0 development build below is separate from the submitted version.
+**Install 0.5.0** from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/before-you-agree-eriksen-labs/) or the [Chrome Web Store](https://chromewebstore.google.com/detail/before-you-agree/cladbppeohoogdcaongdncmeogofbgfj). Both listings were checked on December 17, 2026. The 0.6.0 development build includes changes that have yet to reach the stores.
 
 [Release notes](CHANGELOG.md) · [Synthetic checks](docs/ACCURACY.md) · [Public policy results](docs/POLICY-COMPARISON.md) · [Help test the extension](docs/RESEARCH.md) · [Decision log](docs/DECISIONS.md)
 

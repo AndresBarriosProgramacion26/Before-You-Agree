@@ -110,5 +110,21 @@ globalThis.PlainLanguage = (() => {
       return byaText('plainRejectOptional')
   }
 
-  return {present,cookie}
+  // Only rewrite a whole consent statement. Other purposes, qualifications
+  // and negations stay in the source wording.
+  function optionalCookies(lines, evidence) {
+    const referral = /^(?:ved å (?:klikke|velge) «godta alle» godtar du at (?:nettsiden|nettstedet) bruker informasjonskapsler slik det er beskrevet i vår personvernerklæring|by (?:clicking|selecting) [“"]?accept all[”"]?,? you agree to (?:use cookies|the use of cookies) as described in our privacy policy)\.?$/iu
+    if (evidence.length && (evidence.length!==1 || lines.at(-1)!==evidence[0] || !referral.test(evidence[0]))) return
+    const index = lines.length - 1 - evidence.length
+    const source = lines[index]
+    const intro = /^(?:vi bruker nødvendige informasjonskapsler for at (?:nettsiden|nettstedet) skal fungere|we use (?:necessary|essential) cookies (?:to make (?:the |this |our )?(?:site|website) work|for (?:the |this |our )?(?:site|website) to function)|cookies?|informasjonskapsler|cookie settings)\.?$/i
+    if (!source || !lines.slice(0,index).every(s=>intro.test(s))) return
+    const nb = /^med ditt samtykke kan vi (?:også )?bruke (?:andre|valgfrie) informasjonskapsler for å (?:forbedre brukeropplevelsen og )?analysere trafikken(?: på (?:nettsiden|nettstedet))?\.?$/iu
+    const en = /^with your consent,? we (?:may|can) (?:also )?use (?:other|optional|additional) cookies to (?:improve (?:the |your )?user experience and )?analy[sz]e (?:website |site )?traffic(?: on (?:our|this|the) (?:website|site))?\.?$/iu
+    if (nb.test(source) || en.test(source)) {
+      return {source,summary:byaText(/forbedre|improve/i.test(source) ? 'cookieExperienceTraffic' : 'cookieTraffic')}
+    }
+  }
+
+  return {present,cookie,optionalCookies}
 })()

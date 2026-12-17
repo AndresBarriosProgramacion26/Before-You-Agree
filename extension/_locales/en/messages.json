@@ -1655,6 +1655,58 @@
     "message": "You might be able to have an arbitrator decide your complaint. The Data Privacy Framework sets conditions, and the decision is binding.",
     "description": "Local reading aid for a matched passage."
   },
+  "cookieExperienceTraffic": {
+    "message": "Allows optional cookies to measure site traffic and improve your experience. Necessary cookies are separate.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "cookieTraffic": {
+    "message": "Allows optional cookies to measure site traffic.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "cookieSettingsGuide": {
+    "message": "Look here to see if you can keep only necessary cookies.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "cookieNoReject": {
+    "message": "No direct reject button found.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "visitorExamples": {
+    "message": "Examples of visitor data include $1.",
+    "description": "Keep $1 for a list of data types from the visitor section."
+  },
+  "visitorScope": {
+    "message": "This describes the policy. It doesn’t establish which tools run here or what accepting cookies activates.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "visitorIp": {
+    "message": "IP address",
+    "description": "Local reading aid for a matched passage."
+  },
+  "visitorDevice": {
+    "message": "device information",
+    "description": "Local reading aid for a matched passage."
+  },
+  "visitorPages": {
+    "message": "pages viewed",
+    "description": "Local reading aid for a matched passage."
+  },
+  "visitorClicks": {
+    "message": "clicks",
+    "description": "Local reading aid for a matched passage."
+  },
+  "visitorScrolls": {
+    "message": "scrolling",
+    "description": "Local reading aid for a matched passage."
+  },
+  "visitorForms": {
+    "message": "form submissions",
+    "description": "Local reading aid for a matched passage."
+  },
+  "policyTools": {
+    "message": "The policy mentions $1.",
+    "description": "Keep $1 for names mentioned in the tracking section."
+  },
   "linkedContext": {
     "message": "Context",
     "description": "Label for source wording directly before a highlight."
