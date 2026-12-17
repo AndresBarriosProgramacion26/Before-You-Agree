@@ -4,6 +4,17 @@ const {test} = require('node:test')
 const assert = require('node:assert/strict')
 const topics = s => Policy.find(s).map(t=>t.id)
 
+test('keep explicit no-storage statements and concrete limits ahead of boilerplate',()=>{
+  const broad = 'We retain your data for as long as necessary.'
+  const never = 'We never store device activity logs.'
+  const timed = 'We retain identifiers for at most seven (7) days, unless required by law.'
+  assert.equal(Policy.highlights(broad+' '+never+' '+timed)[0].quote,never)
+  assert.equal(Policy.highlights(broad+' '+timed)[0].quote,timed)
+  const until = 'Session tokens are deleted when you close the browser.'
+  assert.equal(Policy.highlights(broad+' '+until)[0].quote,until)
+  assert.deepEqual(topics('We never store goods in this building.'),[])
+})
+
 test('rights surviving deletion differ from retention and personal access rights',()=>{
   const line = 'Utgiveren beholder disse rettighetene etter at innlegget er slettet.'
   assert.deepEqual(topics(line), ['rights'])

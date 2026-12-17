@@ -38,13 +38,15 @@ globalThis.Policy = (() => {
   // Quote the actor's words without inferring that a transfer took place.
   const partnerUse = /\b(?:partners|affiliates|advertisers)\s+(?:(?:may|can|will|also|independently|not|do)\s+){0,4}(?:use|process)\s+(?:your |those |personal |account )?(?:data|information|uploads|content)\b|partnere (?:kan |vil )?(?:bruke|behandle) (?:dine |person)?opplysninger|partnere (?:kan |vil )?bruke opplysningene dine/i
   const backupPeriod = /\b(?:keep|store|retain)\b.{0,60}\b(?:backups?|logs?|records?|messages?)\b.{0,35}\bfor\b|\b(?:backups?|logs?|records?) (?:are |is )?(?:kept|stored) for\b/i
+  const noStorage = /\b(?:never|not|don['’]t|won['’]t) (?:store|keep|retain|log)\b.{0,60}\b(?:logs?|history|metadata|data|activity|messages?|records?|addresses?)\b/i
+  const storageLimit = /(?:\b(?:within|for|after|up to|no more than|at most)\b.{0,26}\b\d+\)? (?:hours?|days?|months?|years?)\b|\bdeleted (?:once|when|as soon as)\b)/i
   const deadline = /\bcancel(?:lation)?\b.{0,65}\b(?:before|deadline|hours?|days?|weeks?)\b|\bsi opp\b.{0,55}\b(?:før|senest|innen)\b/iu
   const lastingRights = /(?:beholder|har fortsatt) (?:disse |alle )?rettighetene|rettighetene.{0,45}etter (?:slett|opphør)|(?:retain|keep)s? (?:all |the |these |your )?(?:ownership|content|licen[cs]e) rights?\b/i
   const safeguard = /(?:technical|organizational|organisational|security) (?:and (?:organi[sz]ational|technical) )?(?:measures|safeguards)|(?:keep|keeping) (?:your |personal )?(?:data|information) (?:safe|secure)/i
   const extraPatterns = {
     ai:/\b(?:improv\w*|train\w*|develop\w*)\b.{0,60}\blanguage models?\b/i,
     sharing:[partnerUse, /\bthird part(?:y|ies)\b.{0,55}\b(?:data|information)\b.{0,65}\bshare it\b|\bshare your payment credentials?\b/i],
-    retention:backupPeriod, rights:lastingRights, security:safeguard,
+    retention:[backupPeriod,noStorage], rights:lastingRights, security:safeguard,
     billing:[deadline, /\b(?:plan|subscription|trial) rolls? over (?:every|each|automatically)|\bpayments? recur(?:s|ring)?\b/i]
   }
   for (const topic of topics) {
@@ -267,7 +269,7 @@ globalThis.Policy = (() => {
   const evidence = {
     sharing:/\b(?:sell(?:ing)?|sold|refuse to share|share anonymous|disclose your|share your|share personal)\b|deler (?:dine|person)|selger (?:aldri |ikke )?data/i,
     ai:/\btrain(?:ing)?\b|language models?|trene|modelltrening/i,
-    retention:/\b(?:within|for|after|up to) \d+ (?:hours?|days?|months?|years?)\b|as long as (?:necessary|needed)|(?:delete|retain).{0,80}(?:obligations|legal claims)|(?:\d+|to|tre|seks|tolv) (?:dager|timer|år|måneder)/i,
+    retention:/as long as (?:necessary|needed)|(?:delete|retain).{0,80}(?:obligations|legal claims)|(?:\d+|to|tre|seks|tolv) (?:dager|timer|år|måneder)/i,
     rights:lastingRights,
     billing:/renew|recur|rolls? over|forny|before.{0,30}charge/i,
     choices:/withdraw (?:your )?consent|opt.out of|trekke tilbake samtykke/i,
@@ -284,7 +286,7 @@ globalThis.Policy = (() => {
     if (/\b(?:this|our) (?:overall )?(?:privacy )?(?:policy|notice|statement)\b.{0,70}\b(?:explains|describes|sets out|covers)\b/i.test(quote)) return 1
     if (id==='sharing' && /\b(?:sell(?:ing)?|sold|refuse to share|do not share|never share|selger ikke)\b/i.test(quote) &&
         /\b(?:we|our partners|will|never|not|don.t|vi)\b/i.test(quote)) return 4
-    if (id==='retention' && /(?:keep|retain|store).{0,70}as long as (?:necessary|needed)/i.test(quote)) return 4
+    if (id==='retention' && (noStorage.test(quote) || storageLimit.test(quote))) return 4
     if (evidence[id]?.test(quote)) return 3
     return sentence && action ? 2 : 1
   }

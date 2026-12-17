@@ -1,7 +1,7 @@
 // Self-contained for scripting.executeScript. No cookies, form values or page HTML.
 globalThis.scanPage = function scanPage(probe = false) {
   if (!/^https?:$/.test(location.protocol) || document.designMode === 'on') return null
-  const legal = /^terms$|\beula\b|end[- ]user (?:licen[cs]e )?agreement|privacy (?:notice|policy|statement)|terms (?:and conditions|of (?:use|service|sale))|terms & conditions|cookie policy|(?:user|membership|service|registration|subscriber|license) agreement|conditions of use|legal notice|personvern|brukervilkår|tjenestevilkår|informasjonskapsler/i
+  const legal = /^terms$|\beula\b|end[- ]user (?:licen[cs]e )?agreement|privacy (?:(?:and |& )?legal )?(?:notice|policy|statement)|terms (?:and conditions|of (?:use|service|sale))|terms & conditions|cookie policy|(?:user|membership|service|registration|subscriber|license) agreement|conditions of use|legal notice|personvern|brukervilkår|tjenestevilkår|informasjonskapsler/i
   const cookie = /cookies?|informasjonskapsler|samtykke|consent preferences/i
   const excluded = 'input,textarea,select,script,style,noscript,template,[hidden],[aria-hidden="true"],[contenteditable]:not([contenteditable="false"]),[role="textbox"],[role="log"]'
   const visible = el => el.getClientRects().length && !el.closest(excluded) &&
