@@ -98,3 +98,22 @@ test('preserve a starred billing classification in Policy Memory price changes',
   assert.deepEqual(result.after,[to])
   assert.match(Policy.changeSummary(result),/Amount changed from \$9\.99 to \$12\.99/)
 })
+
+test('recognize fee amounts separated from the charge verb by fee wording',()=>{
+  for(const text of [
+    "We charge a processing fee of $10.",
+    "You will be charged a monthly fee of $15.",
+    "We charge you an annual service fee of USD 25.",
+    "We charge a fee of 15 euros.",
+    "Users are charged a one-time setup fee of €8."
+  ]) {
+    assert.equal(Policy.highlights(text).find(item=>item.id==='billing')?.quote,text,text)
+  }
+  for(const text of [
+    "Your battery will be charged automatically every month.",
+    "The cells hold an electric charge.",
+    "You were charged with a crime and paid a fee of $10.",
+    "The device charges overnight. A setup fee of $10 applies.",
+    "The battery can be charged with a power bank."
+  ]) assert.ok(!Policy.find(text).some(item=>item.id==='billing'),text)
+})
