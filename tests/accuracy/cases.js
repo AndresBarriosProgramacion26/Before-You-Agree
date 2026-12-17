@@ -69,7 +69,12 @@ for (const text of [
   'The replacement is available at no extra charge.', 'A late charge of $5 applies.',
   'We will charge you $9.99 per month.', 'Your card will be charged automatically every month.',
   'We charge a 3% processing fee.', 'Additional charges may apply for international calls.',
-  'You will not be charged unless you upgrade.'
+  'You will not be charged unless you upgrade.',
+  'We charge a processing fee of $10.',
+  'You will be charged a monthly fee of $15.',
+  'We charge you an annual service fee of USD 25.',
+  'We charge a fee of 15 euros.',
+  'Users are charged a one-time setup fee of €8.'
 ]) add('billing wording',text,text,{topic:'billing',contains:[text]})
 
 for (const [topic,examples] of Object.entries({
