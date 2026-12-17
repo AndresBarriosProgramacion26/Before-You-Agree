@@ -62,6 +62,7 @@ async function run() {
     const section = el('section')
     section.append(el('h1',page.signup ? byaText('beforeYouSignUp') : byaText('linkedPolicies')))
     for (const line of Agreements.signup(page)) section.append(el('p',line))
+    if (page.signup && page.links.length) section.append(el('p',byaText('linkedDocumentsHaventBeenRead')))
     const eligible = page.links.filter(l=>Agreements.eligible(l.url,tab.url && new URL(tab.url).origin))
     if (page.signup && eligible.length) {
       section.append(el('p',byaText('reviewRequestsPublicTextFromThis')))
@@ -99,7 +100,9 @@ async function run() {
       next.focus({preventScroll:true})
       next.scrollIntoView()
     })
-    results.querySelectorAll('.choice')[1].after(jump)
+    const first = results.querySelector('section')
+    if (page.policyDialog) first.querySelector('h1').after(jump)
+    else first.querySelectorAll('.choice')[1].after(jump)
   }
   if (/^https?:/.test(tab.url)) {
     results.append(action(byaText('manageSummariesForThisSite'),()=>openReader('privacy='+tab.id),'text'))

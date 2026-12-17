@@ -112,8 +112,8 @@ globalThis.PlainLanguage = (() => {
 
   // Only rewrite a whole consent statement. Other purposes, qualifications
   // and negations stay in the source wording.
+  const referral = /^(?:ved å (?:klikke|velge) «godta alle» godtar du at (?:nettsiden|nettstedet) bruker informasjonskapsler slik det er beskrevet i vår personvernerklæring|by (?:clicking|selecting) [“"]?accept all[”"]?,? you agree to (?:use cookies|the use of cookies) as described in our privacy policy)\.?$/iu
   function optionalCookies(lines, evidence) {
-    const referral = /^(?:ved å (?:klikke|velge) «godta alle» godtar du at (?:nettsiden|nettstedet) bruker informasjonskapsler slik det er beskrevet i vår personvernerklæring|by (?:clicking|selecting) [“"]?accept all[”"]?,? you agree to (?:use cookies|the use of cookies) as described in our privacy policy)\.?$/iu
     if (evidence.length && (evidence.length!==1 || lines.at(-1)!==evidence[0] || !referral.test(evidence[0]))) return
     const index = lines.length - 1 - evidence.length
     const source = lines[index]
@@ -126,5 +126,5 @@ globalThis.PlainLanguage = (() => {
     }
   }
 
-  return {present,cookie,optionalCookies}
+  return {present,cookie,optionalCookies,referral}
 })()

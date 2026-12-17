@@ -19,6 +19,8 @@ A desktop Firefox and Chrome extension for privacy policies, cookie notices and 
 
 ## See the summary where you decide
 
+Our [acceptance criterion](docs/TESTING.md#summary-acceptance-criterion) asks whether the first view tells you what you would agree to, what else you can do and what remains unknown. Please [report a miss](docs/RESEARCH.md) if a summary only repeats the page.
+
 Choose **Privacy → Selected websites** to enable a site, then reload its tab. A dismissible card appears beside supported signup forms and cookie banners, including dialogs that open after the page loads. Expand the wording to check the source. The site’s buttons remain yours to press.
 
 ![A fictional signup page with a local summary of age confirmation, linked agreements and a marketing opt-out](docs/inline.png)

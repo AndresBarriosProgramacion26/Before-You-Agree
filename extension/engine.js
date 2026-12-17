@@ -192,6 +192,11 @@ globalThis.Policy = (() => {
 
   function cookieSummary({text,buttons}) {
     const choices = cookies(text,buttons)
+    const accept = choices[0]
+    // A cross-reference is evidence, but cannot explain the button by itself.
+    if (accept.button && !accept.plain && accept.evidence.length===1 && PlainLanguage.referral.test(accept.evidence[0])) {
+      accept.plain = byaText('cookieReferralGap')
+    }
     const all = clauses(text)
     const lines = all.filter(s=>s.length>22 && !buttons.includes(s) &&
       !choices.some(c=>c.evidence.some(q=>q.includes(s))))

@@ -1241,6 +1241,9 @@
   "plainFramework": {
     "message": "Du kan ha mulighet til å få klagen avgjort av en voldgiftsdommer. Data Privacy Framework stiller vilkår, og avgjørelsen er bindende."
   },
+  "cookieReferralGap": {
+    "message": "Knappen viser til personvernerklæringen. Sjekk den for å se hva samtykket omfatter."
+  },
   "cookieExperienceTraffic": {
     "message": "Tillater valgfrie informasjonskapsler for å måle trafikk og forbedre brukeropplevelsen. Nødvendige informasjonskapsler kommer i tillegg."
   },

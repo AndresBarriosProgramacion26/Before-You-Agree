@@ -11,6 +11,13 @@ async function until(condition, label) {
 function assert(ok, name) {
   if (!ok) throw new Error(name)
 }
+// Use rendered text with the evidence still closed. A hidden source quote
+// must never satisfy a check for a useful first explanation.
+function assertDecision(screen, visible, effect, alternative, limit) {
+  for (const [part,expected] of Object.entries({effect,alternative,limit})) {
+    assert(visible?.includes(expected), screen+' missing '+part+': '+expected)
+  }
+}
 async function run() {
   const tab = await api.tabs.create({url:fixture + 'signup.html', active:true})
   await wait(600)
@@ -42,6 +49,9 @@ async function run() {
   await until(() => get('results')?.querySelector('a'), 'signup link and cookie banner')
   assert(get('results').querySelectorAll('a').length === 1,'unsafe link shown')
   assert(get('results').textContent.includes('marketing-related box'), 'marketing notice')
+  assertDecision('Toolbar banner',get('results').innerText,'measure usage and personalize ads',
+    'only necessary cookies remain','Tracking not verified')
+  assert(get('results').innerText.includes('Linked documents haven’t been read'), 'toolbar implies linked terms were read')
   assert(get('results').textContent.includes('only necessary cookies remain'), 'missing decline evidence')
   const accept = get('results').querySelector('.choice')
   assert(accept.querySelector('summary').textContent.includes('measure usage and personalize ads'), 'cookie summary')
@@ -100,6 +110,8 @@ async function run() {
   get('baseline').value = records[0].id
   get('baseline').dispatchEvent(new Event('change'))
   assert(get('comparison').querySelector('ins').textContent === '365','word changes')
+  assertDecision('Comparison',get('comparison').innerText,'Time period changed from 30 days to 365 days',
+    'Check that these copies belong together','Source match unconfirmed')
   get('announcement').open = true
   get('email').value = 'We retain backups for 365 days after deletion.'
   get('email').dispatchEvent(new Event('change'))
@@ -173,9 +185,10 @@ async function run() {
   const inspect = async func => (await api.scripting.executeScript({target:{tabId:tab.id},func}))[0].result
   await wait(2100)
   assert(await inspect(()=>performance.getEntriesByType('resource').every(r=>!r.name.endsWith('/membership.html')&&!r.name.endsWith('/policy.html'))),'unrequested policy fetch')
-  const notice = await inspect(()=>globalThis.testCard?.querySelector('article')?.textContent)
-  assert(notice?.includes('confirms you’re an adult') && notice.includes('opt out at any time') &&
-    notice.includes('Review 2 linked agreements'), 'automatic signup: '+notice)
+  const visibleCard = () => inspect(()=>globalThis.testCard?.querySelector('article')?.innerText)
+  const notice = await visibleCard()
+  assertDecision('Signup',notice,'confirms you’re an adult','opt out at any time','Linked documents haven’t been read')
+  assert(notice.includes('Review 2 linked agreements'), 'missing signup review action')
   assert(!Object.keys(await api.storage.local.get(null)).length,'automatic storage')
   if (location.search === '?screenshots') {
     document.title = 'Inline ready'
@@ -204,11 +217,11 @@ async function run() {
   assert(!await inspect(()=>globalThis.testCard.host.isConnected),'stale card')
   await api.tabs.update(tab.id,{url:fixture+'consent.html'})
   await wait(1250)
-  const visibleCard = () => inspect(()=>globalThis.testCard?.querySelector('article')?.innerText)
   const decision = await visibleCard()
-  assert(decision?.includes('Godta alle · Allows optional cookies to measure site traffic') &&
-    decision.includes('Innstillinger · Look here') && decision.includes('No direct reject') &&
-    !decision.includes('Privacy Policy for') && !decision.includes('Innstillinger Godta alle'), 'consent before click: '+decision)
+  assertDecision('Cookie banner',decision,'Godta alle · Allows optional cookies to measure site traffic',
+    'Innstillinger · Look here','Tracking isn’t verified')
+  assert(decision.includes('No direct reject') && !decision.includes('Privacy Policy for') &&
+    !decision.includes('Innstillinger Godta alle') && !decision.includes('Ved å klikke'), 'consent before click: '+decision)
   assert(await inspect(()=>document.querySelector('#policy').hidden &&
     !document.querySelector('[data-clicked]') && !performance.getEntriesByType('resource').some(e=>/fetch|xmlhttprequest/.test(e.initiatorType))), 'automatic interaction')
   await inspect(()=>document.querySelector('#open').click())
@@ -216,11 +229,14 @@ async function run() {
   assert((await visibleCard()).startsWith('Privacy Policy for Fieldnotes'), 'banner masked policy')
   await wait(1250)
   const expanded = await visibleCard()
+  assertDecision('Policy dialog',expanded,'Examples of visitor data include IP address',
+    'Innstillinger · Look here','doesn’t establish which tools run here')
   assert(expanded.includes('IP address') && expanded.includes('form submissions') &&
     expanded.includes('Sample Pixel') && expanded.includes('Godta alle') &&
     !/Business address|advertisers|30 days|never-include/.test(expanded), 'visitor context: '+expanded)
   await load('popup.html')
   await until(()=>get('results')?.querySelector('.choice'), 'combined popup')
+  assert(get('results').querySelector('section button')?.innerText.includes('Cookie choices'), 'jump must start in the policy section')
   assert(get('results').querySelector('h1').textContent==='Privacy Policy for Fieldnotes' &&
     get('results').textContent.includes('form submissions') &&
     get('results').querySelector('.choice summary').textContent.includes('measure site traffic'), 'popup context')
@@ -231,7 +247,7 @@ async function run() {
   assert(await visibleCard()===decision, 'cookie decision after policy closed')
   await api.tabs.update(tab.id,{url:fixture+'policy.html'})
   await wait(1200)
-  assert(await inspect(()=>globalThis.testCard?.querySelector('article').textContent.includes('30 days')), 'automatic policy')
+  assertDecision('Policy',await visibleCard(),'30 days','Use the toolbar to compare or save a copy','Visible wording only')
   await api.storage.local.clear()
 }
 run().then(() => location.replace(fixture+'result?PASS')).catch(error =>

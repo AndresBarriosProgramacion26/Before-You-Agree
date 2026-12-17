@@ -26,6 +26,14 @@ test('explain the choice from the consent sentence and keep the referral as evid
   assert.match(context.Policy.cookies(text,buttons)[0].plain,/valgfrie informasjonskapsler.*måle trafikk/)
 })
 
+test('a reference alone gives a next step and no invented cookie purposes',()=>{
+  const {choices,purpose:lead}=Policy.cookieSummary({text:pointer,buttons})
+  assert.equal(lead,undefined)
+  assert.match(choices[0].plain,/Check it for the full scope of consent/)
+  assert.doesNotMatch(choices[0].plain,/analytics|advertising|traffic|necessary/)
+  assert.deepEqual(choices[0].evidence,[pointer])
+})
+
 test('avoid inferring the effect of unclear, qualified or contradictory wording',()=>{
   const line='With your consent we may use optional cookies to analyze site traffic.'
   const all=['Settings','Accept all']

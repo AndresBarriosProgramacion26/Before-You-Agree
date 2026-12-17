@@ -12,6 +12,22 @@ python -m unittest discover -s tests -p "test_*.py"
 
 On systems where Python is called python3, substitute that command. The build uses only the standard library. The tests cover install-event filtering, topic coverage, simulated permission grant, denial and cleanup, clause differences, duplicate counts, source negation, missing button evidence, topic priority, simple Norwegian phrases, duration summaries and package permissions. GitHub Actions runs syntax, unit and manifest checks and builds twice to compare archive digests.
 
+## Summary acceptance criterion
+
+For every new or changed summary, review the first view with source panels closed. With on-page summaries enabled, the person deciding must get the answer without opening the extension or following a policy link. Test the toolbar separately for people using On demand.
+
+| Question | What counts as a pass |
+| --- | --- |
+| What am I agreeing to, or what changed? | State a concrete effect, who it affects and any condition or deadline that changes the answer. For a comparison, identify the affected subject and the old and new terms. |
+| What can I do instead? | Identify a visible alternative by its real label, a supported action or a specific next check. If no alternative is visible, say so. Never promise a setting works without evidence. |
+| What remains unknown? | Identify the relevant gap, such as an unread agreement, an unverified tracking practice or an uncertain source match. Keep the original wording accessible. |
+
+**Fail** a summary that only echoes the source, names a topic, repeats a button label, hides the answer in expandable evidence or invents an effect. A quotation can support an explanation. When the evidence is insufficient, explain the gap and what to check. Record the missing answer as a coverage gap even if the fallback is safe.
+
+For example, “Accept all means you accept our cookie policy” fails. “Accept all allows optional traffic measurement. Check Settings for necessary-only controls. The banner does not verify actual tracking” passes when the banner supports it.
+
+Add a fictional example and a counterexample. In [the browser checks](../tests/browser-check.js), assert the visible effect, alternative and limitation before expanding the evidence. Then check that the evidence supports the answer and that no choice or linked request occurred automatically. Test both browsers. Record a failure if a person still cannot use the result, even when automated assertions pass.
+
 ## Try the demo without a private account
 
 Serve only the fictional fixtures on loopback.

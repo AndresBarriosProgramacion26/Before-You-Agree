@@ -50,3 +50,7 @@ Lead with the decision supported by visible wording. Keep the site’s button na
 ## 2026-12-17 · Public listings
 
 Update to [release evidence](#2026-12-16--release-evidence). The maintainer confirmed both stores were live. [Mozilla’s catalog](https://addons.mozilla.org/api/v5/addons/addon/before-you-agree-eriksen-labs/) returned public status for 0.5.0. The [Chrome listing](https://chromewebstore.google.com/detail/before-you-agree/cladbppeohoogdcaongdncmeogofbgfj) displayed version 0.5.0 and Add to Chrome. Link both listings directly. This records the check date. The exact approval times and a fresh signed installation on each browser remain unverified. Keep 0.6.0 in development.
+
+## 2026-12-17 · Summary acceptance criterion
+
+Apply the [three questions](TESTING.md#summary-acceptance-criterion) to signups, cookies, policy highlights and changes. A summary must explain the practical effect, available alternatives or next step, and limits of the evidence. Repeating the source alone fails. Preserve the original for verification. When the answer is missing, make that clear and track the gap. The [cookie dialog failure](#2026-12-17--cookie-decisions-and-policy-dialogs) is a regression case. Browser checks cover specific examples and human review remains necessary.

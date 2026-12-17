@@ -1655,6 +1655,10 @@
     "message": "You might be able to have an arbitrator decide your complaint. The Data Privacy Framework sets conditions, and the decision is binding.",
     "description": "Local reading aid for a matched passage."
   },
+  "cookieReferralGap": {
+    "message": "The button refers to the privacy policy. Check it for the full scope of consent.",
+    "description": "Shown when the banner points to a policy instead of explaining what accepting allows."
+  },
   "cookieExperienceTraffic": {
     "message": "Allows optional cookies to measure site traffic and improve your experience. Necessary cookies are separate.",
     "description": "Local reading aid for a matched passage."
