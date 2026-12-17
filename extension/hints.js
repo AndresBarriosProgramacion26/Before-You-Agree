@@ -109,7 +109,7 @@
       for (const c of choices) {
         if (!c.button) continue
         const p = node('p','')
-        p.append(node('b',c.button+' · '), c.evidence[0] || (c.name === 'Settings' ? byaText('checkForIndividualControls') : byaText('effectUnclearFromThisBanner')))
+        p.append(node('b',c.button+' · '), c.plain || c.evidence[0] || (c.name === 'Settings' ? byaText('checkForIndividualControls') : byaText('effectUnclearFromThisBanner')))
         body.append(p)
       }
       if (!choices[1].button) body.append(node('p',byaText('noDirectDeclineDetectedCheckThe')))
@@ -153,10 +153,13 @@
   function showHighlight(container,item) {
     const prefix = item.scope ? item.scope+' · ' : ''
     const detail = item.name+' · '+item.quote+'\n'+item.help
-    if (!item.parts) return evidence(container,prefix+item.summary,detail)
+    if (!item.parts && !item.explanation && !item.plain) return evidence(container,prefix+item.summary,detail)
     const details = node('details','')
     const summary = node('summary',prefix)
-    for (const part of item.parts) {
+    if (item.explanation) summary.append(node('small',item.explanation))
+    if (item.plain) summary.append(node('small',byaText('plainLabel')))
+    if (!item.parts) summary.append(item.summary)
+    for (const part of item.parts || []) {
       if (part.label) summary.append(node('small',byaText(part.label)))
       else if (summary.childElementCount) summary.append(node('br',''))
       summary.append(part.text)

@@ -94,6 +94,7 @@ def report(replay=False, paired=False, before=False, sample='pages'):
         for row, data, _ in captures:
             data.update(results.get(row['service'], {}))
     counts = Counter()
+    short = Counter()
     traced = rendered = joined = total = 0
     print('| Service | Retry | Scan | Target | Result | Rank and label |')
     print('| --- | --- | --- | --- | --- | --- |')
@@ -104,6 +105,11 @@ def report(replay=False, paired=False, before=False, sample='pages'):
         counts[result] += 1
         scanned = data['status'] == 'scanned' and result != 'challenge'
         if scanned:
+            if replay:
+                for item in data['highlights'][:3]:
+                    short['total'] += 1
+                    short['rewrite'] += int(bool(item.get('plain')))
+                    short['explain'] += int(bool(item.get('explanation')))
             text = normalize(data['text'])
             visible = normalize(data['visible'])
             compact = visible.replace(' ', '')
@@ -123,6 +129,9 @@ def report(replay=False, paired=False, before=False, sample='pages'):
     print(f'\nQuotes traceable to extracted text after normalization — {traced}/{total}')
     print(f'\nQuotes traceable to rendered text — {rendered}/{total}, '
           f'plus {joined} only after removing spaces.')
+    if replay:
+        print(f"\nShort-list highlights — {short['total']} total · {short['rewrite']} new summaries · "
+              f"{short['explain']} term explanations")
 
 
 if __name__ == '__main__':

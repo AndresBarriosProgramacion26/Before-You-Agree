@@ -16,7 +16,7 @@ function showCookies(banner, priorities) {
     const card = el('details', null, 'choice')
     const summary = el('summary')
     summary.append(icon(choice.name === 'Accept' ? 'metrics' : 'cookie'),el('strong', choice.button || byaText(choice.name.toLowerCase())))
-    summary.append(el('span', choice.evidence[0] || (choice.button ?
+    summary.append(el('span', choice.plain || choice.evidence[0] || (choice.button ?
       byaText('theEffectOfThisButtonIs') : byaText('noMatchingButtonDetectedHere')), 'excerpt'))
     card.append(summary,el('blockquote', choice.evidence.join('\n') || banner.text || byaText('noTextExtracted')))
     section.append(card)
@@ -68,7 +68,7 @@ async function run() {
         try {
           const target = {tabId:tab.id}
           await api.scripting.executeScript({target,func:()=>{ globalThis.byaManual = true }})
-          await api.scripting.executeScript({target,files:['i18n.js','engine.js','scan.js','agreements.js','hints.js']})
+          await api.scripting.executeScript({target,files:['i18n.js','plain.js','engine.js','scan.js','agreements.js','hints.js']})
           const [result] = await api.scripting.executeScript({target,args:[tab.url,page.links],func:(url,links)=>{
             if (location.href !== url || JSON.stringify(scanPage('inline')?.links)!==JSON.stringify(links)) return false
             globalThis.beforeYouAgree()

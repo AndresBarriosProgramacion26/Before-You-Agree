@@ -69,7 +69,7 @@ This is a fictional example you can [try locally](docs/TESTING.md). The extensio
 
 1. **At signup**, read the on-page card or open the toolbar. Check for a selected marketing box. Review eligible links together and open the rest separately.
 2. **At a cookie banner**, review the visible accept, decline and settings wording. Missing explanations are flagged. The extension never clicks a choice or verifies whether tracking stopped.
-3. **In a policy**, check the decision questions and use **View source wording** to inspect each clause. Where separate product sections are detected you can filter the highlights. Select **Review & compare** for the full extracted text. Star topics in Settings to bring them to the top. If detection fails, use **Paste text**.
+3. **In a policy**, look for [plain-language summaries](docs/PLAIN-LANGUAGE.md) marked **In short**. A blue note explains a term alongside the original wording. Use **View source wording** to inspect the passage. Select **Review & compare** for the full extracted text. Star topics in Settings to bring them to the top. If detection fails, use **Paste text**.
 4. **Before leaving**, inspect **Source text**, then **Save copy**. A save records the wording you reviewed. Use **Edit decision** on a saved copy to record your own acceptance, decline, date or choices. These notes are self-reported.
 5. **When terms change**, review the new policy. Policy Memory suggests a previous copy matching site, type and source path fingerprint. For pasted and older copies, choose the baseline manually under **Changes**. Open **Check an update email** and paste the relevant announcement. The extension has no inbox access.
 

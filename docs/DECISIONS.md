@@ -36,3 +36,7 @@ Prefer the policy’s main content over embedded articles. Rank explicit decisio
 ## 2026-12-17 · Context in highlights
 
 Keep directly related actor names, conditions, deadlines and exceptions in source order. When joining passages, display the literal wording with separate localized labels. Keep the labels out of saved evidence and source jumps. Preserve the scope of cookie choices and leave consent to the user. Record [context checks](POLICY-COMPARISON.md#keeping-related-statements-together) separately from ranking results.
+
+## 2026-12-17 · Plain-language explanations
+
+Use local, translated templates for [recognized clauses](PLAIN-LANGUAGE.md). Preserve the actor, degree of permission, time limit and triggering event. When the text supports a term definition alone, show it beside the original statement. Keep linked evidence together, make source wording accessible and measure coverage separately from accuracy. No remote model or new permissions.

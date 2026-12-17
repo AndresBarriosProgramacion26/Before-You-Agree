@@ -18,6 +18,7 @@ for (const [name, text] of Object.entries(documents)) {
       assert.equal(h.summary,h.quote,name)
     }
   }
-  results[name] = { topics, highlights: highlights.map(({id, quote, summary}) => ({id, quote, summary})) }
+  results[name] = { topics, highlights: highlights.map(({id, quote, summary, plain, explanation}) =>
+    ({id, quote, summary, plain, explanation})) }
 }
 process.stdout.write(JSON.stringify(results))

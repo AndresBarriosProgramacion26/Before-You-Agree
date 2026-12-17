@@ -45,7 +45,7 @@ globalThis.Policy = (() => {
   const safeguard = /(?:technical|organizational|organisational|security) (?:and (?:organi[sz]ational|technical) )?(?:measures|safeguards)|(?:keep|keeping) (?:your |personal )?(?:data|information) (?:safe|secure)/i
   const extraPatterns = {
     ai:/\b(?:improv\w*|train\w*|develop\w*)\b.{0,60}\blanguage models?\b/i,
-    sharing:[partnerUse, /\bthird part(?:y|ies)\b.{0,55}\b(?:data|information)\b.{0,65}\bshare it\b|\bshare your payment credentials?\b/i],
+    sharing:[partnerUse, /\bthird part(?:y|ies)\b.{0,55}\b(?:data|information)\b.{0,65}\bshare it\b|\bshare your payment credentials?\b|dele personopplysningene dine med/i],
     retention:[backupPeriod,noStorage], rights:lastingRights, security:safeguard,
     billing:[deadline, /\b(?:plan|subscription|trial) rolls? over (?:every|each|automatically)|\bpayments? recur(?:s|ring)?\b/i]
   }
@@ -173,7 +173,9 @@ globalThis.Policy = (() => {
            /^(?:(?:we|our partners|you) (?:may |will |can )?still|(?:vi|du) kan fortsatt|(?:essential|necessary) cookies (?:will )?remain)\b/i.test(next))
         evidence.push(linked ? line+' '+next : line)
       }
-      return {name, button:buttons.find(b => choice(b)===name), evidence}
+      const button = buttons.find(b => choice(b)===name)
+      const plain = button && evidence.length===1 ? PlainLanguage.cookie(name,button,evidence[0]) : undefined
+      return {name, button, evidence, plain}
     })
   }
 
@@ -184,12 +186,12 @@ globalThis.Policy = (() => {
     const conditional = /\b(unless|except|only if|provided that|subject to|however|but|where required|if|until)\b/i
     if (conditional.test(s)) return byaText('checkTheCondition') + ' ' + s
     const training = /^we (do not |may |will |never |will not )?(?:use (your (?:private |public )?(?:uploads|content|posts|data)) to train (?:our )?AI models|train (?:our )?AI models on (your (?:private |public )?(?:uploads|content|posts|data)))\.?$/i.exec(s)
-    if (topic.id === 'ai' && training) {
+    if (topic.id === 'ai' && training && !/train our AI models/i.test(s)) {
       const verb = /not|never/i.test(training[1]) ? 'trainingNo' :
         /may/i.test(training[1]) ? 'trainingMay' : /will/i.test(training[1]) ? 'trainingWill' : 'trainingYes'
       return byaText(verb,training[2] || training[3])
     }
-    const keep = /^we (?:retain|keep) ([\w ]{1,60}) for (\d+ (?:days?|months?|years?)) after ([\w ]{1,50})\.?$/i.exec(s)
+    const keep = /^we (?:retain|keep) ((?:your )?(?:account data|backups|billing records|logs|messages|profile data|data|personal information)) for (\d+ (?:days?|months?|years?)) after ((?:account )?(?:closure|deletion|deactivation))\.?$/i.exec(s)
     if (topic.id === 'retention' && keep) return byaText('retentionPeriod',keep[3],keep[1],keep[2])
     if (topic.id === 'billing' && /^your (?:trial|subscription) (?:automatically renews|renews automatically)/i.test(s)) return byaText('checkWhenToCancel') + ' ' + s
     if (topic.id === 'sharing' && /^we (?:do not|never) sell (?:your )?personal (?:data|information)(?: to advertisers)?\.?$/i.test(s)) {
@@ -378,7 +380,7 @@ globalThis.Policy = (() => {
       result.push({id:t.id, name:t.name, summary:takeaway(t,quote), quote, help:t.help,position:positions.get(quote)})
     }
     result.sort((a,b)=>pinned(b.id)-pinned(a.id))
-    return result.slice(0,limit).map(item=>withContext(item,lines,offsets))
+    return result.slice(0,limit).map(item=>PlainLanguage.present(withContext(item,lines,offsets)))
   }
 
   function metadata(text) {

@@ -24,13 +24,15 @@ async function scan(tabId) {
 function highlightText(item, compact = false) {
   const block = el(compact ? 'span' : 'p', null, compact ? 'excerpt' : '')
   if (compact && item.scope) block.append(item.scope+' · ')
+  if (item.plain) block.append(el('span',byaText('plainLabel'),'plain-label'))
+  if (item.explanation) block.append(el('span',item.explanation,'plain-note'))
   if (!item.parts) {
     block.append(item.summary)
     return block
   }
   block.classList.add('linked-text')
   for (const part of item.parts) {
-    const line = el('span')
+    const line = el('span',null,'source-part')
     if (part.label) line.append(el('strong',byaText(part.label)))
     line.append(part.text)
     block.append(line)

@@ -43,6 +43,9 @@ async function run() {
   assert(get('results').querySelectorAll('a').length === 1,'unsafe link shown')
   assert(get('results').textContent.includes('marketing-related box'), 'marketing notice')
   assert(get('results').textContent.includes('only necessary cookies remain'), 'missing decline evidence')
+  const accept = get('results').querySelector('.choice')
+  assert(accept.querySelector('summary').textContent.includes('measure usage and personalize ads'), 'cookie summary')
+  assert(accept.querySelector('blockquote').textContent.includes('you consent to the use of cookies'), 'original cookie wording')
   assert([...get('results').querySelectorAll('.choice summary')].some(n=>n.textContent.includes('Reject all') &&
     n.textContent.includes('fraud prevention cookies still run')), 'decline qualifier missing from summary')
   assert(!get('results').textContent.includes('never-include'), 'form leak')
@@ -56,7 +59,13 @@ async function run() {
     await load('reader.html#scan='+tab.id)
     await until(() => get('raw')?.textContent.includes(expected), file+' policy body')
     assert(!get('raw').textContent.includes('never-include'), file+' unrelated text')
-    if (file==='embedded-article') assert(get('raw').textContent.includes('Device IDs Analytics providers'), 'table boundaries')
+    if (file==='embedded-article') {
+      assert(get('raw').textContent.includes('Device IDs Analytics providers'), 'table boundaries')
+      const summary = get('highlights').querySelector('.plain-label')?.closest('.insight')
+      assert(summary?.textContent.includes('To stop it, cancel at least 48 hours'), 'plain renewal cutoff')
+      summary.querySelector('button').click()
+      assert(get('raw').querySelector('mark')?.textContent==='Your subscription automatically renews unless you cancel at least 48 hours before renewal.', 'original renewal wording')
+    }
     await load('about:blank')
   }
   await api.tabs.update(tab.id, {url:fixture+'policy.html?secret=never-include'})
@@ -119,7 +128,7 @@ async function run() {
   get('body').value = renewal+'\nWe do not use your uploads to train AI models. However, our partners may use your uploads for AI training.'
   get('manual').requestSubmit()
   await until(() => get('highlights').querySelector('.insight p strong')?.textContent==='Deadline','deadline in first highlight')
-  const deadlineLines = get('highlights').querySelectorAll('.insight:first-of-type .linked-text > span')
+  const deadlineLines = get('highlights').querySelectorAll('.insight:first-of-type .linked-text > .source-part')
   assert([...deadlineLines].map(line=>line.lastChild.textContent).join(' ')===renewal,'full renewal and deadline wording')
   assert([...get('highlights').querySelectorAll('.insight p')].some(p=>p.textContent.includes('However, our partners')), 'partner caveat')
   get('highlights').querySelector('.insight button').click()
@@ -175,6 +184,7 @@ async function run() {
   await wait(650)
   const read = await inspect(()=>globalThis.testCard.querySelector('article').textContent)
   assert(read.includes('How sharing works') && read.includes('delivery partners'), 'linked policy lost context')
+  assert(read.includes('If you break these terms, the service may suspend your account.'), 'plain linked agreement')
   assert(read.includes('2 of 2 documents read') && read.includes('rules out using') && read.includes('30 days'), 'linked summary: '+read)
   assert(!Object.keys(await api.storage.local.get(null)).length,'unrequested bundle save')
   if (location.search === '?screenshots') {
@@ -188,6 +198,7 @@ async function run() {
   const banner = await inspect(()=>globalThis.testCard.querySelector('article').textContent)
   assert(banner.includes('only necessary cookies remain') && !banner.includes('Before you continue'),'dynamic cookie')
   assert(banner.includes('fraud prevention cookies still run'), 'on-page decline qualifier')
+  assert(banner.includes('measure usage and personalize ads'), 'plain on-page cookie choice')
   await inspect(()=>document.querySelector('#cookies button').click())
   await wait(850)
   assert(!await inspect(()=>globalThis.testCard.host.isConnected),'stale card')
