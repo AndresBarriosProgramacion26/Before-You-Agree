@@ -66,7 +66,10 @@ for (const [topic,examples] of Object.entries({
 for (const text of [
   'We charge $10 per month.', 'You will be charged 15 EUR.',
   'We may charge your credit card.', 'An additional charge applies.',
-  'The replacement is available at no extra charge.', 'A late charge of $5 applies.'
+  'The replacement is available at no extra charge.', 'A late charge of $5 applies.',
+  'We will charge you $9.99 per month.', 'Your card will be charged automatically every month.',
+  'We charge a 3% processing fee.', 'Additional charges may apply for international calls.',
+  'You will not be charged unless you upgrade.'
 ]) add('billing wording',text,text,{topic:'billing',contains:[text]})
 
 for (const [topic,examples] of Object.entries({
@@ -82,6 +85,8 @@ for (const text of [
   'Our partners may use our kitchen.','The train arrives at noon.','The company sells office equipment.',
   'You may keep the printed manual.','Our office is open on Sundays.','The tool uses the MIT licence.',
   'The battery needs a charge.','The device charges overnight.','The cells hold an electric charge.','Our shop has a new location.','Delete the empty rows in the table.',
+  'Your device will be charged automatically every night.',
+  'You will not be charged unless prosecutors file a complaint.',
   'Our new font supports Nordic characters.','We model the price of wheat.','You may use the word partner.',
   'Terms and conditions.','This plan includes a desk.','We thank all participants.',
   'Backup singers take the stage.','Our team will meet for lunch.'
