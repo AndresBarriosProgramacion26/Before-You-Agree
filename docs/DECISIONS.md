@@ -24,3 +24,7 @@ These targets carry no promised release dates. Additional matching rules must pr
 Voluntary support remains optional. Keep individual summaries, evidence, saved history and comparisons free. Evaluate an independent paid service for teams reviewing vendor changes. Start with interviews and a manually prepared comparison of public documents. Look for a named buyer, a recurring review task and a willingness to pay for a pilot before building hosted infrastructure. Keep extension data out of that experiment.
 
 No pricing, private repository, hosted service, outreach campaign or transfer of user information has been approved by this roadmap. Revisit the decision after [testing demand](RESEARCH.md).
+
+## 2026-12-17 · Public policy checks
+
+Keep [live policy checks](PUBLIC-POLICIES.md) opt-in. Record inaccessible pages, partial extraction, topic matches and highlight positions separately. Publish the URLs, short target phrases and results. Keep raw captures out of Git. Run deterministic tests in CI and keep the live study separate from the synthetic benchmark. Select new examples for future evaluations to limit tuning to familiar policies.

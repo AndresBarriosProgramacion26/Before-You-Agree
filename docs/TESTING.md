@@ -60,3 +60,22 @@ The 0.5.0 preview was exercised on Windows using Firefox 162 and Chrome for Test
 The separate manual review smoke check used the public [Eriksen Labs terms](https://eriksenlabs.com/eula) in a temporary Chrome profile. Pasting the main text produced separate Marketplace and scanner sections. The check exercised filtering, a source jump and the absence of a data-sharing match for component licences. This single example helped develop the rules and cannot measure general accuracy.
 
 Still unverified in this harness are native site-access permission dialogs and the live optional permission grant flow, live-site coverage, Firefox restart persistence, download behavior, store installation, mobile use and accessibility with assistive technology. No privacy or accuracy certification is implied.
+
+## Public policy pages
+
+The [first study](PUBLIC-POLICIES.md) tested the Chromium scanner on public pages. Live visits are optional and excluded from CI. Read [the URL list](../tests/public/pages.tsv) first. Each website and its embedded services can see ordinary browser requests, including your IP address. Use only public documents you are allowed to test.
+
+Install Playwright and Chromium as above. For a small run, append service names from the list to the live commands, for example `--live FINN Mozilla`. Without names the runner visits every listed page. The retry command uses the first run’s files and visits only timeouts.
+
+```sh
+python scripts/build.py
+python -X utf8 tests/public/run.py --live
+python -X utf8 tests/public/run.py --live --retry
+python -X utf8 tests/public/score.py
+```
+
+The runner grants the selected hosts to a temporary extension copy in a disposable profile. The packaged manifests stay unchanged. It keeps rendered text, scanner output and highlights in the ignored `build/public-policy/` directory. The scorer reads local files without making requests. A partial run replaces only the selected services, so start with a clean capture directory for a new study. Keep the captures private and remove them when finished.
+
+After editing the engine, run `python -X utf8 tests/public/score.py --replay` to rescore the same extracted documents using Node. This leaves the original files untouched and checks that the three short highlights agree with the reader. Scanner changes require a fresh browser run.
+
+Review the page and [target phrase](../tests/public/targets.tsv) before interpreting a change. Confirm that the intended document actually loaded, especially after a redirect or challenge. Check the speaker, conditions and exceptions against the source. A match alone cannot verify a paraphrase. Do not treat a new target or a changed page as an engine regression without checking the original text.
