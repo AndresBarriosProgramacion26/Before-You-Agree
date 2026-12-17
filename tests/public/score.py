@@ -22,8 +22,8 @@ def read_rows(name):
     return rows
 
 
-def pages():
-    rows = read_rows('pages.tsv')
+def pages(sample='pages'):
+    rows = read_rows(sample+'.tsv')
     for row in rows:
         url = urlsplit(row['url'])
         if url.scheme != 'https' or not url.hostname or url.username or '*' in url.netloc:
@@ -64,24 +64,28 @@ def classify(data, target):
     return 'label miss', position
 
 
-def load(row):
-    path = OUTPUT / (row['service'] + '.json')
+def load(row, paired=False, before=False):
+    path = (OUTPUT / 'paired' if paired else OUTPUT) / (row['service'] + '.json')
     if not path.exists():
         return {'status': 'not run'}, False
     data = json.loads(path.read_text(encoding='utf8'))
-    retry = OUTPUT / 'retry' / path.name
-    retried = (data['status'] == 'timeout' and retry.exists()
+    retry = path.parent / 'retry' / path.name
+    retryable = {'timeout', 'empty', 'page-changed'} if paired else {'timeout'}
+    retried = (data['status'] in retryable and retry.exists()
                and retry.stat().st_mtime_ns > path.stat().st_mtime_ns)
     if retried:
         data = json.loads(retry.read_text(encoding='utf8'))
     if data['url'] != row['url'] or data['service'] != row['service']:
         raise ValueError(f'Capture does not match manifest for {path.name}')
+    if before and 'before' in data:
+        data = {'visible':data['visible'], 'title':data['title'], **data['before']}
     return data, retried
 
 
-def report(replay=False):
-    targets = {r['service']: r for r in read_rows('targets.tsv')}
-    captures = [(row, *load(row)) for row in pages()]
+def report(replay=False, paired=False, before=False, sample='pages'):
+    target_file = 'targets.tsv' if sample == 'pages' else sample+'-targets.tsv'
+    targets = {r['service']: r for r in read_rows(target_file)}
+    captures = [(row, *load(row, paired, before)) for row in pages(sample)]
     if replay:
         texts = {row['service']: data['text'] for row, data, _ in captures if data['status'] == 'scanned'}
         output = subprocess.check_output(['node', str(HERE / 'replay.js')],
@@ -124,4 +128,12 @@ def report(replay=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--replay', action='store_true', help='Rerun current engine on saved text with Node')
-    report(parser.parse_args().replay)
+    parser.add_argument('--paired', action='store_true', help='Use side-by-side captures')
+    parser.add_argument('--before', action='store_true', help='Score the reference side of paired captures')
+    parser.add_argument('--sample', choices=['pages','fresh','validation'], default='pages')
+    args = parser.parse_args()
+    if (args.before or args.sample != 'pages') and not args.paired:
+        parser.error('--before and new samples require --paired')
+    if args.before and args.replay:
+        parser.error('--replay would replace the original engine results')
+    report(**vars(args))

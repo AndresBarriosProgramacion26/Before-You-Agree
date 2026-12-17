@@ -28,3 +28,7 @@ No pricing, private repository, hosted service, outreach campaign or transfer of
 ## 2026-12-17 · Public policy checks
 
 Keep [live policy checks](PUBLIC-POLICIES.md) opt-in. Record inaccessible pages, partial extraction, topic matches and highlight positions separately. Publish the URLs, short target phrases and results. Keep raw captures out of Git. Run deterministic tests in CI and keep the live study separate from the synthetic benchmark. Select new examples for future evaluations to limit tuning to familiar policies.
+
+## 2026-12-17 · Selecting excerpts
+
+Prefer the policy’s main content over embedded articles. Rank explicit decisions, limits and exceptions ahead of introductory descriptions. Keep user priorities first and retain detailed matches. The [paired comparison](POLICY-COMPARISON.md) exposed a regression when a payment record deadline displaced a no-logging commitment. Preserve the initial failure and the corrected replay separately. Once a sample informs a fix, treat it as development data. Keep marketplace submissions unchanged.

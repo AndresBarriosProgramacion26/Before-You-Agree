@@ -15,7 +15,7 @@ A desktop Firefox and Chrome extension for privacy policies, cookie notices and 
 
 **Store status checked December 16, 2026.** Version 0.5.0 was submitted to Firefox Add-ons and the Chrome Web Store on December 14. Both reviews are pending confirmation. We’ll add installation links as publication is verified for each browser. The 0.6.0 development build below is separate from the submitted version.
 
-[Release notes](CHANGELOG.md) · [Synthetic checks](docs/ACCURACY.md) · [46 public policy pages](docs/PUBLIC-POLICIES.md) · [Help test the extension](docs/RESEARCH.md) · [Decision log](docs/DECISIONS.md)
+[Release notes](CHANGELOG.md) · [Synthetic checks](docs/ACCURACY.md) · [Public policy results](docs/POLICY-COMPARISON.md) · [Help test the extension](docs/RESEARCH.md) · [Decision log](docs/DECISIONS.md)
 
 ## See the summary where you decide
 

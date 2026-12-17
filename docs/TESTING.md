@@ -79,3 +79,17 @@ The runner grants the selected hosts to a temporary extension copy in a disposab
 After editing the engine, run `python -X utf8 tests/public/score.py --replay` to rescore the same extracted documents using Node. This leaves the original files untouched and checks that the three short highlights agree with the reader. Scanner changes require a fresh browser run.
 
 Review the page and [target phrase](../tests/public/targets.tsv) before interpreting a change. Confirm that the intended document actually loaded, especially after a redirect or challenge. Check the speaker, conditions and exceptions against the source. A match alone cannot verify a paraphrase. Do not treat a new target or a changed page as an engine regression without checking the original text.
+
+### Comparing two versions
+
+The [follow-up study](POLICY-COMPARISON.md) uses Git to read the original scanner and engine at `b663093`. Use a checkout containing that commit. Build first, then choose `pages` (46 original URLs), `fresh` (18 first follow-ups) or `validation` (12 final follow-ups). Each live command below uses only the selected sample.
+
+```sh
+python -X utf8 tests/public/run.py --live --paired --sample validation
+python -X utf8 tests/public/run.py --live --paired --sample validation --retry
+python -X utf8 tests/public/score.py --paired --sample validation --before
+python -X utf8 tests/public/score.py --paired --sample validation
+python -X utf8 tests/public/score.py --paired --sample validation --replay
+```
+
+Each version scans the same tab in sequence. The test rejects a pair if its URL or rendered body text differs at the end. Paired retries include empty and changing pages. The original run stays in place. Paired captures live under `build/public-policy/paired/`. The scorer uses the most recent applicable retry. Replaying recomputes only the updated side from captured scanner text. Historical pages can change, so compare both sides from a single visit.
