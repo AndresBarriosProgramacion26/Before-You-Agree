@@ -27,9 +27,9 @@ test('keep a denial of sale together with permitted sharing in English and BokmÃ
 })
 
 test('restore a named actor before pronouns without guessing what they refers to',()=>{
-  const text = 'Our external providers must meet these requirements:\nThey do not train AI models on uploads. They do not use messages for AI training.'
+  const text = 'Our external providers must meet these requirements:\nThey do not train AI models on uploads.\nThey do not use messages for AI training.'
   const h = highlight(text,'ai')
-  assert.equal(h.summary,text.replace('\n',' '))
+  assert.equal(h.summary,text.replaceAll('\n',' '))
   assert.equal(h.parts[0].label,'linkedContext')
   assert.equal(highlight('We offer two plans. They may train AI models.', 'ai').quote,'They may train AI models.')
 })
@@ -38,7 +38,7 @@ test('preserve a leading condition even when the next sentence fits a paraphrase
   for (const prefix of ['Only if you give consent,','For paid accounts only:','Hvis du samtykker,']) {
     const text = prefix+'\nWe use your data to train AI models.'
     const h = highlight(text,'ai')
-    assert.equal(h.summary,text.replace('\n',' '))
+    assert.equal(h.summary,text.replaceAll('\n',' '))
     assert.equal(h.parts[0].label,'linkedCondition')
   }
 })

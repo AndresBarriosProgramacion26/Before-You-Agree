@@ -49,7 +49,7 @@ test('do not convert a qualified or scoped claim to a broader claim',()=>{
                       'For business accounts only:\n'+rule+'.',rule+' for more than 60 days.']) {
     const item=result(text,'access')
     assert.ok(!item.plain)
-    assert.equal(item.summary,text.replace('\n',' '))
+    assert.equal(item.summary,text.replaceAll('\n',' '))
   }
   const scoped='We do not use your data to train our AI models.'
   assert.equal(result(scoped,'ai').summary,scoped)
