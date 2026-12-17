@@ -41,7 +41,7 @@ globalThis.Policy = (() => {
   const noStorage = /\b(?:never|not|don['’]t|won['’]t) (?:store|keep|retain|log)\b.{0,60}\b(?:logs?|history|metadata|data|activity|messages?|records?|addresses?)\b/i
   const storageLimit = /(?:\b(?:within|for|after|up to|no more than|at most)\b.{0,26}\b\d+\)? (?:hours?|days?|months?|years?)\b|\bdeleted (?:once|when|as soon as)\b)/i
   const deadline = /\bcancel(?:lation)?\b.{0,65}\b(?:before|deadline|hours?|days?|weeks?)\b|\bsi opp\b.{0,55}\b(?:før|senest|innen)\b/iu
-  const lastingRights = /(?:beholder|har fortsatt) (?:disse |alle )?rettighetene|rettighetene.{0,45}etter (?:slett|opphør)|(?:retain|keep)s? (?:all |the |these |your )?(?:ownership|content|licen[cs]e) rights?\b/i
+  const lastingRights = /(?:beholder|har fortsatt) (?:disse |alle )?rettighetene|rettighetene.{0,45}etter (?:slett|opphør)|(?:retain|keep)s? (?:all |the |these |your |full )?(?:(?:ownership|content|licen[cs]e) rights?\b|ownership\b|rights?, title and interest)/i
   const safeguard = /(?:technical|organizational|organisational|security) (?:and (?:organi[sz]ational|technical) )?(?:measures|safeguards)|(?:keep|keeping) (?:your |personal )?(?:data|information) (?:safe|secure)/i
   const extraPatterns = {
     ai:/\b(?:improv\w*|train\w*|develop\w*)\b.{0,60}\blanguage models?\b/i,
@@ -63,7 +63,7 @@ globalThis.Policy = (() => {
         if (safeguard.test(line) && !/retain|delet|eras|for \d+/i.test(line)) return false
         return !/\bdelete (?:the |these |all |empty |selected ){0,3}(?:rows?|columns?|cells?)\b/i.test(line) || /personal data|records|account/i.test(line)
       case 'disputes':
-        return !/representatives?.{0,80}jurisdictions?/i.test(line) || /court|dispute|arbitrat/i.test(line)
+        return !/(?:representatives?|data protection laws?).{0,80}jurisdictions?/i.test(line) || /court|dispute|arbitrat/i.test(line)
       case 'billing':
         return !/\b(?:battery|batteries|charger|electric vehicle)\b/i.test(line) || /fee|cost|pay|subscription|refund/i.test(line)
       case 'location':
@@ -161,11 +161,20 @@ globalThis.Policy = (() => {
       if (settings.test(s)) return 'Settings'
       if (accept.test(s)) return 'Accept'
     }
-    return ['Accept','Decline','Settings'].map(name => ({
-      name, button: buttons.find(b => choice(b) === name),
-      evidence: lines.filter(s => !buttons.includes(s) && choice(s) === name && s.length > 20 &&
-        !(accept.test(s) && decline.test(s) && !/do not accept/i.test(s)))
-    }))
+    return ['Accept','Decline','Settings'].map(name => {
+      const evidence = []
+      for (const [i,line] of lines.entries()) {
+        if (buttons.includes(line) || choice(line)!==name || line.length<=20) continue
+        if (accept.test(line) && decline.test(line) && !/do not accept/i.test(line)) continue
+        const next = lines[i+1]
+        // Never use another control's explanation to describe this choice.
+        const linked = next && !buttons.includes(next) && !choice(next) &&
+          (qualification.test(next) || contrast.test(next) ||
+           /^(?:(?:we|our partners|you) (?:may |will |can )?still|(?:vi|du) kan fortsatt|(?:essential|necessary) cookies (?:will )?remain)\b/i.test(next))
+        evidence.push(linked ? line+' '+next : line)
+      }
+      return {name, button:buttons.find(b => choice(b)===name), evidence}
+    })
   }
 
   // Restrict paraphrases to short, unambiguous constructions. All other
@@ -191,10 +200,10 @@ globalThis.Policy = (() => {
 
   // Identify decision-relevant statements before falling back to topic excerpts.
   // A heading provides scope only, never evidence by itself.
-  function practical(text) {
+  function practical(lines) {
     const seen = new Set(), facts = []
     let scope = ''
-    for (const quote of clauses(text)) {
+    for (const [position,quote] of lines.entries()) {
       const heading = /^(.{1,65}?)\s+[·|–—]\s+(.{1,65})$/.exec(quote)
       if (heading && !/[.!?]$/.test(quote)) {
         scope = heading[1]
@@ -205,7 +214,7 @@ globalThis.Policy = (() => {
         const key = scope+'|'+name
         if (seen.has(key) || facts.length >= 40) return
         seen.add(key)
-        facts.push({id,name,scope,summary,help,quote})
+        facts.push({id,name,scope,summary,help,quote,position})
       }
       const billing = /^(?:purchase,? )?renewal,? billing and refunds are handled by ([\p{L} &-]{2,48}) under (?:the )?(.{3,110})\.$/iu.exec(quote)
       const terms = /^(.{2,110}) (?:are|is) licensed under (?:the )?([^,]{3,95}agreement)(?:, adopted through the marketplace)?\.$/i.exec(quote)
@@ -243,25 +252,72 @@ globalThis.Policy = (() => {
     return facts
   }
 
-  // Keep linked sentences together in the first view and in its source jump.
-  // Use the literal passage when a rule for one sentence could hide a caveat.
-  function withContext(item, lines, positions) {
-    const pos = positions.get(item.quote)
-    if (pos == null) return item
-    let end = pos
-    while (end < pos+2 && end+1 < lines.length) {
-      const next = lines[end+1]
-      const qualifier = /^(?:however\b|unless\b|except\b|but\b|only if\b|this (?:does not apply|excludes|includes)\b|provided that\b|men\b|med mindre\b|unntatt\b|dette gjelder ikke\b)/i.test(next)
-      const actor = /^(?:(?:our|third.party|advertising|other) )?(?:partners|affiliates|advertisers)\b|^(?:våre )?partnere\b/i.test(next)
-      const related = (item.id==='billing' && deadline.test(next)) ||
-        (item.id==='retention' && backupPeriod.test(next)) ||
-        (['ai','sharing','collection'].includes(item.id) && actor && (partnerUse.test(next) || topics[0].pattern.test(next)))
-      if (!related && !qualifier) break
-      end++
+  // Link adjacent evidence without replacing pronouns or assigning permission
+  // to a party inferred from the text. Labels describe the connection only.
+  const qualification = /^(?:unless|except|only (?:if|when|where)|provided that|subject to|this (?:does not apply|excludes|applies only)|med mindre|unntatt|bare hvis|dette gjelder (?:ikke|bare))\b/i
+  const contrast = /^(?:however|but|nevertheless|men|likevel|derimot)\b/i
+  const otherParty = /^(?:(?:these |our |other )?(?:third.party |advertising |business )?(?:partners|affiliates|advertisers|providers|processors|vendors)|(?:våre |disse )?(?:partnere|leverandører|annonsører))\b/i
+  const topicById = new Map(topics.map(t=>[t.id,t]))
+  const mentions = (id,s) => topicById.has(id) && matchesTopic(topicById.get(id),s)
+  const records = [/\bIP address/i, /\blogs?\b/i, /\bbackups?\b/i, /\brecords?\b/i, /\bmessages?\b/i,
+    /\bdata\b/i, /\binformation\b/i, /opplysninger|opplysningene/i, /\blogger\b/i]
+  const sameData = (a,b) => records.some(pattern=>pattern.test(a) && pattern.test(b))
+
+  function connection(id, a, b) {
+    if (!a || !b || /[?]$/.test(b) || /^(?:\d+\.\s+)?[^.!?]{1,65}\s+[·|–—]\s+[^.!?]{1,65}$/.test(b)) return
+    const same = mentions(id,b)
+    if (qualification.test(b)) {
+      if (/^(?:subject to|except to|except for)\b/i.test(b) && !same && !/\b(?:this|these|such|those)\b/i.test(b)) return
+      return 'linkedCondition'
     }
-    if (end === pos) return item
-    const quote = lines.slice(pos,end+1).join(' ')
-    return {...item,quote,summary:quote}
+    if (contrast.test(b)) {
+      // A contrast about another topic may open an unrelated section.
+      if (same || !topics.some(t=>matchesTopic(t,b)) || otherParty.test(b.replace(/^\w+,?\s+/,''))) return 'linkedContrast'
+      return
+    }
+    if (/^(?:this (?:restriction|rule|exception|limit|requirement) applies|dette gjelder også)\b/i.test(b)) return 'linkedCondition'
+    if (id==='billing' && deadline.test(b)) return 'linkedDeadline'
+    if (id==='retention') {
+      if (backupPeriod.test(b)) return 'linkedDetail'
+      if (/^(?:this may include keeping|this includes retaining|dette inkluderer lagring)\b/i.test(b)) return 'linkedDetail'
+      if (same && /^(?:if|when|where|hvis|dersom|når)\b/i.test(b) && sameData(a,b)) return 'linkedCondition'
+      if (same && /^(?:for example|for eksempel)\b/i.test(b)) return 'linkedDetail'
+    }
+    if (['ai','sharing','collection','ads','metrics'].includes(id) && otherParty.test(b) &&
+        (partnerUse.test(b) || mentions('ai',b) || /\b(?:receive|access|process|collect|sell|use|motta|bruke|behandle)\b/i.test(b))) return 'linkedParty'
+    if (id==='sharing' && /\b(?:sell|sold|selger)\b/i.test(a) &&
+        /^(?:we (?:may |will |also |only |do not ){0,3}(?:share|disclose)|vi (?:kan |vil |også )?(?:dele|deler))\b/i.test(b) && same) return 'linkedSharing'
+    if (id==='choices' || id==='disputes') {
+      if (/^if you opt out\b/i.test(b) && /opt.out/i.test(a)) return 'linkedCondition'
+      if (/opt.out|arbitrat/i.test(a) && /(?:opt.out|decline).{0,140}\b(?:within|before|days)\b/i.test(b)) return 'linkedDeadline'
+    }
+    if (id==='security' && /^these (?:security )?measures include\b/i.test(b)) return 'linkedDetail'
+    if (same && /^(?:they|de)\b/i.test(a) && /^(?:they|de)\b/i.test(b)) return 'linkedDetail'
+  }
+
+  function leadIn(id, prev, line) {
+    if (!prev || prev.length>650) return
+    if (/^(?:if|when|unless|only if|for|hvis|dersom|når|med mindre)\b/i.test(prev) && /[:,]$/.test(prev)) return 'linkedCondition'
+    if (/^(?:they|these (?:partners|providers)|de|disse (?:partnerne|leverandørene))\b/i.test(line) &&
+        /\b(?:third.party|partners|vendors|providers|advertisers|processors|affiliates|partnere|tredjeparter|leverandører)\b/i.test(prev)) return 'linkedContext'
+    if (/^(?:this includes|this means|dette inkluderer|dette betyr)\b/i.test(line) && /[.!]$/.test(prev)) return 'linkedContext'
+    if (mentions(id,prev) && (qualification.test(line) || contrast.test(line) || otherParty.test(line))) return 'linkedContext'
+  }
+
+  function withContext({position,...item}, lines, offsets) {
+    const first = leadIn(item.id,lines[position-1],item.quote)
+    const start = first ? position-1 : position
+    const parts = first ? [{label:first,text:lines[start]}] : []
+    parts.push({text:item.quote})
+    for (let i=position+1; i<lines.length && parts.length<3; i++) {
+      const label = connection(item.id, lines[i-1], lines[i])
+      if (!label) break
+      parts.push({label,text:lines[i]})
+    }
+    item.sourceOffset = offsets[start]
+    if (parts.length===1) return item
+    const quote = parts.map(p=>p.text).join(' ')
+    return {...item,quote,summary:quote,parts}
   }
 
   // Favor concrete consequences over topic order. These cues order excerpts,
@@ -292,7 +348,16 @@ globalThis.Policy = (() => {
   }
 
   function highlights(text, priorities = [], limit = 3) {
-    const facts = practical(text)
+    const lines = clauses(text)
+    const facts = practical(lines)
+    const offsets = []
+    const positions = new Map()
+    let offset = 0
+    for (const [i,line] of lines.entries()) {
+      if (!positions.has(line)) positions.set(line,i)
+      offsets.push(offset)
+      offset += line.length+1
+    }
     const candidates = []
     for (const t of find(text, priorities)) {
       if (facts.some(f=>f.id===t.id)) continue
@@ -310,13 +375,10 @@ globalThis.Policy = (() => {
       if (covered.has(t.id) || seen.has(quote)) continue
       seen.add(quote)
       covered.add(t.id)
-      result.push({id:t.id, name:t.name, summary:takeaway(t,quote), quote, help:t.help})
+      result.push({id:t.id, name:t.name, summary:takeaway(t,quote), quote, help:t.help,position:positions.get(quote)})
     }
     result.sort((a,b)=>pinned(b.id)-pinned(a.id))
-    const lines = clauses(text)
-    const positions = new Map()
-    for (const [index,line] of lines.entries()) if (!positions.has(line)) positions.set(line,index)
-    return result.slice(0,limit).map(item=>withContext(item,lines,positions))
+    return result.slice(0,limit).map(item=>withContext(item,lines,offsets))
   }
 
   function metadata(text) {

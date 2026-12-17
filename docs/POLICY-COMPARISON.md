@@ -1,5 +1,7 @@
 # Which clauses reached the first three highlights?
 
+The [follow-up context check](#keeping-related-statements-together) tests whether the wording around those highlights changes their meaning.
+
 17 December 2026 · Before You Agree 0.6.0 development · [Original study](PUBLIC-POLICIES.md) · [Run the checks](TESTING.md#comparing-two-versions)
 
 The updated rules surfaced the selected passage under the expected label on **19 of 32 original documents**, up from six. On the final group of new pages they found **three of nine**, up from one. The fresh sample is small. A strong result on familiar wording is a weak basis for predicting what someone will see on their next signup.
@@ -30,6 +32,25 @@ We fixed the URL lists before testing, read the visible text to select short sou
 The runner used the [original code](https://github.com/rolfe099-sketch/Before-You-Agree/commit/b663093c1243cd4a8eacfc72c5c501117b70f7dd) and a temporary copy of the updated Chromium extension. Both scanned the same tab, with no starred topics. It rejected URL or rendered text changes between observations. Timeouts, empty pages and changing pages received one retry. We left access refusals and challenges alone. We kept raw data local. No live Firefox, permission prompt, signup or cookie banner claims follow from this study.
 
 For the return visit, the engine at `09f3f08` and then `d7343ed` were replayed on the updated scanner output. The first new sample used `09f3f08` live and the correction by replay. The final sample tested `d7343ed` live against the original. Replaying cannot restore missing text. For the final sample 85 of 85 highlight quotes matched extracted text. One needed spacing differences removed to match the rendered body. Traceability does not establish relevance.
+
+## Keeping related statements together
+
+A seller can rule out selling information and still share it with payment processors. A service can prohibit its own use of uploads for AI training while allowing partners to use them with consent. The reader, popup and on-page policy cards now keep recognized adjacent statements together. Selecting the source marks the entire passage. The example below uses fictional terms.
+
+![Reader showing a no-sale statement with permitted sharing, different backup periods and a partner’s conditional use of uploads](context-preview.png)
+
+On 17 December 2026 we selected 17 [context checks](../tests/public/context.js) from stored public page captures. We chose them after inspecting earlier results. Each inclusion check requires a chosen phrase and its neighbor in both the highlighted wording and the evidence under the expected topic. Exclusion checks require the first phrase without the second. The checks use up to 12 reader highlights.
+
+| Check | [Previous engine](https://github.com/rolfe099-sketch/Before-You-Agree/commit/36cb49fb03fa9a703fb0674f317e094cd934b8be) | Updated engine |
+| --- | ---: | ---: |
+| Keep related passages together | 0/14 | 14/14 |
+| Leave an unrelated neighbor out | 3/3 | 3/3 |
+
+Examples include [Cloudflare](https://www.cloudflare.com/privacypolicy/) on selling and sharing, [Duolingo](https://www.duolingo.com/privacy) on a payment-related exception to an IP retention period, and [Stack Overflow](https://stackoverflow.com/legal/terms-of-service/public) on which providers must follow the training restrictions.
+
+Across 53 previously extracted documents, 22 of 499 reader highlights included adjacent context. All 499 matched the normalized scanner text at their recorded positions. The first-three counts above stayed the same. These are regression checks on selected examples. No new sites were visited for this comparison. We have no independent estimate of how often a related sentence is omitted or an unrelated one included.
+
+The rules consider up to three consecutive passages for policies and one follow-up sentence for a cookie choice. They can miss a distant exception, misunderstand whose action is described or include a nearby statement about another subject. Labels help readers inspect the original wording. They do not verify actual tracking, consent or legal effect.
 
 ## Final sample
 

@@ -32,3 +32,7 @@ Keep [live policy checks](PUBLIC-POLICIES.md) opt-in. Record inaccessible pages,
 ## 2026-12-17 · Selecting excerpts
 
 Prefer the policy’s main content over embedded articles. Rank explicit decisions, limits and exceptions ahead of introductory descriptions. Keep user priorities first and retain detailed matches. The [paired comparison](POLICY-COMPARISON.md) exposed a regression when a payment record deadline displaced a no-logging commitment. Preserve the initial failure and the corrected replay separately. Once a sample informs a fix, treat it as development data. Keep marketplace submissions unchanged.
+
+## 2026-12-17 · Context in highlights
+
+Keep directly related actor names, conditions, deadlines and exceptions in source order. When joining passages, display the literal wording with separate localized labels. Keep the labels out of saved evidence and source jumps. Preserve the scope of cookie choices and leave consent to the user. Record [context checks](POLICY-COMPARISON.md#keeping-related-statements-together) separately from ranking results.

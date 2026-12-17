@@ -54,3 +54,4 @@ for (const [name,topic,anchor,adjacent,want] of cases) {
   console.log(name,topic,want?'include':'exclude',state)
 }
 console.log({passed, skipped, total:cases.length})
+if (passed + skipped < cases.length) process.exitCode = 1

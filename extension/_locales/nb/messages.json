@@ -1100,6 +1100,27 @@
   "publishedLabel": {
     "message": "publisert"
   },
+  "linkedContext": {
+    "message": "Sammenheng"
+  },
+  "linkedCondition": {
+    "message": "Når det gjelder"
+  },
+  "linkedContrast": {
+    "message": "Les også"
+  },
+  "linkedSharing": {
+    "message": "Slik deles opplysninger"
+  },
+  "linkedParty": {
+    "message": "Andre parter"
+  },
+  "linkedDeadline": {
+    "message": "Frist"
+  },
+  "linkedDetail": {
+    "message": "Tilhørende ordlyd"
+  },
   "effectiveLabel": {
     "message": "gjelder fra"
   }

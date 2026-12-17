@@ -104,7 +104,7 @@
       const {text,buttons} = page.banner
       body.append(node('h2',byaText('cookieChoices')))
       const choices = Policy.cookies(text,buttons)
-      const purpose = Policy.clauses(text).find(s => s.length > 22 && !buttons.includes(s) && !choices.some(c=>c.evidence.includes(s)))
+      const purpose = Policy.clauses(text).find(s => s.length > 22 && !buttons.includes(s) && !choices.some(c=>c.evidence.some(q=>q.includes(s))))
       if (purpose) body.append(node('p',purpose))
       for (const c of choices) {
         if (!c.button) continue
@@ -139,7 +139,7 @@
       body.append(node('h2',doc?.title || byaText('policyFound')))
       const items = doc && Policy.highlights(doc.text)
       if (items?.length) {
-        for (const item of items) evidence(body,(item.scope ? item.scope+' · ' : '')+item.summary,item.name+' · '+item.quote+'\n'+item.help)
+        for (const item of items) showHighlight(body,item)
       } else body.append(node('p',byaText('noClearHighlightsCheckTheOriginal')))
       body.append(node('small',byaText('visibleWordingOnlyUseTheToolbar')))
     }
@@ -148,6 +148,20 @@
   function evidence(container,label,text) {
     const details = node('details','')
     details.append(node('summary',label),node('p',text))
+    container.append(details)
+  }
+  function showHighlight(container,item) {
+    const prefix = item.scope ? item.scope+' · ' : ''
+    const detail = item.name+' · '+item.quote+'\n'+item.help
+    if (!item.parts) return evidence(container,prefix+item.summary,detail)
+    const details = node('details','')
+    const summary = node('summary',prefix)
+    for (const part of item.parts) {
+      if (part.label) summary.append(node('small',byaText(part.label)))
+      else if (summary.childElementCount) summary.append(node('br',''))
+      summary.append(part.text)
+    }
+    details.append(summary,node('p',detail))
     container.append(details)
   }
   async function readLinks(page) {
@@ -169,7 +183,7 @@
       if (!r.value) return output.append(node('p',byaText('couldntReadThisDocumentOpenThe')))
       const items = Policy.highlights(r.value.text)
       if (!items.length) output.append(node('p',byaText('noClearMatchesCheckTheOriginal')))
-      for (const item of items) evidence(output,(item.scope ? item.scope+' · ' : '')+item.summary,item.name+' · '+item.quote+'\n'+item.help)
+      for (const item of items) showHighlight(output,item)
     })
     if (docs.length) {
       const id = Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')

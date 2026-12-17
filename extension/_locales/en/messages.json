@@ -1467,6 +1467,34 @@
     "message": "published",
     "description": "published label. "
   },
+  "linkedContext": {
+    "message": "Context",
+    "description": "Label for source wording directly before a highlight."
+  },
+  "linkedCondition": {
+    "message": "When it applies",
+    "description": "Condition or exception next to a highlighted passage."
+  },
+  "linkedContrast": {
+    "message": "Also worth reading",
+    "description": "A contrasting statement from the same document."
+  },
+  "linkedSharing": {
+    "message": "How sharing works",
+    "description": "Sharing terms following a statement about selling data."
+  },
+  "linkedParty": {
+    "message": "Other parties",
+    "description": "A related statement about another party, such as a vendor."
+  },
+  "linkedDeadline": {
+    "message": "Deadline",
+    "description": "A nearby cancellation or opt-out deadline."
+  },
+  "linkedDetail": {
+    "message": "Related wording",
+    "description": "Another sentence that clarifies the original passage."
+  },
   "effectiveLabel": {
     "message": "effective",
     "description": "effective label. "

@@ -43,6 +43,8 @@ async function run() {
   assert(get('results').querySelectorAll('a').length === 1,'unsafe link shown')
   assert(get('results').textContent.includes('marketing-related box'), 'marketing notice')
   assert(get('results').textContent.includes('only necessary cookies remain'), 'missing decline evidence')
+  assert([...get('results').querySelectorAll('.choice summary')].some(n=>n.textContent.includes('Reject all') &&
+    n.textContent.includes('fraud prevention cookies still run')), 'decline qualifier missing from summary')
   assert(!get('results').textContent.includes('never-include'), 'form leak')
   assert(frame.contentDocument.body.scrollWidth <= 370, 'popup overflow')
   document.title = 'Popup ready'
@@ -63,6 +65,12 @@ async function run() {
   await until(() => get('save'), 'policy scan')
   assert(get('raw').textContent.includes('30 days after deletion'), 'inline formatting')
   assert(!get('raw').textContent.includes('never-include'), 'hidden or editable text')
+  const sharing = get('highlights').querySelector('.linked-text')
+  assert(sharing?.textContent.includes('How sharing works') && sharing.textContent.includes('delivery partners'), 'missing sharing context')
+  sharing.closest('.insight').querySelector('button').click()
+  const source = get('raw').querySelector('mark')?.textContent
+  assert(source?.includes('do not sell') && source.includes('delivery partners'), 'source jump lost one sentence')
+  get('overview').click()
   assert(Object.keys(await api.storage.local.get(null)).length === 1,'unrequested save')
   get('highlights').querySelector('button').click()
   assert(get('raw').querySelector('mark')?.textContent.includes('30 days') || get('raw').querySelector('mark')?.textContent.includes('sell'), 'source jump')
@@ -110,7 +118,9 @@ async function run() {
   const renewal = 'Your subscription renews automatically. You must cancel at least 48 hours before renewal.'
   get('body').value = renewal+'\nWe do not use your uploads to train AI models. However, our partners may use your uploads for AI training.'
   get('manual').requestSubmit()
-  await until(() => get('highlights').querySelector('.insight p')?.textContent===renewal,'deadline in first highlight')
+  await until(() => get('highlights').querySelector('.insight p strong')?.textContent==='Deadline','deadline in first highlight')
+  const deadlineLines = get('highlights').querySelectorAll('.insight:first-of-type .linked-text > span')
+  assert([...deadlineLines].map(line=>line.lastChild.textContent).join(' ')===renewal,'full renewal and deadline wording')
   assert([...get('highlights').querySelectorAll('.insight p')].some(p=>p.textContent.includes('However, our partners')), 'partner caveat')
   get('highlights').querySelector('.insight button').click()
   assert(get('raw').querySelector('mark')?.textContent===renewal, 'source includes cancellation deadline')
@@ -164,6 +174,7 @@ async function run() {
   } else await inspect(()=>globalThis.beforeYouAgree())
   await wait(650)
   const read = await inspect(()=>globalThis.testCard.querySelector('article').textContent)
+  assert(read.includes('How sharing works') && read.includes('delivery partners'), 'linked policy lost context')
   assert(read.includes('2 of 2 documents read') && read.includes('rules out using') && read.includes('30 days'), 'linked summary: '+read)
   assert(!Object.keys(await api.storage.local.get(null)).length,'unrequested bundle save')
   if (location.search === '?screenshots') {
@@ -176,6 +187,7 @@ async function run() {
   await wait(950)
   const banner = await inspect(()=>globalThis.testCard.querySelector('article').textContent)
   assert(banner.includes('only necessary cookies remain') && !banner.includes('Before you continue'),'dynamic cookie')
+  assert(banner.includes('fraud prevention cookies still run'), 'on-page decline qualifier')
   await inspect(()=>document.querySelector('#cookies button').click())
   await wait(850)
   assert(!await inspect(()=>globalThis.testCard.host.isConnected),'stale card')

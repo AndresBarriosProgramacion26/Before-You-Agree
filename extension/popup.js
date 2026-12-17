@@ -49,7 +49,7 @@ async function run() {
     for (const topic of topics) {
       const item = el('details',null,'finding')
       const heading = el('summary',topic.name)
-      heading.append(el('span',(topic.scope ? topic.scope+' · ' : '')+topic.summary,'excerpt'))
+      heading.append(highlightText(topic,true))
       item.append(heading,el('blockquote',topic.quote),el('p',topic.help))
       section.append(item)
     }

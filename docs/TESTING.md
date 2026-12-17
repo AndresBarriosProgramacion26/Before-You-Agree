@@ -93,3 +93,7 @@ python -X utf8 tests/public/score.py --paired --sample validation --replay
 ```
 
 Each version scans the same tab in sequence. The test rejects a pair if its URL or rendered body text differs at the end. Paired retries include empty and changing pages. The original run stays in place. Paired captures live under `build/public-policy/paired/`. The scorer uses the most recent applicable retry. Replaying recomputes only the updated side from captured scanner text. Historical pages can change, so compare both sides from a single visit.
+
+### Context and source checks
+
+Run `node --test tests/linked-context.test.js` with fictional examples. With local paired captures from the three samples, run `node tests/public/context.js` to check selected [context links](POLICY-COMPARISON.md#keeping-related-statements-together) offline. It reports a missing source or changed phrase as skipped. Review the skip count as well as failures. Use the replay commands above to check source offsets and that labels stay out of quotations.

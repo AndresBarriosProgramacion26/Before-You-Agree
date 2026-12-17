@@ -21,6 +21,22 @@ async function scan(tabId) {
   const [frame] = await api.scripting.executeScript({ target: { tabId }, func: scanPage })
   return frame.result
 }
+function highlightText(item, compact = false) {
+  const block = el(compact ? 'span' : 'p', null, compact ? 'excerpt' : '')
+  if (compact && item.scope) block.append(item.scope+' · ')
+  if (!item.parts) {
+    block.append(item.summary)
+    return block
+  }
+  block.classList.add('linked-text')
+  for (const part of item.parts) {
+    const line = el('span')
+    if (part.label) line.append(el('strong',byaText(part.label)))
+    line.append(part.text)
+    block.append(line)
+  }
+  return block
+}
 function finding(topic, compact = false) {
   const item = el('details', null, 'finding')
   const title = el('summary', topic.name)

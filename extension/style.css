@@ -153,8 +153,11 @@ textarea { resize:vertical }
 .popup .finding,.choice { display:block; padding:14px 18px; margin-bottom:9px; border-radius:16px }
 .popup summary { padding:0 6px; font-size:15px }
 .popup summary .icon { display:block; width:21px; height:21px; color:var(--blue); margin:0 auto 6px }
-.popup .excerpt { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; font-size:14px; margin-top:4px; color:var(--dim); font-weight:400 }
+.popup .excerpt { display:block; overflow-wrap:anywhere; font-size:14px; margin-top:4px; color:var(--dim); font-weight:400 }
 .popup details[open] .excerpt { display:none }
+.linked-text > span { display:block; overflow-wrap:anywhere }
+.linked-text > span + span { margin-top:8px }
+.linked-text > span > strong { display:block; font-size:0.92em; color:var(--blue); font-weight:600 }
 .popup blockquote { margin-bottom:2px; text-align:left }
 .popup .warning { font-size:13px }
 @media(max-width:850px) {
