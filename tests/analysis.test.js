@@ -68,3 +68,33 @@ test('a withdrawn product is not a right to withdraw consent',()=>{
   assert.equal(Policy.find('A paid tier existed and was withdrawn.').length,0)
   assert.ok(Policy.find('You can withdraw consent at any time.').some(t=>t.id==='choices'))
 })
+
+test('preserve ordinary payment wording without confusing electrical or legal charges',()=>{
+  for(const text of [
+    'We will charge you $9.99 per month.',
+    'Your card will be charged automatically every month.',
+    'We charge a 3% processing fee.',
+    'Additional charges may apply for international calls.',
+    'You will not be charged unless you upgrade.',
+  ]) {
+    const billing=Policy.highlights(text).find(item=>item.id==='billing')
+    assert.equal(billing?.quote,text,'Missing billing classification: '+text)
+  }
+  for(const text of [
+    'The battery needs a charge.',
+    'Your device will be charged automatically every night.',
+    'Your battery will not be charged unless you plug it in.',
+    'You will not be charged unless prosecutors file a complaint.',
+  ]) assert.ok(!Policy.find(text).some(item=>item.id==='billing'),text)
+})
+
+test('preserve a starred billing classification in Policy Memory price changes',()=>{
+  const from='We will charge you $9.99 per month.'
+  const to='We will charge you $12.99 per month.'
+  const result=Policy.diff(from,to,['billing']).groups[0]
+  assert.equal(result.id,'billing')
+  assert.equal(result.pinned,true)
+  assert.deepEqual(result.before,[from])
+  assert.deepEqual(result.after,[to])
+  assert.match(Policy.changeSummary(result),/Amount changed from \$9\.99 to \$12\.99/)
+})
