@@ -76,6 +76,10 @@ test('preserve ordinary payment wording without confusing electrical or legal ch
     'We charge a 3% processing fee.',
     'Additional charges may apply for international calls.',
     'You will not be charged unless you upgrade.',
+    'We charge a monthly fee.',
+    'We may charge you for additional storage.',
+    'We charge 49 kr per month.',
+    'We charge $20 per replacement battery.',
   ]) {
     const billing=Policy.highlights(text).find(item=>item.id==='billing')
     assert.equal(billing?.quote,text,'Missing billing classification: '+text)
