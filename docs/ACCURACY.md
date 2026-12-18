@@ -14,20 +14,16 @@ English and Bokmål inputs, English interface. These are correlated, developer-a
 | notice exact | 18 | 18 |
 | two changes | 18 | 18 |
 | price | 12 | 12 |
-| plain wording | 7 | 10 |
+| plain wording | 10 | 10 |
 | billing wording | 16 | 16 |
 | Bokmål | 15 | 15 |
-| unrelated | 22 | 24 |
+| unrelated | 24 | 24 |
 | cookies | 10 | 10 |
-| **Total** | **268** | **273** |
+| **Total** | **273** | **273** |
 
 ## Known failures
 
-- plain wording/Your photos help improve our language models.
-- plain wording/Your plan rolls over every month.
-- plain wording/Payments recur every four weeks.
-- unrelated/Our shop has a new location.
-- unrelated/Delete the empty rows in the table.
+No outstanding failures in this synthetic set. See the [public policy study](PUBLIC-POLICIES.md) for real-world limitations.
 
 ## Method
 

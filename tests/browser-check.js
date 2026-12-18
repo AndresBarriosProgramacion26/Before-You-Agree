@@ -11,6 +11,13 @@ async function until(condition, label) {
 function assert(ok, name) {
   if (!ok) throw new Error(name)
 }
+// Use rendered text with the evidence still closed. A hidden source quote
+// must never satisfy a check for a useful first explanation.
+function assertDecision(screen, visible, effect, alternative, limit) {
+  for (const [part,expected] of Object.entries({effect,alternative,limit})) {
+    assert(visible?.includes(expected), screen+' missing '+part+': '+expected)
+  }
+}
 async function run() {
   const tab = await api.tabs.create({url:fixture + 'signup.html', active:true})
   await wait(600)
@@ -42,18 +49,47 @@ async function run() {
   await until(() => get('results')?.querySelector('a'), 'signup link and cookie banner')
   assert(get('results').querySelectorAll('a').length === 1,'unsafe link shown')
   assert(get('results').textContent.includes('marketing-related box'), 'marketing notice')
+  assertDecision('Toolbar banner',get('results').innerText,'measure usage and personalize ads',
+    'only necessary cookies remain','Tracking not verified')
+  assert(get('results').innerText.includes('Linked documents haven’t been read'), 'toolbar implies linked terms were read')
   assert(get('results').textContent.includes('only necessary cookies remain'), 'missing decline evidence')
+  const accept = get('results').querySelector('.choice')
+  assert(accept.querySelector('summary').textContent.includes('measure usage and personalize ads'), 'cookie summary')
+  assert(accept.querySelector('blockquote').textContent.includes('you consent to the use of cookies'), 'original cookie wording')
+  assert([...get('results').querySelectorAll('.choice summary')].some(n=>n.textContent.includes('Reject all') &&
+    n.textContent.includes('fraud prevention cookies still run')), 'decline qualifier missing from summary')
   assert(!get('results').textContent.includes('never-include'), 'form leak')
   assert(frame.contentDocument.body.scrollWidth <= 370, 'popup overflow')
   document.title = 'Popup ready'
   if (location.search === '?screenshots') await until(() => document.title === 'Popup captured','popup screenshot')
   document.title = 'Reading policy'
+  for (const [file,expected] of [['embedded-article','90 days'], ['navigation-article','10 days']]) {
+    await api.tabs.update(tab.id, {url:fixture+file+'.html'})
+    await wait(600)
+    await load('reader.html#scan='+tab.id)
+    await until(() => get('raw')?.textContent.includes(expected), file+' policy body')
+    assert(!get('raw').textContent.includes('never-include'), file+' unrelated text')
+    if (file==='embedded-article') {
+      assert(get('raw').textContent.includes('Device IDs Analytics providers'), 'table boundaries')
+      const summary = get('highlights').querySelector('.plain-label')?.closest('.insight')
+      assert(summary?.textContent.includes('To stop it, cancel at least 48 hours'), 'plain renewal cutoff')
+      summary.querySelector('button').click()
+      assert(get('raw').querySelector('mark')?.textContent==='Your subscription automatically renews unless you cancel at least 48 hours before renewal.', 'original renewal wording')
+    }
+    await load('about:blank')
+  }
   await api.tabs.update(tab.id, {url:fixture+'policy.html?secret=never-include'})
   await wait(600)
   await load('reader.html#scan='+tab.id)
   await until(() => get('save'), 'policy scan')
   assert(get('raw').textContent.includes('30 days after deletion'), 'inline formatting')
   assert(!get('raw').textContent.includes('never-include'), 'hidden or editable text')
+  const sharing = get('highlights').querySelector('.linked-text')
+  assert(sharing?.textContent.includes('How sharing works') && sharing.textContent.includes('delivery partners'), 'missing sharing context')
+  sharing.closest('.insight').querySelector('button').click()
+  const source = get('raw').querySelector('mark')?.textContent
+  assert(source?.includes('do not sell') && source.includes('delivery partners'), 'source jump lost one sentence')
+  get('overview').click()
   assert(Object.keys(await api.storage.local.get(null)).length === 1,'unrequested save')
   get('highlights').querySelector('button').click()
   assert(get('raw').querySelector('mark')?.textContent.includes('30 days') || get('raw').querySelector('mark')?.textContent.includes('sell'), 'source jump')
@@ -74,6 +110,8 @@ async function run() {
   get('baseline').value = records[0].id
   get('baseline').dispatchEvent(new Event('change'))
   assert(get('comparison').querySelector('ins').textContent === '365','word changes')
+  assertDecision('Comparison',get('comparison').innerText,'Time period changed from 30 days to 365 days',
+    'Check that these copies belong together','Source match unconfirmed')
   get('announcement').open = true
   get('email').value = 'We retain backups for 365 days after deletion.'
   get('email').dispatchEvent(new Event('change'))
@@ -101,7 +139,9 @@ async function run() {
   const renewal = 'Your subscription renews automatically. You must cancel at least 48 hours before renewal.'
   get('body').value = renewal+'\nWe do not use your uploads to train AI models. However, our partners may use your uploads for AI training.'
   get('manual').requestSubmit()
-  await until(() => get('highlights').querySelector('.insight p')?.textContent===renewal,'deadline in first highlight')
+  await until(() => get('highlights').querySelector('.insight p strong')?.textContent==='Deadline','deadline in first highlight')
+  const deadlineLines = get('highlights').querySelectorAll('.insight:first-of-type .linked-text > .source-part')
+  assert([...deadlineLines].map(line=>line.lastChild.textContent).join(' ')===renewal,'full renewal and deadline wording')
   assert([...get('highlights').querySelectorAll('.insight p')].some(p=>p.textContent.includes('However, our partners')), 'partner caveat')
   get('highlights').querySelector('.insight button').click()
   assert(get('raw').querySelector('mark')?.textContent===renewal, 'source includes cancellation deadline')
@@ -145,9 +185,10 @@ async function run() {
   const inspect = async func => (await api.scripting.executeScript({target:{tabId:tab.id},func}))[0].result
   await wait(2100)
   assert(await inspect(()=>performance.getEntriesByType('resource').every(r=>!r.name.endsWith('/membership.html')&&!r.name.endsWith('/policy.html'))),'unrequested policy fetch')
-  const notice = await inspect(()=>globalThis.testCard?.querySelector('article')?.textContent)
-  assert(notice?.includes('confirms you’re an adult') && notice.includes('opt out at any time') &&
-    notice.includes('Review 2 linked agreements'), 'automatic signup: '+notice)
+  const visibleCard = () => inspect(()=>globalThis.testCard?.querySelector('article')?.innerText)
+  const notice = await visibleCard()
+  assertDecision('Signup',notice,'confirms you’re an adult','opt out at any time','Linked documents haven’t been read')
+  assert(notice.includes('Review 2 linked agreements'), 'missing signup review action')
   assert(!Object.keys(await api.storage.local.get(null)).length,'automatic storage')
   if (location.search === '?screenshots') {
     document.title = 'Inline ready'
@@ -155,6 +196,8 @@ async function run() {
   } else await inspect(()=>globalThis.beforeYouAgree())
   await wait(650)
   const read = await inspect(()=>globalThis.testCard.querySelector('article').textContent)
+  assert(read.includes('How sharing works') && read.includes('delivery partners'), 'linked policy lost context')
+  assert(read.includes('If you break these terms, the service may suspend your account.'), 'plain linked agreement')
   assert(read.includes('2 of 2 documents read') && read.includes('rules out using') && read.includes('30 days'), 'linked summary: '+read)
   assert(!Object.keys(await api.storage.local.get(null)).length,'unrequested bundle save')
   if (location.search === '?screenshots') {
@@ -167,12 +210,44 @@ async function run() {
   await wait(950)
   const banner = await inspect(()=>globalThis.testCard.querySelector('article').textContent)
   assert(banner.includes('only necessary cookies remain') && !banner.includes('Before you continue'),'dynamic cookie')
+  assert(banner.includes('fraud prevention cookies still run'), 'on-page decline qualifier')
+  assert(banner.includes('measure usage and personalize ads'), 'plain on-page cookie choice')
   await inspect(()=>document.querySelector('#cookies button').click())
   await wait(850)
   assert(!await inspect(()=>globalThis.testCard.host.isConnected),'stale card')
+  await api.tabs.update(tab.id,{url:fixture+'consent.html'})
+  await wait(1250)
+  const decision = await visibleCard()
+  assertDecision('Cookie banner',decision,'Godta alle · Allows optional cookies to measure site traffic',
+    'Innstillinger · Look here','Tracking isn’t verified')
+  assert(decision.includes('No direct reject') && !decision.includes('Privacy Policy for') &&
+    !decision.includes('Innstillinger Godta alle') && !decision.includes('Ved å klikke'), 'consent before click: '+decision)
+  assert(await inspect(()=>document.querySelector('#policy').hidden &&
+    !document.querySelector('[data-clicked]') && !performance.getEntriesByType('resource').some(e=>/fetch|xmlhttprequest/.test(e.initiatorType))), 'automatic interaction')
+  await inspect(()=>document.querySelector('#open').click())
+  await wait(850)
+  assert((await visibleCard()).startsWith('Privacy Policy for Fieldnotes'), 'banner masked policy')
+  await wait(1250)
+  const expanded = await visibleCard()
+  assertDecision('Policy dialog',expanded,'Examples of visitor data include IP address',
+    'Innstillinger · Look here','doesn’t establish which tools run here')
+  assert(expanded.includes('IP address') && expanded.includes('form submissions') &&
+    expanded.includes('Sample Pixel') && expanded.includes('Godta alle') &&
+    !/Business address|advertisers|30 days|never-include/.test(expanded), 'visitor context: '+expanded)
+  await load('popup.html')
+  await until(()=>get('results')?.querySelector('.choice'), 'combined popup')
+  assert(get('results').querySelector('section button')?.innerText.includes('Cookie choices'), 'jump must start in the policy section')
+  assert(get('results').querySelector('h1').textContent==='Privacy Policy for Fieldnotes' &&
+    get('results').textContent.includes('form submissions') &&
+    get('results').querySelector('.choice summary').textContent.includes('measure site traffic'), 'popup context')
+  const doc = await inspect(()=>scanPage().document)
+  assert(doc.text.includes('Business address') && !/Unrelated catalog|Godta alle|advertisers|never-include/.test(doc.text),'policy isolation')
+  await inspect(()=>document.querySelector('#close').click())
+  await wait(850)
+  assert(await visibleCard()===decision, 'cookie decision after policy closed')
   await api.tabs.update(tab.id,{url:fixture+'policy.html'})
   await wait(1200)
-  assert(await inspect(()=>globalThis.testCard?.querySelector('article').textContent.includes('30 days')), 'automatic policy')
+  assertDecision('Policy',await visibleCard(),'30 days','Use the toolbar to compare or save a copy','Visible wording only')
   await api.storage.local.clear()
 }
 run().then(() => location.replace(fixture+'result?PASS')).catch(error =>

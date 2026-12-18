@@ -1100,6 +1100,210 @@
   "publishedLabel": {
     "message": "publisert"
   },
+  "plainLabel": {
+    "message": "Kort fortalt"
+  },
+  "plainHours": {
+    "message": "$1 timer"
+  },
+  "plainDays": {
+    "message": "$1 dager"
+  },
+  "plainWeeks": {
+    "message": "$1 uker"
+  },
+  "plainMonths": {
+    "message": "$1 måneder"
+  },
+  "plainYears": {
+    "message": "$1 år"
+  },
+  "plainRenewalCutoff": {
+    "message": "Abonnementet fornyes automatisk. Si opp minst $1 før fornyelsen for å stoppe den."
+  },
+  "plainChargePermission": {
+    "message": "Hvis du ikke sier opp før fakturadatoen, gir du tjenesten lov til å belaste deg for neste abonnementsperiode."
+  },
+  "plainPaidPlan": {
+    "message": "Du blir fakturert automatisk når du bytter til en betalt konto og ved hver fornyelse til du sier opp."
+  },
+  "plainNextFee": {
+    "message": "Si opp før abonnementet fornyes for å unngå neste abonnementsavgift."
+  },
+  "plainDnsLogs": {
+    "message": "Tjenesten bruker loggene kun for å finne nettverksadresser til domenenavn. Loggene over DNS-forespørsler slettes fra tjenesten innen $1."
+  },
+  "plainStorageMaximum": {
+    "message": "Når du avslutter kontoen, beholder tjenesten personopplysningene dine i opptil $1."
+  },
+  "plainStoragePurpose": {
+    "message": "Tjenesten beholder personopplysningene dine bare så lenge den trenger dem til de opprinnelige formålene. Setningen oppgir ingen slettedato."
+  },
+  "plainLatePayment": {
+    "message": "Hvis du oversitter betalingsfristen, kan tjenesten sperre den betalte kontoen din eller fjerne funksjoner du betaler for."
+  },
+  "plainAccessLimits": {
+    "message": "Tjenesten kan stoppe eller begrense tilgangen din hvis du bryter vilkårene, bruker tjenesten ulovlig eller begår svindel med den."
+  },
+  "plainWithdraw": {
+    "message": "Når tjenesten bruker opplysninger basert på samtykke, kan du trekke det tilbake når som helst. Det endrer ikke om tidligere bruk av opplysningene var lovlig."
+  },
+  "plainMinorsAds": {
+    "message": "Tjenesten sier at den verken lager profiler basert på atferd eller viser målrettet reklame til brukere den regner som mindreårige."
+  },
+  "plainAddendum": {
+    "message": "Tilleggsavtalen om behandling av personopplysninger er en del av disse vilkårene."
+  },
+  "plainPaymentProviders": {
+    "message": "Tjenesten kan dele personopplysningene dine med eksterne leverandører bare for å behandle betalinger."
+  },
+  "plainArbitration": {
+    "message": "Ved bindende voldgift tar en voldgiftsdommer en avgjørelse utenfor de vanlige domstolene. Partene må følge avgjørelsen."
+  },
+  "plainClassAction": {
+    "message": "I et gruppesøksmål går noen til sak på vegne av en gruppe med lignende krav."
+  },
+  "plainRoyaltyFree": {
+    "message": "«Royaltyfri» betyr at den som bruker verket, slipper å betale royalty for bruken lisensen dekker."
+  },
+  "plainNonexclusive": {
+    "message": "En ikke-eksklusiv lisens gjør at rettighetshaveren kan gi andre den samme tillatelsen."
+  },
+  "plainAutoRenew": {
+    "message": "Automatisk fornyelse betyr at en ny periode starter uten ny bekreftelse. Sjekk fristen og prisen for neste periode."
+  },
+  "plainProcessingAgreement": {
+    "message": "En databehandleravtale sier hvordan en leverandør skal håndtere personopplysninger på vegne av kunden."
+  },
+  "plainProfiling": {
+    "message": "Profilering bruker automatisk analyse av personopplysninger for å vurdere blant annet interessene dine eller hva du trolig vil gjøre."
+  },
+  "plainTargetedAds": {
+    "message": "Målrettet reklame velges ut fra opplysninger om deg eller en gruppe du tilhører."
+  },
+  "plainConsent": {
+    "message": "Å trekke tilbake samtykke betyr at du tar tilbake en tillatelse du har gitt."
+  },
+  "plainDeidentify": {
+    "message": "Avidentifisering gjør det vanskeligere å knytte opplysninger til en bestemt person."
+  },
+  "plainThirdParty": {
+    "message": "En tredjepartsleverandør er en ekstern virksomhet som leverer en tjeneste."
+  },
+  "plainOptOut": {
+    "message": "Å reservere seg betyr å velge å ikke delta. Sjekk hvordan du gjør det og når valget trer i kraft."
+  },
+  "plainSuspend": {
+    "message": "En sperring setter tilgangen på pause. Se hva som kreves for å få tilgang igjen."
+  },
+  "plainAcceptAnalytics": {
+    "message": "Du godtar informasjonskapsler som måler bruk og tilpasser reklame."
+  },
+  "plainRejectOptional": {
+    "message": "Banneret sier at bare nødvendige informasjonskapsler blir brukt."
+  },
+  "plainCloseTitle": {
+    "message": "Hvordan kan du avslutte avtalen?"
+  },
+  "plainCloseTerms": {
+    "message": "Du kan avslutte avtalen når som helst, uansett årsak. Du må både slette kontoen og slutte å bruke alle tjenestene."
+  },
+  "plainFeeChange": {
+    "message": "Hvis du er uenig i en prisendring, kan du avslutte avtalen når som helst etter punkt $1."
+  },
+  "plainPause": {
+    "message": "Hvis du bryter vilkårene, kan tjenesten sperre kontoen din."
+  },
+  "plainEnd": {
+    "message": "Hvis du bryter vilkårene, kan tjenesten avslutte kontoen din."
+  },
+  "plainPauseOrEnd": {
+    "message": "Hvis du bryter vilkårene, kan tjenesten sperre eller avslutte kontoen din."
+  },
+  "plainCancelNotice": {
+    "message": "For å stoppe automatisk fornyelse må du si opp minst $1 før den nåværende abonnementsperioden er over."
+  },
+  "plainRetentionAfterClose": {
+    "message": "Personopplysningene dine lagres i $1 etter at kontoen avsluttes."
+  },
+  "plainRemovalAfterClose": {
+    "message": "Personopplysningene dine slettes innen $1 etter at kontoen avsluttes."
+  },
+  "plainLegalRetention": {
+    "message": "Tjenesten beholder faktura- og betalingsopplysningene dine i $1 etter den siste transaksjonen din for å oppfylle regnskaps-, skatte- og finansregler."
+  },
+  "plainTrainingLimit": {
+    "message": "Tjenesten sier at den ikke vil bruke innholdet ditt til å trene sine KI-modeller uten ditt uttrykkelige samtykke."
+  },
+  "plainPublicLicense": {
+    "message": "Du eier fortsatt innholdet ditt. Du gir også tjenesten lov til å vise det offentlig uten å betale royalty. Andre kan få samme tillatelse."
+  },
+  "plainFramework": {
+    "message": "Du kan ha mulighet til å få klagen avgjort av en voldgiftsdommer. Data Privacy Framework stiller vilkår, og avgjørelsen er bindende."
+  },
+  "cookieReferralGap": {
+    "message": "Knappen viser til personvernerklæringen. Sjekk den for å se hva samtykket omfatter."
+  },
+  "cookieExperienceTraffic": {
+    "message": "Tillater valgfrie informasjonskapsler for å måle trafikk og forbedre brukeropplevelsen. Nødvendige informasjonskapsler kommer i tillegg."
+  },
+  "cookieTraffic": {
+    "message": "Tillater valgfrie informasjonskapsler for å måle trafikk."
+  },
+  "cookieSettingsGuide": {
+    "message": "Se om du kan velge bare nødvendige informasjonskapsler her."
+  },
+  "cookieNoReject": {
+    "message": "Fant ingen knapp for å avvise direkte."
+  },
+  "visitorExamples": {
+    "message": "Erklæringen nevner blant annet disse opplysningene om besøkende – $1."
+  },
+  "visitorScope": {
+    "message": "Dette står i erklæringen. Det viser ikke hvilke verktøy som kjører her eller hva samtykket aktiverer."
+  },
+  "visitorIp": {
+    "message": "IP-adresse"
+  },
+  "visitorDevice": {
+    "message": "enhetsinformasjon"
+  },
+  "visitorPages": {
+    "message": "viste sider"
+  },
+  "visitorClicks": {
+    "message": "klikk"
+  },
+  "visitorScrolls": {
+    "message": "rulling"
+  },
+  "visitorForms": {
+    "message": "innsending av skjemaer"
+  },
+  "policyTools": {
+    "message": "Erklæringen nevner $1."
+  },
+  "linkedContext": {
+    "message": "Sammenheng"
+  },
+  "linkedCondition": {
+    "message": "Når det gjelder"
+  },
+  "linkedContrast": {
+    "message": "Les også"
+  },
+  "linkedSharing": {
+    "message": "Slik deles opplysninger"
+  },
+  "linkedParty": {
+    "message": "Andre parter"
+  },
+  "linkedDeadline": {
+    "message": "Frist"
+  },
+  "linkedDetail": {
+    "message": "Tilhørende ordlyd"
+  },
   "effectiveLabel": {
     "message": "gjelder fra"
   }

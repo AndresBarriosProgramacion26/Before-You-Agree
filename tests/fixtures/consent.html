@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="nb"><meta charset="utf-8"><title>Fieldnotes</title>
+<main><h1>Butikk</h1><p>Unrelated catalog content</p></main>
+<section class="cookie-banner">
+  <p>Vi bruker nødvendige informasjonskapsler for at nettsiden skal fungere.
+  Med ditt samtykke kan vi også bruke andre informasjonskapsler for å forbedre brukeropplevelsen og analysere trafikken på nettsiden.
+  Ved å klikke «Godta alle» godtar du at nettsiden bruker informasjonskapsler slik det er beskrevet i vår <span id="open">Personvernerklæring</span></p>
+  <button>Innstillinger</button> <button>Godta alle</button>
+</section>
+<div role="dialog" id="policy" hidden>
+  <button id="close">Close</button>
+  <article>
+    <h1>Privacy Policy for Fieldnotes</h1>
+    <p>We may collect the following types of personal data:</p>
+    <p>Client Data:</p><p>Business address</p>
+    <p>Website Visitor Data (Collected by our Clients' Websites):</p>
+    <ul id="examples" hidden>
+      <li><strong>Technical Information:</strong> IP address, device info, pages viewed.</li>
+      <li><strong>Usage Data:</strong> How visitors interact (clicks, scrolls, form submissions).</li>
+      <li>Data Collected by Tracking: Cookies, web beacons, etc., including data from:
+        <ul><li>Example Metrics</li><li>Sample Pixel</li></ul>
+      </li>
+    </ul>
+    <p>We make sure it is deleted within 30 days.</p>
+    <p hidden>We sell your personal information to advertisers.</p>
+    <input value="never-include">
+  </article>
+</div>
+<script>
+const policy = document.querySelector('#policy')
+document.querySelector('#open').onclick = () => {
+  policy.hidden = false
+  setTimeout(()=>{ document.querySelector('#examples').hidden = false }, 1200)
+}
+document.querySelector('#close').onclick = () => { policy.hidden = true }
+document.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{b.dataset.clicked='yes'}))
+</script></html>

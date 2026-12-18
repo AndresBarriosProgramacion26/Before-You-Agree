@@ -1467,6 +1467,278 @@
     "message": "published",
     "description": "published label. "
   },
+  "plainLabel": {
+    "message": "In short",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainHours": {
+    "message": "$1 hours",
+    "description": "Plural duration with a numeric count."
+  },
+  "plainDays": {
+    "message": "$1 days",
+    "description": "Plural duration with a numeric count."
+  },
+  "plainWeeks": {
+    "message": "$1 weeks",
+    "description": "Plural duration with a numeric count."
+  },
+  "plainMonths": {
+    "message": "$1 months",
+    "description": "Plural duration with a numeric count."
+  },
+  "plainYears": {
+    "message": "$1 years",
+    "description": "Plural duration with a numeric count."
+  },
+  "plainRenewalCutoff": {
+    "message": "Your subscription renews automatically. To stop it, cancel at least $1 before renewal.",
+    "description": "Plain-language summary. Keep the duration placeholder."
+  },
+  "plainChargePermission": {
+    "message": "Unless you cancel before your billing date, you give the service permission to charge you for the next subscription period.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainPaidPlan": {
+    "message": "You’re billed automatically when you switch to a paid account and at each renewal until you cancel.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainNextFee": {
+    "message": "Cancel before your subscription renews to avoid the next subscription fee.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainDnsLogs": {
+    "message": "The service uses DNS logs only to look up addresses for domain names. It deletes those logs from the service within $1.",
+    "description": "Plain-language summary. Keep the duration placeholder."
+  },
+  "plainStorageMaximum": {
+    "message": "After you close your account, the service keeps your personal data for up to $1.",
+    "description": "Plain-language summary. Keep the duration placeholder."
+  },
+  "plainStoragePurpose": {
+    "message": "The service keeps your personal data only as long as needed for its original purposes. No deletion date is given here.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainLatePayment": {
+    "message": "If you miss a payment deadline, the service may suspend your paid account or remove paid features.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainAccessLimits": {
+    "message": "The service may cut off or limit access if you break these terms or use the service illegally or fraudulently.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainWithdraw": {
+    "message": "When the service relies on your consent, you can take it back at any time. This does not change whether earlier use of your data was lawful.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainMinorsAds": {
+    "message": "For users identified as minors, the service neither profiles behavior nor shows targeted ads.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainAddendum": {
+    "message": "The extra agreement about handling personal data is part of these terms.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainPaymentProviders": {
+    "message": "The service may share your personal data with outside providers only to process payments.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainArbitration": {
+    "message": "In binding arbitration, an arbitrator makes a decision outside court that the parties must follow.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainClassAction": {
+    "message": "In a class action, someone brings a lawsuit on behalf of a group with similar claims.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainRoyaltyFree": {
+    "message": "“Royalty-free” means the person using the work owes no royalties for uses the license covers.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainNonexclusive": {
+    "message": "A non-exclusive license lets the rights holder give others the same permission.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainAutoRenew": {
+    "message": "Automatic renewal means a new period starts without another confirmation. Check the deadline and the price for the next period.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainProcessingAgreement": {
+    "message": "A data processing agreement sets rules for how a provider handles personal data for a customer.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainProfiling": {
+    "message": "Profiling uses automated analysis of personal data to assess things like your interests or likely behavior.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainTargetedAds": {
+    "message": "Targeted ads are chosen using information about you or a group you belong to.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainConsent": {
+    "message": "Withdrawing consent means taking back permission you previously gave.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainDeidentify": {
+    "message": "De-identification makes it harder to link data to a particular person.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainThirdParty": {
+    "message": "A third-party provider is an outside organization that supplies a service.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainOptOut": {
+    "message": "Opting out means choosing not to take part. Check how to do it and when the choice takes effect.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainSuspend": {
+    "message": "A suspension puts access on hold. Check what it takes to get access back.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainAcceptAnalytics": {
+    "message": "You agree to cookies that measure usage and personalize ads.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainRejectOptional": {
+    "message": "The banner says only essential cookies will be used.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainCloseTitle": {
+    "message": "How can you end this agreement?",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainCloseTerms": {
+    "message": "To end the agreement, delete your account and stop using all services. You can do this anytime, for any reason.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainFeeChange": {
+    "message": "If you disagree with a fee change, you may end this agreement at any time under section $1.",
+    "description": "Plain-language summary. Preserve the source value in $1."
+  },
+  "plainPause": {
+    "message": "If you break these terms, the service may suspend your account.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainEnd": {
+    "message": "If you break these terms, the service may close your account.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainPauseOrEnd": {
+    "message": "If you break these terms, the service may suspend or close your account.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainCancelNotice": {
+    "message": "To stop automatic renewal, you must cancel at least $1 before your current subscription ends.",
+    "description": "Plain-language summary. Preserve the source value in $1."
+  },
+  "plainRetentionAfterClose": {
+    "message": "Your personal data is kept for $1 after your account closes.",
+    "description": "Plain-language summary. Preserve the source value in $1."
+  },
+  "plainRemovalAfterClose": {
+    "message": "Your personal data is deleted within $1 after your account closes.",
+    "description": "Plain-language summary. Preserve the source value in $1."
+  },
+  "plainLegalRetention": {
+    "message": "The service keeps your billing and payment information for $1 after your last transaction to meet accounting, tax and financial rules.",
+    "description": "Plain-language summary. Preserve the source value in $1."
+  },
+  "plainTrainingLimit": {
+    "message": "The service says it won’t use your content to train its AI models without your explicit consent.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainPublicLicense": {
+    "message": "You still own your content. You also give the service permission to display it publicly without paying royalties. Others can get the same permission.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "plainFramework": {
+    "message": "You might be able to have an arbitrator decide your complaint. The Data Privacy Framework sets conditions, and the decision is binding.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "cookieReferralGap": {
+    "message": "The button refers to the privacy policy. Check it for the full scope of consent.",
+    "description": "Shown when the banner points to a policy instead of explaining what accepting allows."
+  },
+  "cookieExperienceTraffic": {
+    "message": "Allows optional cookies to measure site traffic and improve your experience. Necessary cookies are separate.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "cookieTraffic": {
+    "message": "Allows optional cookies to measure site traffic.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "cookieSettingsGuide": {
+    "message": "Look here to see if you can keep only necessary cookies.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "cookieNoReject": {
+    "message": "No direct reject button found.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "visitorExamples": {
+    "message": "Examples of visitor data include $1.",
+    "description": "Keep $1 for a list of data types from the visitor section."
+  },
+  "visitorScope": {
+    "message": "This describes the policy. It doesn’t establish which tools run here or what accepting cookies activates.",
+    "description": "Local reading aid for a matched passage."
+  },
+  "visitorIp": {
+    "message": "IP address",
+    "description": "Local reading aid for a matched passage."
+  },
+  "visitorDevice": {
+    "message": "device information",
+    "description": "Local reading aid for a matched passage."
+  },
+  "visitorPages": {
+    "message": "pages viewed",
+    "description": "Local reading aid for a matched passage."
+  },
+  "visitorClicks": {
+    "message": "clicks",
+    "description": "Local reading aid for a matched passage."
+  },
+  "visitorScrolls": {
+    "message": "scrolling",
+    "description": "Local reading aid for a matched passage."
+  },
+  "visitorForms": {
+    "message": "form submissions",
+    "description": "Local reading aid for a matched passage."
+  },
+  "policyTools": {
+    "message": "The policy mentions $1.",
+    "description": "Keep $1 for names mentioned in the tracking section."
+  },
+  "linkedContext": {
+    "message": "Context",
+    "description": "Label for source wording directly before a highlight."
+  },
+  "linkedCondition": {
+    "message": "When it applies",
+    "description": "Condition or exception next to a highlighted passage."
+  },
+  "linkedContrast": {
+    "message": "Also worth reading",
+    "description": "A contrasting statement from the same document."
+  },
+  "linkedSharing": {
+    "message": "How sharing works",
+    "description": "Sharing terms following a statement about selling data."
+  },
+  "linkedParty": {
+    "message": "Other parties",
+    "description": "A related statement about another party, such as a vendor."
+  },
+  "linkedDeadline": {
+    "message": "Deadline",
+    "description": "A nearby cancellation or opt-out deadline."
+  },
+  "linkedDetail": {
+    "message": "Related wording",
+    "description": "Another sentence that clarifies the original passage."
+  },
   "effectiveLabel": {
     "message": "effective",
     "description": "effective label. "

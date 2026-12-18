@@ -4,6 +4,8 @@ We welcome first-time testers on desktop Firefox and Chrome, including Bokmål s
 
 ## A short trial
 
+Before opening the source, write down what you would agree to, what else you could do and what remains unclear. Then check the wording. Report any missing or misleading answer against the [summary acceptance criterion](TESTING.md#summary-acceptance-criterion), even when the extension detected the page.
+
 1. Use the [development instructions](../README.md#install-a-development-build) in a disposable profile. Choose On demand. Try the [local signup and cookie demo](TESTING.md). Report anything the summary covers up or mislabels. Try dismissing it using the keyboard.
 2. Paste “Your subscription renews automatically. You must cancel at least 48 hours before renewal.” Which deadline did you see? Could you find the source?
 3. Save a fictional policy about keeping account data for 30 days. Review a new version with 365 days and paste an announcement mentioning backups for 365 days. Can you tell which records changed and which the email discusses?
