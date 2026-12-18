@@ -4,18 +4,18 @@
 
 **See what you’re agreeing to. Keep the wording. Find out what changed.**
 
+Before You Agree helps you understand cookie choices, privacy policies and terms of service in Firefox and Chrome. Analysis runs on your device. No account, tracking or remote AI.
+
+[![Install Before You Agree from Firefox Add-ons](docs/install-firefox.svg)](https://addons.mozilla.org/en-US/firefox/addon/before-you-agree-eriksen-labs/) [![Install Before You Agree from the Chrome Web Store](docs/install-chrome.svg)](https://chromewebstore.google.com/detail/before-you-agree/cladbppeohoogdcaongdncmeogofbgfj)
+
+**[What’s new in v0.6.0](https://github.com/rolfe099-sketch/Before-You-Agree/releases/tag/v0.6.0)** · [First install](#first-install) · [Try the demo](docs/TESTING.md) · [Development build](#install-a-development-build)
+
 [![Checks](https://github.com/rolfe099-sketch/Before-You-Agree/actions/workflows/check.yml/badge.svg)](https://github.com/rolfe099-sketch/Before-You-Agree/actions/workflows/check.yml)
 [![License MPL 2.0](https://img.shields.io/badge/license-MPL%202.0-146958)](LICENSE)
 [![Privacy notice](https://img.shields.io/badge/privacy-local%20analysis-146958)](PRIVACY.md)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/endoftheend)
 
-[Development build](#install-a-development-build) · [Try the demo](docs/TESTING.md) · [Permissions](docs/ARCHITECTURE.md#permissions) · [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Roadmap](docs/ROADMAP.md) · [Contribute](CONTRIBUTING.md)
-
-A desktop Firefox and Chrome extension for privacy policies, cookie notices and terms of service. No account, tracking or remote AI.
-
-**Install 0.5.0** from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/before-you-agree-eriksen-labs/) or the [Chrome Web Store](https://chromewebstore.google.com/detail/before-you-agree/cladbppeohoogdcaongdncmeogofbgfj). Both listings were checked on December 17, 2026. The 0.6.0 development build includes changes that have yet to reach the stores.
-
-[Release notes](CHANGELOG.md) · [Synthetic checks](docs/ACCURACY.md) · [Public policy results](docs/POLICY-COMPARISON.md) · [Help test the extension](docs/RESEARCH.md) · [Decision log](docs/DECISIONS.md)
+[Permissions](docs/ARCHITECTURE.md#permissions) · [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Roadmap](docs/ROADMAP.md) · [Contribute](CONTRIBUTING.md)
 
 ## See the summary where you decide
 
@@ -28,6 +28,8 @@ Choose **Privacy → Selected websites** to enable a site, then reload its tab. 
 The first card uses visible wording. **Review linked agreements** requests eligible public documents from that same origin, without sending credentials or following redirects. The site sees those requests. The card counts successful reads and flags skipped documents. Check the [combined results](docs/linked.png) before choosing whether to save anything.
 
 ## First install
+
+Install **v0.6.0** from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/before-you-agree-eriksen-labs/) or the [Chrome Web Store](https://chromewebstore.google.com/detail/before-you-agree/cladbppeohoogdcaongdncmeogofbgfj) for automatic updates. Start with the toolbar to review a page, or choose **Privacy → Selected websites** for automatic summaries.
 
 A short welcome opens once on installation. **Skip setup** goes straight to Policy Memory and discards draft stars. Any website permission you already approved remains active. Existing users can reopen the guide from **Settings → Revisit setup**.
 
@@ -77,6 +79,8 @@ This is a fictional example you can [try locally](docs/TESTING.md). The extensio
 
 ## Install a development build
 
+For the exact v0.6.0 source, unsigned browser ZIPs and SHA-256 checksums, see the [GitHub release](https://github.com/rolfe099-sketch/Before-You-Agree/releases/tag/v0.6.0). The commands below build the current development branch.
+
 You need Git and Python 3.10 or newer. No package installation or API key is required. Downloading and extracting the [repository ZIP](https://github.com/rolfe099-sketch/Before-You-Agree/archive/refs/heads/main.zip) also works.
 
 ```sh
@@ -101,6 +105,8 @@ Pin the icon for quick access. Use a test profile and fictional documents while 
 - **Local analysis.** Inspect the [matching rules](extension/engine.js), [page scanner](extension/scan.js), [storage code](extension/reader.js) and [manifest](extension/manifest.json). The browser grants temporary access when you invoke the extension. Optional on-page summaries require broader website access.
 - **User-controlled history.** Only an explicit save adds a policy to local storage. You can inspect, export or delete copies. Storage has no extra encryption. [Read the privacy notice](PRIVACY.md).
 - **Reproducible packages.** Review the [build script](scripts/build.py), [automated checks](.github/workflows/check.yml) and [browser test scope](docs/TESTING.md). No independent audit or accuracy certification has been performed.
+
+[Release notes](CHANGELOG.md) · [Synthetic checks](docs/ACCURACY.md) · [Public policy results](docs/POLICY-COMPARISON.md) · [Help test the extension](docs/RESEARCH.md) · [Decision log](docs/DECISIONS.md)
 
 ## Limitations
 
