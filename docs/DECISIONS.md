@@ -54,3 +54,9 @@ Update to [release evidence](#2026-12-16--release-evidence). The maintainer conf
 ## 2026-12-17 · Summary acceptance criterion
 
 Apply the [three questions](TESTING.md#summary-acceptance-criterion) to signups, cookies, policy highlights and changes. A summary must explain the practical effect, available alternatives or next step, and limits of the evidence. Repeating the source alone fails. Preserve the original for verification. When the answer is missing, make that clear and track the gap. The [cookie dialog failure](#2026-12-17--cookie-decisions-and-policy-dialogs) is a regression case. Browser checks cover specific examples and human review remains necessary.
+
+## 2026-12-18 · Publish v0.6.0
+
+Following the [0.5.0 listing check](#2026-12-17--public-listings), both [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/before-you-agree-eriksen-labs/) and the [Chrome Web Store](https://chromewebstore.google.com/detail/before-you-agree/cladbppeohoogdcaongdncmeogofbgfj) showed 0.6.0 on December 18. Mozilla’s public catalog marked the file public and the Chrome listing offered installation. Link the installation badges to those stores for automatic updates. This records public availability. Signed upgrades on existing installations remain unverified.
+
+Tag the [tested commit](https://github.com/rolfe099-sketch/Before-You-Agree/commit/e5aaeb2e2467a3739129784744679af51a10e551) and publish the [release](https://github.com/rolfe099-sketch/Before-You-Agree/releases/tag/v0.6.0) with the two unsigned builds, the matching source archive and SHA-256 checksums. Keep subsequent documentation edits outside the tag so the published source matches the tested packages.
