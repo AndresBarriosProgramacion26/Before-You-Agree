@@ -74,7 +74,11 @@ for (const text of [
   'You will be charged a monthly fee of $15.',
   'We charge you an annual service fee of USD 25.',
   'We charge a fee of 15 euros.',
-  'Users are charged a one-time setup fee of €8.'
+  'Users are charged a one-time setup fee of €8.',
+  'We charge a monthly fee.',
+  'We may charge you for additional storage.',
+  'We charge 49 kr per month.',
+  'We charge $20 per replacement battery.'
 ]) add('billing wording',text,text,{topic:'billing',contains:[text]})
 
 for (const [topic,examples] of Object.entries({
